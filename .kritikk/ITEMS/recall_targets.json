@@ -1,0 +1,422 @@
+[
+ [
+  4879,
+  "Ogg'marr",
+  "Dustwallow Marsh",
+  "TFT"
+ ],
+ [
+  8198,
+  "Tick",
+  "Tanaris",
+  "BOOK,BOOK"
+ ],
+ [
+  5137,
+  "Reyna Stonebranch",
+  "Ironforge",
+  "BOOK"
+ ],
+ [
+  6928,
+  "Innkeeper Grosk",
+  "Durotar",
+  "BOOK,BOOK"
+ ],
+ [
+  4889,
+  "Torq Ironblast",
+  "Dustwallow Marsh",
+  "WC3"
+ ],
+ [
+  15362,
+  "Malfurion Stormrage",
+  "Sunken Temple",
+  "WC3,WC3,TFT,TFT,BOOK"
+ ],
+ [
+  5159,
+  "Daryl Riknussun",
+  "Ironforge",
+  "BOOK"
+ ],
+ [
+  6946,
+  "Renzik \"The Shiv\"",
+  "Stormwind City",
+  "BOOK,BOOK"
+ ],
+ [
+  3355,
+  "Saru Steelfury",
+  "Orgrimmar",
+  "BOOK"
+ ],
+ [
+  14888,
+  "Lethon",
+  "Ashenvale",
+  "BOOK"
+ ],
+ [
+  295,
+  "Innkeeper Farley",
+  "Elwynn Forest",
+  "BOOK"
+ ],
+ [
+  10304,
+  "Aurora Skycaller",
+  "Eastern Plaguelands",
+  "BOOK"
+ ],
+ [
+  3230,
+  "Nazgrel",
+  "Orgrimmar",
+  "TFT,BOOK"
+ ],
+ [
+  1747,
+  "Anduin Wrynn",
+  "Stormwind City",
+  "BOOK,BOOK,BOOK,BOOK,BOOK,BOOK,BOOK,BOOK"
+ ],
+ [
+  14394,
+  "Major Mattingly",
+  "Stormwind City",
+  "BOOK"
+ ],
+ [
+  1749,
+  "Lady Katrana Prestor",
+  "Stormwind City",
+  "BOOK,BOOK"
+ ],
+ [
+  2216,
+  "Apothecary Lydon",
+  "Hillsbrad Foothills",
+  "BOOK"
+ ],
+ [
+  328,
+  "Zaldimar Wefhellt",
+  "Elwynn Forest",
+  "BOOK"
+ ],
+ [
+  376,
+  "High Priestess Laurena",
+  "Stormwind City",
+  "BOOK"
+ ],
+ [
+  253471,
+  "Mordent Evenshade",
+  "Shen'dralas",
+  "BOOK"
+ ],
+ [
+  15460,
+  "Grunt Maug",
+  "Orgrimmar",
+  "WC3"
+ ],
+ [
+  6730,
+  "Jinky Twizzlefixxit",
+  "Thousand Needles",
+  "BOOK"
+ ],
+ [
+  1436,
+  "Watcher Cutford",
+  "Duskwood",
+  "BOOK"
+ ],
+ [
+  2227,
+  "Sharlindra",
+  "Undercity",
+  "TFT,BOOK,BOOK"
+ ],
+ [
+  13442,
+  "Arch Druid Renferal",
+  "Alterac Valley",
+  "BOOK,BOOK"
+ ],
+ [
+  2487,
+  "Fleet Master Seahorn",
+  "Stranglethorn Vale",
+  "BOOK,BOOK"
+ ],
+ [
+  4965,
+  "Pained",
+  "Dustwallow Marsh",
+  "BOOK"
+ ],
+ [
+  4967,
+  "Archmage Tervosh",
+  "Dustwallow Marsh",
+  "WC3,BOOK,BOOK"
+ ],
+ [
+  5734,
+  "Apothecary Keever",
+  "Undercity",
+  "FK,BOOK"
+ ],
+ [
+  14753,
+  "Illiyana Moonblaze",
+  "Ashenvale",
+  "BOOK"
+ ],
+ [
+  4720,
+  "Rizzle Brassbolts",
+  "Thousand Needles",
+  "BOOK"
+ ],
+ [
+  10181,
+  "Lady Sylvanas Windrunner",
+  "Undercity",
+  "WC3,TFT,TFT,FK,BOOK,BOOK,BOOK,BOOK,BOOK,BOOK,BOOK,BOOK"
+ ],
+ [
+  7804,
+  "Trenton Lighthammer",
+  "Tanaris",
+  "BOOK"
+ ],
+ [
+  11753,
+  "Gogo",
+  "Winterspring",
+  "BOOK"
+ ],
+ [
+  1323,
+  "Osric Strang",
+  "Stormwind City",
+  "BOOK"
+ ],
+ [
+  8197,
+  "Chronalis",
+  "Tanaris",
+  "BOOK"
+ ],
+ [
+  4502,
+  "Tharg",
+  "Dustwallow Marsh",
+  "TFT"
+ ],
+ [
+  7312,
+  "Dink",
+  "Ironforge",
+  "BOOK"
+ ],
+ [
+  1646,
+  "Baros Alexston",
+  "Stormwind City",
+  "BOOK"
+ ],
+ [
+  1200,
+  "Morbent Fel",
+  "Duskwood",
+  "BOOK"
+ ],
+ [
+  3030,
+  "Siln Skychaser",
+  "Thunder Bluff",
+  "BOOK"
+ ],
+ [
+  3031,
+  "Tigor Skychaser",
+  "Thunder Bluff",
+  "BOOK"
+ ],
+ [
+  3032,
+  "Beram Skychaser",
+  "Thunder Bluff",
+  "BOOK"
+ ],
+ [
+  14889,
+  "Emeriss",
+  "Ashenvale",
+  "BOOK"
+ ],
+ [
+  3679,
+  "Naralex",
+  "Wailing Caverns",
+  "BOOK"
+ ],
+ [
+  3936,
+  "Shandris Feathermoon",
+  "Feralas",
+  "WC3,BOOK,BOOK,BOOK,BOOK,BOOK"
+ ],
+ [
+  3173,
+  "Swart",
+  "Durotar",
+  "BOOK"
+ ],
+ [
+  1570,
+  "Executor Arren",
+  "Tirisfal Glades",
+  "FK"
+ ],
+ [
+  246748,
+  "Archmage Modera",
+  "Dalaran",
+  "BOOK,BOOK,BOOK,BOOK,BOOK"
+ ],
+ [
+  15457,
+  "Huntress Swiftriver",
+  "Ironforge",
+  "BOOK"
+ ],
+ [
+  40833,
+  "Tiala Whitemane",
+  "Mount Hyjal",
+  "BOOK"
+ ],
+ [
+  272526,
+  "Glix Xizzix",
+  "Undercity",
+  "FK"
+ ],
+ [
+  8140,
+  "Brother Karman",
+  "Dustwallow Marsh",
+  "WC3"
+ ],
+ [
+  2423,
+  "Lord Aliden Perenolde",
+  "Alterac Mountains",
+  "BOOK"
+ ],
+ [
+  10666,
+  "Gordo",
+  "Tirisfal Glades",
+  "FK"
+ ],
+ [
+  11946,
+  "Drek'Thar",
+  "Alterac Valley",
+  "TFT,BOOK,BOOK,BOOK"
+ ],
+ [
+  3066,
+  "Narm Skychaser",
+  "Mulgore",
+  "BOOK"
+ ],
+ [
+  11186,
+  "Lunnix Sprocketslip",
+  "Winterspring",
+  "BOOK"
+ ],
+ [
+  11710,
+  "Mirador",
+  "Eastern Plaguelands",
+  "BOOK"
+ ],
+ [
+  4092,
+  "Lariia",
+  "Darnassus",
+  "BOOK"
+ ],
+ [
+  6807,
+  "Innkeeper Skindle",
+  "Stranglethorn Vale",
+  "BOOK"
+ ],
+ [
+  2547,
+  "Ironpatch",
+  "Stranglethorn Vale",
+  "BOOK"
+ ],
+ [
+  7917,
+  "Brother Sarno",
+  "Stormwind City",
+  "BOOK"
+ ],
+ [
+  16063,
+  "Sir Zeliek",
+  "Naxxramas",
+  "FK"
+ ],
+ [
+  10204,
+  "Misha",
+  "Stonetalon Mountains",
+  "TFT,BOOK"
+ ],
+ [
+  5635,
+  "Falstad Wildhammer",
+  "The Hinterlands",
+  "BOOK,BOOK,BOOK,BOOK,BOOK"
+ ],
+ [
+  3329,
+  "Kor'jus",
+  "Orgrimmar",
+  "BOOK,BOOK"
+ ],
+ [
+  14720,
+  "High Overlord Saurfang",
+  "Orgrimmar",
+  "BOOK,BOOK,BOOK"
+ ],
+ [
+  4507,
+  "Daisy",
+  "Thousand Needles",
+  "BOOK"
+ ],
+ [
+  2492,
+  "Lexington Mortaim",
+  "Undercity",
+  "FK"
+ ]
+]
