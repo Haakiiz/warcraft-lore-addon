@@ -50,5 +50,9 @@ jobs:
           python3 tests/test_memorials.py
           python3 tests/test_classic.py
           python3 tests/test_theme.py
+          python3 tests/test_item_tooltip.py
+
+      - name: Release notes (newest CHANGELOG section only)
+        run: python3 tools/release_notes.py CHANGELOG.md RELEASE_NOTES.md
 
       - uses: BigWigsMods/packager@v2
