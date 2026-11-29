@@ -654,6 +654,45 @@ local function showHeader(name, place, npcID, badges)
     end
 end
 
+-- The "Items in WoW" lines. Items that share a note (all of a boss's drops, say) become one line:
+-- the names separated by commas, then the note with the count. An item with its own note keeps
+-- its name, item ID and note. The groups keep the order of their first item.
+function UI.ItemLines(list)
+    local groups, byNote = {}, {}
+    for _, item in ipairs(list or {}) do
+        local note = item.note or ""
+        local g = note ~= "" and byNote[note]
+        if not g then
+            g = { note = note }
+            groups[#groups + 1] = g
+            if note ~= "" then
+                byNote[note] = g
+            end
+        end
+        g[#g + 1] = item
+    end
+    local lines = {}
+    for _, g in ipairs(groups) do
+        if #g == 1 then
+            local item = g[1]
+            local line = S.HEX_TITLE .. (item.name or "?") .. END .. S.HEX_MUTED .. " · "
+                .. L["item ID %s"]:format(tostring(item.id)) .. END
+            if g.note ~= "" then
+                line = line .. "\n" .. S.HEX_MUTED .. g.note .. END
+            end
+            lines[#lines + 1] = line
+        else
+            local names = {}
+            for i, item in ipairs(g) do
+                names[i] = item.name or "?"
+            end
+            lines[#lines + 1] = S.HEX_TITLE .. table.concat(names, ", ") .. END .. "\n"
+                .. S.HEX_MUTED .. g.note .. " (" .. #g .. ")" .. END
+        end
+    end
+    return lines
+end
+
 -------------------------------------------------------------------- public
 -- dock = optional frame to sit next to (the veterans list); nil = the saved position.
 -- keepPlace = true leaves the window where it is (used by the Related links).
@@ -723,14 +762,7 @@ function UI.ShowEntry(npcID, entry, unit, dock, keepPlace, raised)
     if #related > 0 then
         blocks[#blocks + 1] = fillRelated(related)
     end
-    local items = {}
-    for _, item in ipairs(entry.items or {}) do
-        local line = S.HEX_TITLE .. (item.name or "?") .. END .. S.HEX_MUTED .. " · " .. L["item ID %s"]:format(tostring(item.id)) .. END
-        if item.note and item.note ~= "" then
-            line = line .. "\n" .. S.HEX_MUTED .. item.note .. END
-        end
-        items[#items + 1] = line
-    end
+    local items = UI.ItemLines(entry.items)
     if #items > 0 then
         add(L["ITEMS IN WOW"], table.concat(items, "\n"))
     end
