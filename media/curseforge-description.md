@@ -8,20 +8,18 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 - Warcraft III Reforged: Forsaken Kingdom
 - Warcraft novels and short stories (labelled "Book", never presented as a game appearance)
 
-**146 confirmed veterans, 12 memorials, 18 History of Warcraft books and 54 achievements.** From Thrall and Sylvanas to Tirion Fordring, Falstad Wildhammer and the goblins of Gadgetzan. Every one is checked against a source, and only characters you can actually meet in this version of the game are included.
+**168 confirmed veterans, 441 items with their story, 12 memorials, 18 History of Warcraft books and 59 achievements.** From Thrall and Sylvanas to Tirion Fordring, Falstad Wildhammer and the goblins of Gadgetzan. Every one is checked against a source, and only characters you can actually meet in this version of the game are included.
 
-## New in v0.9
+## New in v1.2: items with a story
 
-- **Library:** the 18 in-game *History of Warcraft* books retell the strategy games, from *The Last Guardian* to *Old Hatreds*. Read them on the shelves of Stormwind, Ironforge, Undercity and the inns, find every copy on the world map, and earn **Student of History**.
-- **Ready for the higher levels:** Kel'Thuzad, Drek'Thar, Rend Blackhand, Onyxia, Nefarian, Baron Rivendare and ten more wait in the dungeons, raids and Alterac Valley.
-- **Every veteran re-checked** against its sources, with dozens of new novel appearances.
+- **Veteran lore in item tooltips:** 441 items that belong to a veteran now say whose they are. Loot the Abominable Head in the Ruins of Lordaeron and the tooltip reads "Warcraft Lore: The Baron (TFT · FK)", plus a short line about Grand Marshal Garithos. Their own things, drops from them, items you hand in to them, and rewards from quests about them.
+- **Never in the way on gear:** gear only gets the one name line. Other items show the short text the first three times, then the name line. Hold **Shift** to read it again. You can also turn item lore off, or keep it to one line, in the settings.
+- **Items in the lore window:** every veteran's items, grouped by where they come from.
 
-## New in v0.8 and v0.7
+## New in v1.1 and v1.0
 
-- **Warcraft II look:** every window now looks like a remaster of the Warcraft II menus: stone frame, cracked leather, red buttons and gold text. Prefer the old violet look? One click on the **Classic** button next to the close X switches.
-- **Lore Journal with 54 achievements:** milestones from 1 to 100 veterans, one per Warcraft game, one per zone, "Circles" of related characters and more. A small gold banner pops up when you earn one.
-- **Memorials:** the heroes you can't meet in person still count. Uther's Tomb, the plaques in Stormwind's Valley of Heroes, Trollbane's Tomb, Grom Hellscream's monument and more are on the world map, ready to be visited.
-- **Deutsch und Français:** the interface speaks German and French. The stories stay in English.
+- **Calmer alerts:** the nearby alert only comes for veterans you have never met, and a quiet hint replaces it when you are only near their usual spot.
+- **Ready for level 60 in WoW Forever,** with new veterans from the Ruins of Lordaeron, Shen'dralas, Mount Hyjal and every mission of *Forsaken Kingdom*.
 
 ## Discover
 
@@ -34,12 +32,13 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 - **Lore window with a live 3D portrait:** the veteran as they look in WoW today, inside a ring that glows in the game's colors.
 - **Story first, then "Through the ages":** every game appearance in release order with year and role, and the books as compact rows.
 - **Related:** follow the thread from Thrall to Cairne to Baine, or from Tyrande to Shandris.
+- **Library:** the 18 in-game *History of Warcraft* books retell the strategy games. Find every copy on the world map and earn **Student of History**.
 
 ## Collect
 
 - **Met counter for your whole account:** target or mouse over a veteran to tick them off. Progress is shared by all your characters, and the tooltip shows how often you met them and with which character first.
 - **Veterans list** (`/wcl list` or the minimap button): search by name or zone, filter by game, zone, campaign or met status. The zone picker shows how many you've met in each zone, and "This zone" jumps to where you are.
-- **Lore Journal** (`/wcl journal`, or Shift-click the minimap button): progress bars and the date you earned each achievement. 31 can be earned today; the rest open up when the level cap rises.
+- **Lore Journal** (`/wcl journal`, or Shift-click the minimap button): progress bars and the date you earned each achievement. With the level cap at 60, every one can be earned.
 - Already played an older version? You get the achievements you've earned on first login.
 
 ## Make it yours
@@ -62,4 +61,4 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 - `/wcl minimap` – show or hide the minimap button
 - `/wcl test`, `/wcl reset`, `/wcl id`, `/wcl debug`
 
-Built for WoW: Forever. All lore ships inside the addon; nothing is downloaded in game. Found a mistake in the lore, or a veteran we missed? Leave a comment, and it goes into the next update.
+Built for WoW: Forever, and runs on WoW Classic Era too. All lore ships inside the addon; nothing is downloaded in game. Found a mistake in the lore, or a veteran we missed? Leave a comment, and it goes into the next update.

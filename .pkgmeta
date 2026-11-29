@@ -1,8 +1,9 @@
 package-as: WarcraftLore
 
-# Shown as the file's changelog on CurseForge instead of a list of commits.
+# Shown as the file's changelog on CurseForge instead of a list of commits: only the newest
+# CHANGELOG.md section, cut out by tools/release_notes.py in the release workflow.
 manual-changelog:
-  filename: CHANGELOG.md
+  filename: RELEASE_NOTES.md
   markup-type: markdown
 
 # The addon lives in a subfolder; ship only that folder.
@@ -10,6 +11,7 @@ move-folders:
   WarcraftLore/WarcraftLore: WarcraftLore
 
 ignore:
+  - RELEASE_NOTES.md
   - README.md
   - TASKS.md
   - TODO.md
