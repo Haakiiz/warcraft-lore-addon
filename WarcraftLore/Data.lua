@@ -192,7 +192,9 @@ ns.NPCS = {
              .. "He could not leave the city when the harpy queen Bloodfeather attacked the caravans, so he sent Rexxar instead. "
              .. "He distrusts the Alliance. "
              .. "In World of Warcraft he stands in Grommash Hold as Thrall's general and chief of security.",
-        items = {},
+        items = {
+            { id = 274041, name = "Document Box", note = "Horde characters bring it to Nazgrel in State Secrets (WoW Forever only)", blurb = "Thrall's general and chief of security, freed from an internment camp and one of his most trusted advisors.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Nazgrel",
             "https://warcraft.wiki.gg/wiki/To_Tame_a_Land_(WC3_Orc)",
@@ -536,6 +538,7 @@ ns.NPCS = {
             { id = 5383, name = "Athrikus Narassin's Head", note = "Quest item dropped by him for the quest \"The Tower of Althalaxx\"", blurb = "His Ring of Power's item text says he coveted the Well of Eternity and was left imbued with demonic powers.", gear = false },
             { id = 5839, name = "Journal Page", note = "Dropped by Athrikus Narassin in Darkshore", blurb = "His Ring of Power's item text says he coveted the Well of Eternity and was left imbued with demonic powers.", gear = false },
             { id = 282406, name = "Azsharan Key", note = "Found on Athrikus Narassin's corpse atop the Tower of Althalaxx (WoW Forever only)", blurb = "His Ring of Power's item text says he coveted the Well of Eternity and was left imbued with demonic powers.", gear = false },
+            { id = 282404, name = "Narassin's Tome", note = "Held in Narassin's Strongbox behind him; the Azsharan Key from his corpse opens it (WoW Forever only)", blurb = "Leader of the Cult of the Dark Strand at the Tower of Althalaxx, who coveted the Well of Eternity and its arcane powers.", gear = false },
         },
         sources = {
             "https://warcraft.wiki.gg/wiki/Athrikus_Narassin",
@@ -1056,7 +1059,10 @@ ns.NPCS = {
              .. "Rexxar challenged the chieftain Kor'gall, who refused to aid the Horde, and Kor'gall died in the duel. "
              .. "In World of Warcraft Tharg is a survivor of the Onyxia brood's raid on Stonemaul Village, and his wife was among the ogres the black dragons slew. "
              .. "He refuses to consider Brackenwall Village their home and wants to reclaim Stonemaul Village.",
-        items = {},
+        items = {
+            { id = 9706, name = "Tharg's Disk", note = "Reward of Army of the Black Dragon, Tharg's quest about his wife's death", blurb = "Stonemaul ogre who survived the Onyxia brood's raid that killed his wife, and wants to reclaim Stonemaul Village.", gear = true },
+            { id = 10702, name = "Enormous Ogre Boots", note = "Reward of Army of the Black Dragon, Tharg's quest about his wife's death", blurb = "Stonemaul ogre who survived the Onyxia brood's raid that killed his wife, and wants to reclaim Stonemaul Village.", gear = true },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Tharg",
             "https://warcraft.wiki.gg/wiki/Old_Hatreds_(WC3_Orc)",
@@ -1166,7 +1172,9 @@ ns.NPCS = {
              .. "By the time of World of Warcraft she is General of the Sentinel Army and commands Feathermoon Stronghold on Sardor Isle in Feralas, named after her. "
              .. "From there she sends Alliance adventurers to investigate the Hatecrest naga in the Ruins of Solarsal. "
              .. "In the novel Jaina Proudmoore: Tides of War she brings Sentinels to help defend Theramore, then leads them north into Dustwallow Marsh to look for the traitor Thalen Songweaver.",
-        items = {},
+        items = {
+            { id = 11466, name = "Raschal's Report", note = "Copy of Raschal's report that Shandris gives you to deliver in Rise of the Silithid", blurb = "General of the Sentinel Army, commanding Feathermoon Stronghold, who sends adventurers to investigate the Hatecrest.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Shandris_Feathermoon",
             "https://warcraft.wiki.gg/wiki/Shandris_(Warcraft_III)",
@@ -1512,7 +1520,9 @@ ns.NPCS = {
         story = "Sharlindra is one of the banshees in Sylvanas' forces when Sylvanas breaks free of Arthas and turns on the dreadlords. "
              .. "She went with Sylvanas' forces to attack the stronghold of the dreadlord Detheroc. "
              .. "In World of Warcraft she stands in the Royal Quarter of the Undercity, where her lieutenant Melisara sends adventurers after the Crown of Will.",
-        items = {},
+        items = {
+            { id = 3554, name = "Crown of Will", note = "Delivered to Sharlindra in The Crown of Will (5)", blurb = "Banshee who followed Sylvanas against the dreadlords; Melisara sends adventurers to her with the Crown of Will.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Sharlindra",
             "https://warcraft.wiki.gg/wiki/The_Dark_Lady_(WC3_Undead)",
@@ -1921,7 +1931,10 @@ ns.NPCS = {
         story = "Osric Strang is a human heavy armor vendor located at Limited Immunity in Old Town, Stormwind. "
              .. "In Before the Storm he recalls arguing over armor-making with his friend Tomas Gray, who served as a guard in Lordaeron while Osric served in Stormwind. "
              .. "He attended the Gathering with a helm he had made for Tomas.",
-        items = {},
+        items = {
+            { id = 15998, name = "Lewis' Note", note = "Armor order brought to Osric in Continue to Stormwind", blurb = "A Stormwind heavy armor vendor who, in Before the Storm, recalls arguing over armor-making with his friend Tomas Gray.", gear = false },
+            { id = 16115, name = "Osric's Crate", note = "The crate of armor Osric gives you to deliver in Dungar Longdrink", blurb = "A Stormwind heavy armor vendor who, in Before the Storm, recalls arguing over armor-making with his friend Tomas Gray.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Osric_Strang",
             "https://www.wowhead.com/classic/npc=1323/osric-strang",
@@ -1970,7 +1983,7 @@ ns.NPCS = {
              .. "In Stormrage the Emerald Nightmare traps the minds of Goldshire, and Dughan dreams of a mission against kobolds in Jasperlode Mine with Zaldimar Wefhellt, where he fails his men and himself.",
         items = {
             { id = 745, name = "Marshal McBride's Documents", note = "Turn-in: taken to Marshal Dughan in Report to Goldshire", blurb = "In the novel Stormrage the Emerald Nightmare gives him a dream of a failed kobold mission in Jasperlode Mine.", gear = false },
-            { id = 2239, name = "The Collector's Ring", note = "Turn-in: returned to Dughan in Manhunt (Classic); drops from Morgan the Collector", blurb = "In the novel Stormrage the Emerald Nightmare gives him a dream of a failed kobold mission in Jasperlode Mine.", gear = true },
+            { id = 2239, name = "The Collector's Ring", note = "Turn-in: returned to Dughan in Manhunt (Classic); drops from Morgan the Collector", blurb = "In the novel Stormrage the Emerald Nightmare gives him a dream of a failed kobold mission in Jasperlode Mine.", gear = false },
         },
         sources = {
             "https://warcraft.wiki.gg/wiki/Marshal_Dughan",
@@ -2079,7 +2092,9 @@ ns.NPCS = {
              .. "In the short story The Tipping Point he fights Mathias Shaw and lets him go. "
              .. "He later left Undermine behind for Stormwind, and in the novella Elegy he is SI:7's spy in Orgrimmar. "
              .. "In World of Warcraft he works for SI:7 in the Old Town of Stormwind City.",
-        items = {},
+        items = {
+            { id = 274041, name = "Document Box", note = "Alliance characters bring it to Renzik in State Secrets (WoW Forever only)", blurb = "The goblin from Undermine who left it behind to serve SI:7, and now works from Stormwind's Old Town.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Renzik_%22The_Shiv%22",
             "https://warcraft.wiki.gg/wiki/The_Tipping_Point_(short_story)",
@@ -2412,7 +2427,9 @@ ns.NPCS = {
         story = "Morbent Fel was a human necromancer who ruled over the undead of Duskwood from his house atop the Forlorn Rowe in Raven Hill Cemetery. "
              .. "He was an ally of the Dark Riders and was responsible for raising the undead in Duskwood. "
              .. "In World of Warcraft he is guarded by his undead minions and a magical barrier, which had to be removed with Morbent's Bane before he could be defeated.",
-        items = {},
+        items = {
+            { id = 7297, name = "Morbent's Bane", note = "Off-hand forged to strip Morbent Fel's barrier; used on him in the quest Morbent Fel", blurb = "The human necromancer who ruled Duskwood's undead from Raven Hill; his barrier fell only to Morbent's Bane.", gear = true },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Morbent_Fel",
             "https://warcraft.wiki.gg/wiki/Terror_by_Torchlight",
@@ -3229,7 +3246,23 @@ ns.NPCS = {
              .. "She and Lethon attack Eranikus to corrupt him, but Alexstrasza forces the corrupted dragons to retreat. "
              .. "Later she attacks Tyrande Whisperwind and Malfurion Stormrage, and when Tyrande tries to remove her corruption with the power of Elune, Emeriss is disintegrated. "
              .. "Her tainted essence remains tied to the Nightmare and to Xavius.",
-        items = {},
+        items = {
+            { id = 20621, name = "Boots of the Endless Moor", note = "Drops from Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20623, name = "Circlet of Restless Dreams", note = "Drops from Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20622, name = "Dragonheart Necklace", note = "Drops from Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20599, name = "Polished Ironwood Crossbow", note = "Drops from Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20624, name = "Ring of the Unliving", note = "Drops from Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20619, name = "Acid Inscribed Greaves", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20617, name = "Ancient Corroded Leggings", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20616, name = "Dragonbone Wristguards", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20615, name = "Dragonspur Wraps", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20618, name = "Gloves of Delusional Power", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20579, name = "Green Dragonskin Cloak", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20580, name = "Hammer of Bestial Fury", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20581, name = "Staff of Rampant Growth", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20582, name = "Trance Stone", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = true },
+            { id = 20644, name = "Nightmare Engulfed Object", note = "Drops from the Dragons of Nightmare, including Emeriss", blurb = "Green dragon of Ysera's flight, turned into a servant of the Nightmare. In Stormrage she and Lethon attack Eranikus.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Emeriss",
             "https://warcraft.wiki.gg/wiki/Stormrage",
@@ -3258,7 +3291,24 @@ ns.NPCS = {
              .. "He tries to corrupt Eranikus alongside Emeriss, and is forced to retreat when Alexstrasza arrives. "
              .. "Later he ambushes Malfurion Stormrage and Eranikus as they try to free Ysera from the Eye. "
              .. "When Eranikus shifts them both into the unstable boundary between the Emerald Dream and Azeroth, the chaotic energies tear both dragons apart.",
-        items = {},
+        items = {
+            { id = 20625, name = "Belt of the Dark Bog", note = "Drops from Lethon, one of the Dragons of Nightmare", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20626, name = "Black Bark Wristbands", note = "Drops from Lethon, one of the Dragons of Nightmare", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20627, name = "Dark Heart Pants", note = "Drops from Lethon, one of the Dragons of Nightmare", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20628, name = "Deviate Growth Cap", note = "Drops from Lethon, one of the Dragons of Nightmare", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20630, name = "Gauntlets of the Shining Light", note = "Drops from Lethon, one of the Dragons of Nightmare", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20629, name = "Malignant Footguards", note = "Drops from Lethon, one of the Dragons of Nightmare", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20619, name = "Acid Inscribed Greaves", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20617, name = "Ancient Corroded Leggings", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20616, name = "Dragonbone Wristguards", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20615, name = "Dragonspur Wraps", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20618, name = "Gloves of Delusional Power", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20579, name = "Green Dragonskin Cloak", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20580, name = "Hammer of Bestial Fury", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20581, name = "Staff of Rampant Growth", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20582, name = "Trance Stone", note = "Drops from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = true },
+            { id = 20644, name = "Nightmare Engulfed Object", note = "Guaranteed drop from the Dragons of Nightmare, including Lethon", blurb = "One of Ysera's wayward dragons and a strong servant of the Nightmare; in Stormrage he is torn apart at the Dream's edge.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Lethon",
             "https://warcraft.wiki.gg/wiki/Stormrage",
@@ -3310,7 +3360,16 @@ ns.NPCS = {
              .. "He has already embraced his fate and speaks of humans as another race, and Sylvanas answers that they will only serve in the battle. "
              .. "The story has him oversee the attack on Gilneas alongside Warchief Garrosh Hellscream, and he tries to persuade Garrosh not to use the Forsaken as a ramp of bodies. "
              .. "In World of Warcraft he is Apothecary Lydon, a quest giver in Tarren Mill who tests his poisons on his frog Umpi.",
-        items = {},
+        items = {
+            { id = 9436, name = "Faranell's Parcel", note = "Provided by Lydon, to be delivered to Faranell in Venom to the Undercity", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+            { id = 3495, name = "Elixir of Suffering", note = "Lydon mixes it and gives it to you in Elixir of Suffering (2)", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+            { id = 3497, name = "Elixir of Pain", note = "Lydon mixes it and gives it to you in Elixir of Pain (2)", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+            { id = 5588, name = "Lydon's Toxin", note = "Lydon's own toxin, given to you in Return to Thunder Bluff (1)", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+            { id = 3520, name = "Tainted Keg", note = "Made with Lydon's concoction; he gives it to you in Elixir of Agony (5)", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+            { id = 5628, name = "Zamah's Note", note = "Delivered to Lydon in Journey to Tarren Mill", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+            { id = 3468, name = "Renferrel's Findings", note = "Delivered to Lydon in Journey to Hillsbrad Foothills", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+            { id = 9324, name = "Shadra's Venom", note = "Brought to Lydon in Summoning Shadra (Classic)", blurb = "Former human alchemist turned Forsaken apothecary, who tests his poisons on his frog Umpi in Tarren Mill.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Master_Apothecary_Lydon",
             "https://warcraft.wiki.gg/wiki/Edge_of_Night",
@@ -3343,7 +3402,9 @@ ns.NPCS = {
              .. "When King Varian vanished, she had the boy Anduin crowned and steered the regent Bolvar Fordragon with the Dragon's Eye. "
              .. "In the short story Visage Day she tells the bronze dragon Chronormu that a mortal form is only a tool for taking what a dragon wants. "
              .. "In World of Warcraft she is the royal councilor in Stormwind Keep and advises Bolvar against sending troops to Lakeshire.",
-        items = {},
+        items = {
+            { id = 2956, name = "Report on the Defias Brotherhood", note = "Delivered to Lady Prestor in An Audience with the King (Classic)", blurb = "The black dragon Onyxia in human form, who as Lady Prestor was the royal councilor in Stormwind Keep.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Onyxia",
             "https://warcraft.wiki.gg/wiki/Beyond_the_Dark_Portal",
@@ -3400,7 +3461,11 @@ ns.NPCS = {
              .. "When the House of Nobles refused to pay the guild and VanCleef led the stonemasons out in rebellion, Baros took the post of city architect instead and made an enemy of his old friend. "
              .. "In World of Warcraft he works in Stormwind's City Hall in Cathedral Square. "
              .. "In the short story Blood of Our Fathers, set after Deathwing's attack on Stormwind, he oversees the rebuilding of the city and keeps King Varian informed of its progress and price.",
-        items = {},
+        items = {
+            { id = 2956, name = "Report on the Defias Brotherhood", note = "His own report on the Defias; he gives it to you to deliver in An Audience with the King", blurb = "Stormwind's city architect, who rebuilt the city beside Edwin VanCleef before the Stonemasons' rebellion split them.", gear = false },
+            { id = 2874, name = "An Unsent Letter", note = "Letter addressed to him; delivered to Baros for The Unsent Letter", blurb = "Stormwind's city architect, who rebuilt the city beside Edwin VanCleef before the Stonemasons' rebellion split them.", gear = false },
+            { id = 8687, name = "Sealed Description of Thredd's Visitor", note = "Brought to Baros in The Curious Visitor", blurb = "Stormwind's city architect, who rebuilt the city beside Edwin VanCleef before the Stonemasons' rebellion split them.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Baros_Alexston",
             "https://warcraft.wiki.gg/wiki/Blood_of_Our_Fathers",
@@ -3851,7 +3916,10 @@ ns.NPCS = {
         story = "Aurora Skycaller is a high elf priestess who helped Alliance adventurers recreate the Crystal of Zin-Malor at Northpass Tower. "
              .. "When the tower became a battlefield she moved to a spot just outside it, below Quel'Lithien Lodge, where she still gives quests in the Eastern Plaguelands. "
              .. "In the short story In the Shadow of the Sun she and Renthar Hawkspear reject the Regent Lord's offer of supplies.",
-        items = {},
+        items = {
+            { id = 13313, name = "Sacred Highborne Writings", note = "Brought to Aurora in Fragments of the Past (Classic)", blurb = "High elf priestess who helped adventurers recreate the Crystal of Zin-Malor, then moved below Quel'Lithien Lodge.", gear = false },
+            { id = 13347, name = "Crystal of Zin-Malor", note = "The relic Aurora fuses back together in Fragments of the Past (2)", blurb = "High elf priestess who helped adventurers recreate the Crystal of Zin-Malor, then moved below Quel'Lithien Lodge.", gear = true },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Aurora_Skycaller",
             "https://warcraft.wiki.gg/wiki/In_the_Shadow_of_the_Sun",
@@ -4169,7 +4237,12 @@ ns.NPCS = {
              .. "He is Baron Revilgaz's most trusted advisor. "
              .. "In the book Traveler: The Spiral Path he gives the ship Sea King to the new captain Adashe Flintwill. "
              .. "In the short story Stranglethorn Fishing Extravaganza, he warns Baron Revilgaz that a goblin is rowing into the harbor shouting his name.",
-        items = {},
+        items = {
+            { id = 4494, name = "Seahorn's Sealed Letter", note = "His secret letter, given to you to deliver in Sunken Treasure", blurb = "The tauren pirate of the Blackwater Raiders and Baron Revilgaz's most trusted advisor in Booty Bay.", gear = false },
+            { id = 4502, name = "Sample Elven Gem", note = "Proof of the treasure, brought to Seahorn in Sunken Treasure", blurb = "The tauren pirate of the Blackwater Raiders and Baron Revilgaz's most trusted advisor in Booty Bay.", gear = false },
+            { id = 3920, name = "Bloodsail Charts", note = "Brought to Seahorn in The Bloodsail Buccaneers", blurb = "The tauren pirate of the Blackwater Raiders and Baron Revilgaz's most trusted advisor in Booty Bay.", gear = false },
+            { id = 3921, name = "Bloodsail Orders", note = "Brought to Seahorn in The Bloodsail Buccaneers", blurb = "The tauren pirate of the Blackwater Raiders and Baron Revilgaz's most trusted advisor in Booty Bay.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Stranglethorn_Fishing_Extravaganza_(short_story)",
             "https://warcraft.wiki.gg/wiki/Fleet_Master_Seahorn",
@@ -4199,9 +4272,8 @@ ns.NPCS = {
              .. "Revilgaz first refuses, but after tasting Riggle's tastyfish he agrees to a fishing tournament, and Riggle goes off to seed the coastal waters with fish.",
         items = {
             { id = 19807, name = "Speckled Tastyfish", note = "Turned in to Riggle in the Grand Prize contest of the Stranglethorn Fishing Extravaganza", blurb = "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.", gear = false },
-            { id = 19970, name = "Arcanite Fishing Pole", note = "Grand Prize reward from Riggle Bassbait's Stranglethorn Fishing Extravaganza", blurb = "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.", gear = true },
-            { id = 19971, name = "High Test Eternium Fishing Line", note = "Grand Prize reward from Riggle Bassbait's Stranglethorn Fishing Extravaganza", blurb = "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.", gear = false },
-            { id = 19979, name = "Hook of the Master Angler", note = "Grand Prize reward from Riggle Bassbait's Stranglethorn Fishing Extravaganza", blurb = "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.", gear = true },
+            { id = 19970, name = "Arcanite Fishing Pole", note = "Reward of Master Angler, the Stranglethorn Fishing Extravaganza prize from Riggle Bassbait", blurb = "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.", gear = true },
+            { id = 19979, name = "Hook of the Master Angler", note = "Reward of Master Angler, the Stranglethorn Fishing Extravaganza prize from Riggle Bassbait", blurb = "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.", gear = true },
         },
         sources = {
             "https://warcraft.wiki.gg/wiki/Riggle_Bassbait",
@@ -4231,7 +4303,7 @@ ns.NPCS = {
         items = {
             { id = 5852, name = "Fuel Regulator Blueprints", note = "Turn-in: brought to Baron Revilgaz in Goblin Sponsorship (4)", blurb = "In Stranglethorn Fishing Extravaganza he is won over by Riggle's tastyfish and agrees to a fishing tournament.", gear = false },
             { id = 4034, name = "Stone of the Tides", note = "Turn-in: brought back to Revilgaz in The Curse of the Tides; drops from Gazban", blurb = "In Stranglethorn Fishing Extravaganza he is won over by Riggle's tastyfish and agrees to a fishing tournament.", gear = false },
-            { id = 4027, name = "Catelyn's Blade", note = "Turn-in: brought back to Revilgaz in The Curse of the Tides", blurb = "In Stranglethorn Fishing Extravaganza he is won over by Riggle's tastyfish and agrees to a fishing tournament.", gear = true },
+            { id = 4027, name = "Catelyn's Blade", note = "Turn-in: brought back to Revilgaz in The Curse of the Tides", blurb = "In Stranglethorn Fishing Extravaganza he is won over by Riggle's tastyfish and agrees to a fishing tournament.", gear = false },
             { id = 3960, name = "Bag of Water Elemental Bracers", note = "Quest item from Revilgaz for Magical Analysis; to be brought to Ansirem Runeweaver", blurb = "In Stranglethorn Fishing Extravaganza he is won over by Riggle's tastyfish and agrees to a fishing tournament.", gear = false },
         },
         sources = {
@@ -4259,7 +4331,7 @@ ns.NPCS = {
              .. "She joined the Blackwater Raiders as a pirate and became captain of the raider ship Neptulon's Bride. "
              .. "In the book Quest for Pandaria she owes a debt to the Steamwheedle Cartel, steals the Pearl of Pandaria from Li Li Stormstout, and later gives it back.",
         items = {
-            { id = 4027, name = "Catelyn's Blade", note = "Troll relic that Ansirem Runeweaver gave to his daughter Catelyn the Blade", blurb = "The troll relic blade her father Ansirem gave her. In Quest for Pandaria she steals a pearl to pay her debt.", gear = true },
+            { id = 4027, name = "Catelyn's Blade", note = "Troll relic that Ansirem Runeweaver gave to his daughter Catelyn the Blade", blurb = "The troll relic blade her father Ansirem gave her. In Quest for Pandaria she steals a pearl to pay her debt.", gear = false },
         },
         sources = {
             "https://warcraft.wiki.gg/wiki/Catelyn_the_Blade",
@@ -4394,7 +4466,9 @@ ns.NPCS = {
              .. "In the Temple of Atal'Hakkar he confirms that an Old God is corrupting the Emerald Dream. "
              .. "In Warcraft III he is called Furion Stormrage in Eternity's End, and Tyrande wakes him to fight the Burning Legion. "
              .. "In the novel Stormrage he is held captive in the Emerald Dream by the Nightmare Lord until he is freed, and he later marries Tyrande.",
-        items = {},
+        items = {
+            { id = 20600, name = "Malfurion's Signet Ring", note = "Malfurion's own ring, reward of Waking Legends", blurb = "The first druid, Keeper of the Grove. In World of Warcraft he appears only as an apparition, in Moonglade and a temple.", gear = true },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Malfurion_Stormrage",
             "https://warcraft.wiki.gg/wiki/Brothers_in_Blood_(WC3_Night_Elf)",
@@ -4487,7 +4561,9 @@ ns.NPCS = {
         story = "In World of Warcraft, Trenton Lighthammer is a night elf blacksmith of the Mithril Order near Gadgetzan's southern gate, where he trains armorsmiths and asks adventurers for troll temper from Zul'Farrak. "
              .. "In Traveler: The Spiral Path, he lets Aramar Thorne and his companions sleep in his tower. "
              .. "Aram and Trenton forge a new harpoon for Makasa, and Trenton gives Aram a new iron chain for his compass.",
-        items = {},
+        items = {
+            { id = 10418, name = "Glimmering Mithril Insignia", note = "Trenton makes it and gives it to you on joining the Mithril Order in Did You Lose This?", blurb = "Night elf blacksmith of the Mithril Order by Gadgetzan, who trains armorsmiths and wants troll temper from Zul'Farrak.", gear = true },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Trenton_Lighthammer",
             "https://warcraft.wiki.gg/wiki/Traveler:_The_Spiral_Path",
@@ -4577,7 +4653,7 @@ ns.NPCS = {
             { id = 21139, name = "Green Scepter Shard", note = "Turn-in: taken to Anachronos in The Champion Returns", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = false },
             { id = 21137, name = "Blue Scepter Shard", note = "Turn-in: objective of The Wrath of Neptulon, which ends with Anachronos", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = false },
             { id = 21138, name = "Red Scepter Shard", note = "Turn-in: dropped by Nefarian, taken to Anachronos in The Champion Returns", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = false },
-            { id = 21175, name = "The Scepter of the Shifting Sands", note = "Created by Anachronos; end of the Anachronos quest chain (Classic 1.9.0 to 4.0.3a)", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = true },
+            { id = 21175, name = "The Scepter of the Shifting Sands", note = "Created by Anachronos; end of the Anachronos quest chain (Classic 1.9.0 to 4.0.3a)", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = false },
             { id = 20415, name = "The War of the Shifting Sands", note = "Book provided for the Anachronos quest, which ends with him", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = false },
             { id = 22733, name = "Staff Head of Atiesh", note = "Turn-in: Anachronos wants it for Atiesh, the Befouled Greatstaff", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = false },
             { id = 22734, name = "Base of Atiesh", note = "Turn-in: Anachronos wants it for Atiesh, the Befouled Greatstaff; drops from C'Thun", blurb = "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.", gear = false },
@@ -4894,7 +4970,10 @@ ns.NPCS = {
              .. "After the Third War he crossed the sea to help Thrall found Durotar, and in The Founding of Durotar he sends Rexxar to gather shimmerweed. "
              .. "In World of Warcraft he leads the Frostwolf clan from Frostwolf Keep in Alterac Valley and commands the Horde in the battle against the Stormpike Guard. "
              .. "He still carries guilt over the early days of the Horde.",
-        items = {},
+        items = {
+            { id = 19483, name = "Peeling the Onion", note = "Guide to the Alterac Valley fight, written by Drek'Thar", blurb = "The Frostwolf shaman who trained Thrall and now leads the clan and the Horde in the battle of Alterac Valley.", gear = false },
+            { id = 18363, name = "Frost Shock and You", note = "Book by Drek'Thar; drops in Dire Maul and starts a shaman quest", blurb = "The Frostwolf shaman who trained Thrall and now leads the clan and the Horde in the battle of Alterac Valley.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Drek%27Thar",
             "https://warcraft.wiki.gg/wiki/To_Tame_a_Land_(WC3_Orc)",
@@ -5082,7 +5161,17 @@ ns.NPCS = {
              .. "Kel'Thuzad forces his body to obey, but Zeliek keeps his sanity and morals, which makes him a tragic figure forced to slay what he once held dear. "
              .. "In World of Warcraft he stands in Naxxramas above Stratholme with the other horsemen, overseeing the Military Quarter. "
              .. "In Forsaken Kingdom the Forsaken strike team kills him, but Leonid notes that the Scourge will simply resurrect him.",
-        items = {},
+        items = {
+            { id = 22811, name = "Soulstring", note = "Drops from the Four Horsemen in Naxxramas, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = true },
+            { id = 22691, name = "Corrupted Ashbringer", note = "Drops from the Four Horsemen in Naxxramas, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = true },
+            { id = 23071, name = "Leggings of Apocalypse", note = "Drops from the Four Horsemen in Naxxramas, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = true },
+            { id = 22809, name = "Maul of the Redeemed Crusader", note = "Drops from the Four Horsemen in Naxxramas, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = true },
+            { id = 23025, name = "Seal of the Damned", note = "Drops from the Four Horsemen in Naxxramas, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = true },
+            { id = 23027, name = "Warmth of Forgiveness", note = "Drops from the Four Horsemen in Naxxramas, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = true },
+            { id = 22349, name = "Desecrated Breastplate", note = "Tier 3 token that drops from the Four Horsemen, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = false },
+            { id = 22351, name = "Desecrated Robe", note = "Tier 3 token that drops from the Four Horsemen, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = false },
+            { id = 22350, name = "Desecrated Tunic", note = "Tier 3 token that drops from the Four Horsemen, including Zeliek", blurb = "Paladin of the Silver Hand turned Horseman of Naxxramas, who keeps his morals but is forced to slay what he held dear.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Sir_Zeliek",
             "https://warcraft.wiki.gg/wiki/War_of_the_Damned_(WC3_Undead)",
@@ -5364,6 +5453,7 @@ ns.NPCS = {
             { id = 18693, name = "Shivery Handwraps", note = "Drops from Ras Frostwhisper (loot table)", blurb = "Cult of the Damned mage who rose as a lich; he led the cultists out of Andorhal until Garek Bandarion cornered him.", gear = true },
             { id = 18695, name = "Spellbound Tome", note = "Drops from Ras Frostwhisper (loot table)", blurb = "Cult of the Damned mage who rose as a lich; he led the cultists out of Andorhal until Garek Bandarion cornered him.", gear = true },
             { id = 13521, name = "Recipe: Flask of Supreme Power", note = "Drops from Ras Frostwhisper (loot table)", blurb = "Cult of the Damned mage who rose as a lich; he led the cultists out of Andorhal until Garek Bandarion cornered him.", gear = false },
+            { id = 273112, name = "Blueprint: Alchemy Laboratory", note = "Drops from Ras Frostwhisper in Scholomance (WoW Forever only)", blurb = "Kel'Thuzad's favored pupil, a lich who oversees the necromancy school of Scholomance.", gear = false },
         },
         sources = {
             "https://warcraft.wiki.gg/wiki/Ras_Frostwhisper",
@@ -5749,7 +5839,9 @@ ns.NPCS = {
              .. "He is proud of his people's history and dislikes that outsiders reduce the city to a name like Dire Maul. "
              .. "In the novel Wolfheart, he tries to make amends and aid the kaldorei, but his Highborne mages are murdered in Darnassus. "
              .. "Maiev, who is behind the murders, lures him and his followers into a trap and kills his student Var'dyn Skyseeker, and Malfurion Stormrage and Jarod Shadowsong free the rest.",
-        items = {},
+        items = {
+            { id = 282404, name = "Narassin's Tome", note = "Handed to Mordent in the Befouled Water Globe secret (WoW Forever only)", blurb = "Leader of the Shen'dralar Highborne, who in WoW Forever mourns his kin at Evenshade's Overlook north of Dire Maul.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Mordent_Evenshade",
             "https://warcraft.wiki.gg/wiki/Wolfheart",
@@ -5935,7 +6027,9 @@ ns.NPCS = {
              .. "He is the first leader that newly risen Forsaken meet, and he sends them on their first tasks. "
              .. "He greets newcomers with the words \"All of the Forsaken must do what they can for the good of their brothers and sisters.\" "
              .. "In Warcraft III: Reforged, Forsaken Kingdom, Bernd asks the player to survey the villages damaged by the Scarlet Crusade, and Arren is the Deathknell stop on that tour.",
-        items = {},
+        items = {
+            { id = 2885, name = "Scarlet Crusade Documents", note = "Recovered for Arren in The Red Messenger; he sends them on in Vital Intelligence", blurb = "The Forsaken commander of Deathknell, the first leader newly risen Forsaken meet, who sends them on their first tasks.", gear = false },
+        },
         sources = {
             "https://warcraft.wiki.gg/wiki/Executor_Arren",
             "https://warcraft.wiki.gg/wiki/A_Scarlet_Flame_(WC3_Undead)",
@@ -5970,9 +6064,6 @@ ns.NPCS = {
             { id = 20036, name = "Fire Ruby", note = "Reward of Destroy Morphaz, which Xylem starts.", blurb = "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.", gear = true },
             { id = 20035, name = "Glacial Spike (dagger)", note = "Reward of Destroy Morphaz, which Xylem starts.", blurb = "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.", gear = true },
             { id = 20037, name = "Arcane Crystal Pendant", note = "Reward of Destroy Morphaz, which Xylem starts.", blurb = "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.", gear = true },
-            { id = 19984, name = "Ebon Mask", note = "Reward of The Azure Key, which Xylem starts.", blurb = "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.", gear = true },
-            { id = 20255, name = "Whisperwalk Boots", note = "Reward of The Azure Key, which Xylem starts.", blurb = "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.", gear = true },
-            { id = 19982, name = "Duskbat Drape", note = "Reward of The Azure Key, which Xylem starts.", blurb = "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.", gear = true },
         },
         sources = {
             "https://warcraft.wiki.gg/wiki/Archmage_Xylem",

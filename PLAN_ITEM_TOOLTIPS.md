@@ -65,3 +65,4 @@ Det går i den tooltipen som allerede vises.
 2. [x] Full tekst, gear-regel, teller, Shift, innstilling (2026-11-28; innstillingen er to avkrysningsbokser).
 3. [x] Tester og skjermbilder.
 4. [x] Item-innholdsrunden (2026-11-28): 363 nye items for 97 veteraner, se `.kritikk/ITEMS/REVIEW.md`.
+5. [x] Kontrollrunde (2026-11-29): Opus-stikkprøve av 45 items (`AUDIT_sample.md`) og alle 41 questbelønninger (`AUDIT_rewards.md`): 4 fjernet, 4 gear-flagg og 2 noter rettet. Leting etter manglende items for 70 veteraner + Forever-only-sider (`R1/R2_*`): 75 nye items for 22 veteraner. Totalt ca. 440 items.

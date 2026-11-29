@@ -276,6 +276,22 @@ def test_layout():
     assert "ITEMS IN WOW" not in [d for d, _ in layout(lua)]
     assert not any(t.text and "None recorded" in str(t.text) for t in g.textures.values())
 
+    # items that share a note become one line with a count; an item with its own note keeps its ID
+    lines = lua.eval(
+        """function()
+            local t = ns.UI.ItemLines({ { id = 1, name = "Axe", note = "Drops from him" },
+                { id = 2, name = "Head", note = "His head" }, { id = 3, name = "Bow", note = "Drops from him" },
+                { id = 4, name = "Cap", note = "" }, { id = 5, name = "Hat", note = "" } })
+            local plain = {}
+            for i, l in ipairs(t) do plain[i] = (l:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+            return plain
+        end"""
+    )()
+    lines = list(lines.values())
+    assert lines[0] == "Axe, Bow\nDrops from him (2)", lines
+    assert lines[1].startswith("Head · ") and "2" in lines[1] and lines[1].endswith("\nHis head"), lines
+    assert len(lines) == 4 and lines[2].startswith("Cap · ") and lines[3].startswith("Hat · "), lines
+
     # a books-only entry has no THROUGH THE AGES header; the cover is shown with the model
     lua.eval(
         """function()

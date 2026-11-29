@@ -1,0 +1,407 @@
+[
+ {
+  "npc": 10184,
+  "npcname": "Onyxia",
+  "id": 17966,
+  "name": "Onyxia Hide Backpack",
+  "note": "Drops from Onyxia in Onyxia's Lair",
+  "blurb": "In the novel Beyond the Dark Portal Deathwing sends her and Nefarian to secure the Blackrock orcs as his new force.",
+  "gear": false
+ },
+ {
+  "npc": 344,
+  "npcname": "Magistrate Solomon",
+  "id": 11366,
+  "name": "Helendis Riverhorn's Letter",
+  "note": "Turn-in: delivered to Solomon in The True Masters",
+  "blurb": "In the novel Traveler he declares Greydon Thorne dead so that Ceya Northbrooke can marry Robb Glade.",
+  "gear": false
+ },
+ {
+  "npc": 8379,
+  "npcname": "Archmage Xylem",
+  "id": 19982,
+  "name": "Duskbat Drape",
+  "note": "Reward of The Azure Key, which Xylem starts.",
+  "blurb": "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.",
+  "gear": true
+ },
+ {
+  "npc": 15989,
+  "npcname": "Sapphiron",
+  "id": 23045,
+  "name": "Shroud of Dominion",
+  "note": "Drops from Sapphiron in Naxxramas.",
+  "blurb": "The blue dragon who fought Arthas and Anub'arak over his hoard, then was raised as a Scourge frost wyrm.",
+  "gear": true
+ },
+ {
+  "npc": 15989,
+  "npcname": "Sapphiron",
+  "id": 23549,
+  "name": "Fortitude of the Scourge",
+  "note": "Shoulder enchant drop from Sapphiron (Tank).",
+  "blurb": "The blue dragon who fought Arthas and Anub'arak over his hoard, then was raised as a Scourge frost wyrm.",
+  "gear": false
+ },
+ {
+  "npc": 10508,
+  "npcname": "Ras Frostwhisper",
+  "id": 18693,
+  "name": "Shivery Handwraps",
+  "note": "Drops from Ras Frostwhisper (loot table)",
+  "blurb": "Cult of the Damned mage who rose as a lich; he led the cultists out of Andorhal until Garek Bandarion cornered him.",
+  "gear": true
+ },
+ {
+  "npc": 4421,
+  "npcname": "Charlga Razorflank",
+  "id": 6693,
+  "name": "Agamaggan's Clutch",
+  "note": "Drops from Charlga Razorflank in Razorfen Kraul.",
+  "blurb": "In the novel Traveler: The Spiral Path she is said to have shaped most of the thorn dome of Razorfen Downs.",
+  "gear": true
+ },
+ {
+  "npc": 10440,
+  "npcname": "Baron Rivendare",
+  "id": 16687,
+  "name": "Magister's Leggings",
+  "note": "Drops from Baron Rivendare in Stratholme (Dungeon Set 1)",
+  "blurb": "Cult of the Damned traitor who tortured captive soldiers in the Capital City sewers; Garek kills him in Stratholme.",
+  "gear": true
+ },
+ {
+  "npc": 8379,
+  "npcname": "Archmage Xylem",
+  "id": 20255,
+  "name": "Whisperwalk Boots",
+  "note": "Reward of The Azure Key, which Xylem starts.",
+  "blurb": "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.",
+  "gear": true
+ },
+ {
+  "npc": 2542,
+  "npcname": "Catelyn the Blade",
+  "id": 4027,
+  "name": "Catelyn's Blade",
+  "note": "Troll relic that Ansirem Runeweaver gave to his daughter Catelyn the Blade",
+  "blurb": "The troll relic blade her father Ansirem gave her. In Quest for Pandaria she steals a pearl to pay her debt.",
+  "gear": true
+ },
+ {
+  "npc": 250660,
+  "npcname": "The Baron",
+  "id": 271205,
+  "name": "Abomination Bones",
+  "note": "Drops from The Baron in Ruins of Lordaeron.",
+  "blurb": "Grand Marshal Garithos, who condemned Kael'thas; Sylvanas had him killed and the Forsaken stitched him back together.",
+  "gear": true
+ },
+ {
+  "npc": 4630,
+  "npcname": "Pozzik",
+  "id": 5848,
+  "name": "Hollow Vulture Bone",
+  "note": "Turn-in: 10 gathered for Pozzik in Load Lightening",
+  "blurb": "In the novel Traveler: The Spiral Path he officiates the Annual Boat Race that he co-founded with Fizzle Brassbolts.",
+  "gear": false
+ },
+ {
+  "npc": 11832,
+  "npcname": "Keeper Remulos",
+  "id": 21139,
+  "name": "Green Scepter Shard",
+  "note": "Handed out by Remulos to start The Champion Returns",
+  "blurb": "In the novel Stormrage Xavius uses him as a pawn to trap Malfurion, until he is cleansed of the corruption.",
+  "gear": false
+ },
+ {
+  "npc": 5709,
+  "npcname": "Shade of Eranikus",
+  "id": 10847,
+  "name": "Dragon's Call",
+  "note": "Drops from the Shade of Eranikus in Temple of Atal'Hakkar",
+  "blurb": "In the novel Stormrage he first refuses to help, then carries Tyrande and Broll and sacrifices himself for Ysera.",
+  "gear": true
+ },
+ {
+  "npc": 10813,
+  "npcname": "Balnazzar",
+  "id": 13359,
+  "name": "Crown of Tyranny",
+  "note": "Drops from Balnazzar in Stratholme (Classic)",
+  "blurb": "The dreadlord who seized Lordaeron's capital from Arthas with his brothers, then lost it to Sylvanas.",
+  "gear": true
+ },
+ {
+  "npc": 1284,
+  "npcname": "Archbishop Benedictus",
+  "id": 2944,
+  "name": "Cursed Eye of Paleth",
+  "note": "Turn-in: objective of Cleansing the Eye, which Benedictus ends",
+  "blurb": "In the novel The Shattering he leads the Cathedral of Light's memorial service for those who fell against the Lich King.",
+  "gear": true
+ },
+ {
+  "npc": 332,
+  "npcname": "Master Mathias Shaw",
+  "id": 8687,
+  "name": "Sealed Description of Thredd's Visitor",
+  "note": "Turn-in: brought to Shaw in Shadow of the Past",
+  "blurb": "SI:7's spymaster, who in the short story Blood of Our Fathers helps search for the missing King Varian.",
+  "gear": false
+ },
+ {
+  "npc": 15192,
+  "npcname": "Anachronos",
+  "id": 21139,
+  "name": "Green Scepter Shard",
+  "note": "Turn-in: taken to Anachronos in The Champion Returns",
+  "blurb": "Bronze dragon who, in The War of the Shifting Sands, calls the other dragonflights against the qiraji.",
+  "gear": false
+ },
+ {
+  "npc": 4421,
+  "npcname": "Charlga Razorflank",
+  "id": 6692,
+  "name": "Pronged Reaver",
+  "note": "Drops from Charlga Razorflank in Razorfen Kraul.",
+  "blurb": "In the novel Traveler: The Spiral Path she is said to have shaped most of the thorn dome of Razorfen Downs.",
+  "gear": true
+ },
+ {
+  "npc": 10440,
+  "npcname": "Baron Rivendare",
+  "id": 22409,
+  "name": "Tunic of the Crescent Moon",
+  "note": "Drops from Baron Rivendare in Stratholme (Classic)",
+  "blurb": "Cult of the Damned traitor who tortured captive soldiers in the Capital City sewers; Garek kills him in Stratholme.",
+  "gear": true
+ },
+ {
+  "npc": 8379,
+  "npcname": "Archmage Xylem",
+  "id": 20085,
+  "name": "Arcane Shard",
+  "note": "Brought to Xylem in Destroy Morphaz.",
+  "blurb": "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.",
+  "gear": false
+ },
+ {
+  "npc": 15989,
+  "npcname": "Sapphiron",
+  "id": 23548,
+  "name": "Might of the Scourge",
+  "note": "Shoulder enchant drop from Sapphiron (Physical dps).",
+  "blurb": "The blue dragon who fought Arthas and Anub'arak over his hoard, then was raised as a Scourge frost wyrm.",
+  "gear": false
+ },
+ {
+  "npc": 12939,
+  "npcname": "Doctor Gustaf VanHowzen",
+  "id": 16991,
+  "name": "Triage Bandage",
+  "note": "Quest item Gustaf hands out in Triage (Alliance)",
+  "blurb": "In Jaina Proudmoore: Tides of War he stays in Theramore and tends the injured soldiers after the Horde attacks.",
+  "gear": false
+ },
+ {
+  "npc": 10435,
+  "npcname": "Magistrate Barthilas",
+  "id": 23198,
+  "name": "Idol of Brutality",
+  "note": "Drops from Magistrate Barthilas in Stratholme",
+  "blurb": "In Of Blood and Honor he is Tirion Fordring's second, who oversees his prosecution and plans Eitrigg's execution.",
+  "gear": true
+ },
+ {
+  "npc": 3387,
+  "npcname": "Jorn Skyseer",
+  "id": 5103,
+  "name": "Washte Pawne's Feather",
+  "note": "Brought to Jorn in Washte Pawne.",
+  "blurb": "In the novel The Shattering he shelters Baine Bloodhoof and his loyal forces after Magatha seizes Thunder Bluff.",
+  "gear": false
+ },
+ {
+  "npc": 10813,
+  "npcname": "Balnazzar",
+  "id": 13353,
+  "name": "Book of the Dead",
+  "note": "Drops from Balnazzar in Stratholme (Classic)",
+  "blurb": "The dreadlord who seized Lordaeron's capital from Arthas with his brothers, then lost it to Sylvanas.",
+  "gear": true
+ },
+ {
+  "npc": 4706,
+  "npcname": "Razzeric",
+  "id": 6726,
+  "name": "Razzeric's Customized Seatbelt",
+  "note": "Reward for Safety First (2), which ends with Razzeric",
+  "blurb": "In the novel Traveler: The Spiral Path he pilots the speedboat Guzzler to second place, then protests the result.",
+  "gear": true
+ },
+ {
+  "npc": 332,
+  "npcname": "Master Mathias Shaw",
+  "id": 7674,
+  "name": "Delivery to Mathias",
+  "note": "Turn-in: Keryn Sylvius's package delivered to Shaw in Seek out SI: 7",
+  "blurb": "SI:7's spymaster, who in the short story Blood of Our Fathers helps search for the missing King Varian.",
+  "gear": false
+ },
+ {
+  "npc": 10812,
+  "npcname": "Grand Crusader Dathrohan",
+  "id": 13360,
+  "name": "Gift of the Elven Magi",
+  "note": "Drops from Balnazzar in Stratholme (Classic encounter loot table).",
+  "blurb": "Silver Hand knight who put his friend Tirion Fordring on trial in Of Blood and Honor; Balnazzar later took his body.",
+  "gear": true
+ },
+ {
+  "npc": 269127,
+  "npcname": "Image of Archmage Modera",
+  "id": 277507,
+  "name": "Dalaran Sewer Key",
+  "note": "Provided by her image for Heart of Disruption (permanent key, not a quest item)",
+  "blurb": "Council of Six archmage who warned Kel'Thuzad of heresy; in the novel Stormrage she holds back the Nightmare.",
+  "gear": false
+ },
+ {
+  "npc": 2055,
+  "npcname": "Master Apothecary Faranell",
+  "id": 9436,
+  "name": "Faranell's Parcel",
+  "note": "Provided by Apothecary Lydon, delivered to Faranell for Venom to the Undercity",
+  "blurb": "In the novel Arthas: Rise of the Lich King he shows Sylvanas the New Plague by making two prisoners drink it.",
+  "gear": false
+ },
+ {
+  "npc": 16376,
+  "npcname": "Craftsman Wilhelm",
+  "id": 22701,
+  "name": "Polar Leggings",
+  "note": "Reward of The Only Song I Know..., Wilhelm's recipe quest",
+  "blurb": "In the novel Blood Ties he works his forge at Light's Hope Chapel, where Arator the Redeemer visits him.",
+  "gear": true
+ },
+ {
+  "npc": 15341,
+  "npcname": "General Rajaxx",
+  "id": 21492,
+  "name": "Manslayer of the Qiraji",
+  "note": "Dropped by General Rajaxx in the Ruins of Ahn'Qiraj (named drop)",
+  "blurb": "In The War of the Shifting Sands he leads the qiraji and silithid against the night elves and kills Valstann Staghelm.",
+  "gear": true
+ },
+ {
+  "npc": 10439,
+  "npcname": "Ramstein the Gorger",
+  "id": 13372,
+  "name": "Slavedriver's Cane",
+  "note": "Drops from Ramstein the Gorger in Stratholme.",
+  "blurb": "Stitched Scourge abomination who stands among the undead in Stratholme as Garek Bandarion hunts Baron Rivendare.",
+  "gear": true
+ },
+ {
+  "npc": 3387,
+  "npcname": "Jorn Skyseer",
+  "id": 5099,
+  "name": "Hoof of Lakota'mani",
+  "note": "Brought to Jorn in Lakota'mani.",
+  "blurb": "In the novel The Shattering he shelters Baine Bloodhoof and his loyal forces after Magatha seizes Thunder Bluff.",
+  "gear": false
+ },
+ {
+  "npc": 10184,
+  "npcname": "Onyxia",
+  "id": 18423,
+  "name": "Head of Onyxia",
+  "note": "Drops from Onyxia in Onyxia's Lair (Alliance version)",
+  "blurb": "Her head: Deathwing's daughter, sent with Nefarian to secure the Blackrock orcs in Beyond the Dark Portal.",
+  "gear": false
+ },
+ {
+  "npc": 10812,
+  "npcname": "Grand Crusader Dathrohan",
+  "id": 18717,
+  "name": "Hammer of the Grand Crusader",
+  "note": "Drops from Balnazzar in the Scarlet Bastion.",
+  "blurb": "Silver Hand knight who put his friend Tirion Fordring on trial in Of Blood and Honor; Balnazzar later took his body.",
+  "gear": true
+ },
+ {
+  "npc": 4047,
+  "npcname": "Zor Lonetree",
+  "id": 5942,
+  "name": "Jeweled Pendant",
+  "note": "Turn-in: objective of Marg Speaks, then brought to Zor for Report to Zor (ends at Zor)",
+  "blurb": "In the novel Stormrage Malfurion contacts him for help against the Nightmare Lord when the Emerald Nightmare strikes.",
+  "gear": false
+ },
+ {
+  "npc": 10508,
+  "npcname": "Ras Frostwhisper",
+  "id": 13952,
+  "name": "Iceblade Hacker",
+  "note": "Drops from Ras Frostwhisper (loot table)",
+  "blurb": "Cult of the Damned mage who rose as a lich; he led the cultists out of Andorhal until Garek Bandarion cornered him.",
+  "gear": true
+ },
+ {
+  "npc": 10440,
+  "npcname": "Baron Rivendare",
+  "id": 16709,
+  "name": "Shadowcraft Pants",
+  "note": "Drops from Baron Rivendare in Stratholme (Dungeon Set 1)",
+  "blurb": "Cult of the Damned traitor who tortured captive soldiers in the Capital City sewers; Garek kills him in Stratholme.",
+  "gear": true
+ },
+ {
+  "npc": 250660,
+  "npcname": "The Baron",
+  "id": 268518,
+  "name": "Head of the Baron",
+  "note": "Alliance drop from him; Captain Truman wants it for \"Abominable Creatures\"",
+  "blurb": "Grand Marshal Garithos, who condemned Kael'thas; Sylvanas had him killed and the Forsaken stitched him back together.",
+  "gear": false
+ },
+ {
+  "npc": 10440,
+  "npcname": "Baron Rivendare",
+  "id": 13505,
+  "name": "Runeblade of Baron Rivendare",
+  "note": "Drops from Baron Rivendare in Stratholme (Classic)",
+  "blurb": "Cult of the Damned traitor who tortured captive soldiers in the Capital City sewers; Garek kills him in Stratholme.",
+  "gear": true
+ },
+ {
+  "npc": 3057,
+  "npcname": "Cairne Bloodhoof",
+  "id": 18643,
+  "name": "Cairne's Hoofprint",
+  "note": "Quest item acquired from Cairne in the Children's Week quest \"Cairne's Hoofprint\"",
+  "blurb": "Tauren chieftain who tells Thrall of the Oracle and fights at his side; Rexxar must win his aid in Old Hatreds.",
+  "gear": false
+ },
+ {
+  "npc": 15990,
+  "npcname": "Kel'Thuzad",
+  "id": 23053,
+  "name": "Stormrage's Talisman of Seething",
+  "note": "Drops from Kel'Thuzad in Naxxramas (40-man loot)",
+  "blurb": "The necromancer who spread the plague and summoned Archimonde. While the phylactery lasts, he returns.",
+  "gear": true
+ },
+ {
+  "npc": 10540,
+  "npcname": "Vol'jin",
+  "id": 4883,
+  "name": "Admiral Proudmoore's Orders",
+  "note": "Provided by Gar'Thok for The Admiral's Orders (2), delivered to Vol'jin in Orgrimmar",
+  "blurb": "Darkspear witch doctor who made Rexxar and friends spirit wyverns; in The Judgment he is tested at First Home.",
+  "gear": false
+ }
+]

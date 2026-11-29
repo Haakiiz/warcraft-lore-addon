@@ -1,0 +1,371 @@
+[
+ {
+  "npc": 7937,
+  "npcname": "High Tinker Mekkatorque",
+  "id": 9623,
+  "name": "Civinad Robes",
+  "note": "Reward from The Grand Betrayal, which Mekkatorque starts",
+  "blurb": "In the short story Cut Short he leads the gnomes to retake Gnomeregan and cuts Thermaplugg in half with his own trap.",
+  "gear": true
+ },
+ {
+  "npc": 7937,
+  "npcname": "High Tinker Mekkatorque",
+  "id": 9625,
+  "name": "Dual Reinforced Leggings",
+  "note": "Reward from The Grand Betrayal, which Mekkatorque starts",
+  "blurb": "In the short story Cut Short he leads the gnomes to retake Gnomeregan and cuts Thermaplugg in half with his own trap.",
+  "gear": true
+ },
+ {
+  "npc": 7937,
+  "npcname": "High Tinker Mekkatorque",
+  "id": 9624,
+  "name": "Triprunner Dungarees",
+  "note": "Reward from The Grand Betrayal, which Mekkatorque starts",
+  "blurb": "In the short story Cut Short he leads the gnomes to retake Gnomeregan and cuts Thermaplugg in half with his own trap.",
+  "gear": true
+ },
+ {
+  "npc": 2708,
+  "npcname": "Archmage Malin",
+  "id": 4975,
+  "name": "Vigilant Buckler",
+  "note": "Reward of Malin's Request (2), which Malin ends.",
+  "blurb": "In the novella Elegy he holds portals open at the Wizard's Sanctum for night elf refugees from Teldrassil.",
+  "gear": true
+ },
+ {
+  "npc": 2708,
+  "npcname": "Archmage Malin",
+  "id": 15104,
+  "name": "Wingborne Boots",
+  "note": "Reward of Malin's Request (2), which Malin ends.",
+  "blurb": "In the novella Elegy he holds portals open at the Wizard's Sanctum for night elf refugees from Teldrassil.",
+  "gear": true
+ },
+ {
+  "npc": 4706,
+  "npcname": "Razzeric",
+  "id": 6726,
+  "name": "Razzeric's Customized Seatbelt",
+  "note": "Reward for Safety First (2), which ends with Razzeric",
+  "blurb": "In the novel Traveler: The Spiral Path he pilots the speedboat Guzzler to second place, then protests the result.",
+  "gear": true
+ },
+ {
+  "npc": 4706,
+  "npcname": "Razzeric",
+  "id": 6727,
+  "name": "Razzeric's Racing Grips",
+  "note": "Reward for Safety First (2), which ends with Razzeric",
+  "blurb": "In the novel Traveler: The Spiral Path he pilots the speedboat Guzzler to second place, then protests the result.",
+  "gear": true
+ },
+ {
+  "npc": 4454,
+  "npcname": "Fizzle Brassbolts",
+  "id": 6729,
+  "name": "Fizzle's Zippy Lighter",
+  "note": "Reward for News for Fizzle, which ends with him",
+  "blurb": "In the novel Traveler: The Spiral Path he led a protest with Razzeric after the Annual Speedbarge Boat Race.",
+  "gear": true
+ },
+ {
+  "npc": 4968,
+  "npcname": "Lady Jaina Proudmoore",
+  "id": 6757,
+  "name": "Jaina's Signet Ring",
+  "note": "Lady Jaina's own ring, quest reward from The Missing Diplomat (17)",
+  "blurb": "Her own ring: the sorceress who stood with Arthas, then led the human survivors and allied with Thrall.",
+  "gear": true
+ },
+ {
+  "npc": 2263,
+  "npcname": "Marshal Redpath",
+  "id": 270072,
+  "name": "Alterac Assassin's Gloves",
+  "note": "Reward of Crushridge Warmongers, which Redpath starts.",
+  "blurb": "In the novel Tides of Darkness he is Southshore's headman, who greets Anduin Lothar, Khadgar and the Stormwind refugees.",
+  "gear": true
+ },
+ {
+  "npc": 2263,
+  "npcname": "Marshal Redpath",
+  "id": 5249,
+  "name": "Burning Sliver",
+  "note": "Reward of Crushridge Warmongers, which Redpath starts.",
+  "blurb": "In the novel Tides of Darkness he is Southshore's headman, who greets Anduin Lothar, Khadgar and the Stormwind refugees.",
+  "gear": true
+ },
+ {
+  "npc": 2263,
+  "npcname": "Marshal Redpath",
+  "id": 3763,
+  "name": "Lunar Buckler",
+  "note": "Reward of Crushridge Warmongers, which Redpath starts.",
+  "blurb": "In the novel Tides of Darkness he is Southshore's headman, who greets Anduin Lothar, Khadgar and the Stormwind refugees.",
+  "gear": true
+ },
+ {
+  "npc": 8379,
+  "npcname": "Archmage Xylem",
+  "id": 20036,
+  "name": "Fire Ruby",
+  "note": "Reward of Destroy Morphaz, which Xylem starts.",
+  "blurb": "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.",
+  "gear": true
+ },
+ {
+  "npc": 8379,
+  "npcname": "Archmage Xylem",
+  "id": 20035,
+  "name": "Glacial Spike (dagger)",
+  "note": "Reward of Destroy Morphaz, which Xylem starts.",
+  "blurb": "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.",
+  "gear": true
+ },
+ {
+  "npc": 8379,
+  "npcname": "Archmage Xylem",
+  "id": 20037,
+  "name": "Arcane Crystal Pendant",
+  "note": "Reward of Destroy Morphaz, which Xylem starts.",
+  "blurb": "One of the randomly named enemy archmage heroes defending human bases in Stonetalon against Grom's Warsong clan.",
+  "gear": true
+ },
+ {
+  "npc": 2285,
+  "npcname": "Count Remington Ridgewell",
+  "id": 15860,
+  "name": "Blinkstrike Armguards",
+  "note": "Reward of Delivery to Ridgewell, which Ridgewell ends.",
+  "blurb": "In the novel Before the Storm he greets Fredrik Farley in Stormwind Keep and serves drinks at King Anduin's meeting.",
+  "gear": true
+ },
+ {
+  "npc": 2285,
+  "npcname": "Count Remington Ridgewell",
+  "id": 15861,
+  "name": "Swiftfoot Treads",
+  "note": "Reward of Delivery to Ridgewell, which Ridgewell ends.",
+  "blurb": "In the novel Before the Storm he greets Fredrik Farley in Stormwind Keep and serves drinks at King Anduin's meeting.",
+  "gear": true
+ },
+ {
+  "npc": 269127,
+  "npcname": "Image of Archmage Modera",
+  "id": 279837,
+  "name": "Fallen Guard's Pendant",
+  "note": "Reward of Starving Arcane, a quest for her image",
+  "blurb": "Council of Six archmage who warned Kel'Thuzad of heresy; in the novel Stormrage she holds back the Nightmare.",
+  "gear": true
+ },
+ {
+  "npc": 269127,
+  "npcname": "Image of Archmage Modera",
+  "id": 279838,
+  "name": "Arcane Infused Rod",
+  "note": "Reward of Starving Arcane, a quest for her image",
+  "blurb": "Council of Six archmage who warned Kel'Thuzad of heresy; in the novel Stormrage she holds back the Nightmare.",
+  "gear": true
+ },
+ {
+  "npc": 269127,
+  "npcname": "Image of Archmage Modera",
+  "id": 279839,
+  "name": "Spellguard Pauldrons",
+  "note": "Reward of Heart of Disruption (Alliance), a quest for her image",
+  "blurb": "Council of Six archmage who warned Kel'Thuzad of heresy; in the novel Stormrage she holds back the Nightmare.",
+  "gear": true
+ },
+ {
+  "npc": 269127,
+  "npcname": "Image of Archmage Modera",
+  "id": 279840,
+  "name": "Renewing Footpads",
+  "note": "Reward of Heart of Disruption (Alliance), a quest for her image",
+  "blurb": "Council of Six archmage who warned Kel'Thuzad of heresy; in the novel Stormrage she holds back the Nightmare.",
+  "gear": true
+ },
+ {
+  "npc": 269127,
+  "npcname": "Image of Archmage Modera",
+  "id": 279841,
+  "name": "Defender of Dalaran",
+  "note": "Reward of Heart of Disruption (Alliance), a quest for her image",
+  "blurb": "Council of Six archmage who warned Kel'Thuzad of heresy; in the novel Stormrage she holds back the Nightmare.",
+  "gear": true
+ },
+ {
+  "npc": 8929,
+  "npcname": "Princess Moira Bronzebeard",
+  "id": 12545,
+  "name": "Eye of Orgrimmar",
+  "note": "Quest reward from The Princess Saved?, given by Moira (ends at Thrall)",
+  "blurb": "In the novel The Shattering she returns to Ironforge with her infant son to claim the throne; Varian spares her.",
+  "gear": true
+ },
+ {
+  "npc": 8929,
+  "npcname": "Princess Moira Bronzebeard",
+  "id": 12548,
+  "name": "Magni's Will",
+  "note": "Quest reward from The Princess's Surprise, given by Moira (ends at King Magni)",
+  "blurb": "In the novel The Shattering she returns to Ironforge with her infant son to claim the throne; Varian spares her.",
+  "gear": true
+ },
+ {
+  "npc": 8929,
+  "npcname": "Princess Moira Bronzebeard",
+  "id": 12543,
+  "name": "Songstone of Ironforge",
+  "note": "Quest reward from The Princess's Surprise, given by Moira (ends at King Magni)",
+  "blurb": "In the novel The Shattering she returns to Ironforge with her infant son to claim the throne; Varian spares her.",
+  "gear": true
+ },
+ {
+  "npc": 9598,
+  "npcname": "Arei",
+  "id": 11874,
+  "name": "Clouddrift Mantle",
+  "note": "Reward from Ancient Spirit, the escort quest that starts with Arei (Classic)",
+  "blurb": "In the novel Stormrage the Ancient of War fights the Emerald Nightmare from within the Dream and leads Broll to Zaetar.",
+  "gear": true
+ },
+ {
+  "npc": 9598,
+  "npcname": "Arei",
+  "id": 11873,
+  "name": "Ethereal Mist Cape",
+  "note": "Reward from Ancient Spirit, the escort quest that starts with Arei (Classic)",
+  "blurb": "In the novel Stormrage the Ancient of War fights the Emerald Nightmare from within the Dream and leads Broll to Zaetar.",
+  "gear": true
+ },
+ {
+  "npc": 1855,
+  "npcname": "Tirion Fordring",
+  "id": 16058,
+  "name": "Fordring's Seal",
+  "note": "Reward for In Dreams, which ends with Tirion",
+  "blurb": "The Silver Hand knight who frees the orc Eitrigg from execution in the novel Of Blood and Honor.",
+  "gear": true
+ },
+ {
+  "npc": 1855,
+  "npcname": "Tirion Fordring",
+  "id": 15411,
+  "name": "Mark of Fordring",
+  "note": "Reward for In Dreams, which ends with Tirion",
+  "blurb": "The Silver Hand knight who frees the orc Eitrigg from execution in the novel Of Blood and Honor.",
+  "gear": true
+ },
+ {
+  "npc": 15077,
+  "npcname": "Riggle Bassbait",
+  "id": 19970,
+  "name": "Arcanite Fishing Pole",
+  "note": "Grand Prize reward from Riggle Bassbait's Stranglethorn Fishing Extravaganza",
+  "blurb": "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.",
+  "gear": true
+ },
+ {
+  "npc": 15077,
+  "npcname": "Riggle Bassbait",
+  "id": 19971,
+  "name": "High Test Eternium Fishing Line",
+  "note": "Grand Prize reward from Riggle Bassbait's Stranglethorn Fishing Extravaganza",
+  "blurb": "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.",
+  "gear": false
+ },
+ {
+  "npc": 15077,
+  "npcname": "Riggle Bassbait",
+  "id": 19979,
+  "name": "Hook of the Master Angler",
+  "note": "Grand Prize reward from Riggle Bassbait's Stranglethorn Fishing Extravaganza",
+  "blurb": "In Stranglethorn Fishing Extravaganza he wins over Baron Revilgaz with tastyfish and gets his tournament.",
+  "gear": true
+ },
+ {
+  "npc": 16376,
+  "npcname": "Craftsman Wilhelm",
+  "id": 22700,
+  "name": "Glacial Leggings",
+  "note": "Reward of The Only Song I Know..., Wilhelm's recipe quest",
+  "blurb": "In the novel Blood Ties he works his forge at Light's Hope Chapel, where Arator the Redeemer visits him.",
+  "gear": true
+ },
+ {
+  "npc": 16376,
+  "npcname": "Craftsman Wilhelm",
+  "id": 22699,
+  "name": "Icebane Leggings",
+  "note": "Reward of The Only Song I Know..., Wilhelm's recipe quest",
+  "blurb": "In the novel Blood Ties he works his forge at Light's Hope Chapel, where Arator the Redeemer visits him.",
+  "gear": true
+ },
+ {
+  "npc": 16376,
+  "npcname": "Craftsman Wilhelm",
+  "id": 22702,
+  "name": "Icy Scale Leggings",
+  "note": "Reward of The Only Song I Know..., Wilhelm's recipe quest",
+  "blurb": "In the novel Blood Ties he works his forge at Light's Hope Chapel, where Arator the Redeemer visits him.",
+  "gear": true
+ },
+ {
+  "npc": 16376,
+  "npcname": "Craftsman Wilhelm",
+  "id": 22701,
+  "name": "Polar Leggings",
+  "note": "Reward of The Only Song I Know..., Wilhelm's recipe quest",
+  "blurb": "In the novel Blood Ties he works his forge at Light's Hope Chapel, where Arator the Redeemer visits him.",
+  "gear": true
+ },
+ {
+  "npc": 3188,
+  "npcname": "Master Gadrin",
+  "id": 4945,
+  "name": "Faintly Glowing Skull",
+  "note": "Quest reward from Minshina's Skull, which Master Gadrin gives",
+  "blurb": "In the short story The Judgment he mentors Vol'jin and Zalazane, then confirms the death of Sen'jin after First Home.",
+  "gear": false
+ },
+ {
+  "npc": 5387,
+  "npcname": "High Explorer Magellas",
+  "id": 271716,
+  "name": "Explorer's League Dustcover",
+  "note": "Reward of Prehistoric Prism, which Magellas ends.",
+  "blurb": "In the novel The Shattering he tries to decipher the Ulduar tablet and translates Magni's ritual for Anduin.",
+  "gear": true
+ },
+ {
+  "npc": 5387,
+  "npcname": "High Explorer Magellas",
+  "id": 271767,
+  "name": "Healer's Staff",
+  "note": "Reward of Prehistoric Prism, which Magellas ends.",
+  "blurb": "In the novel The Shattering he tries to decipher the Ulduar tablet and translates Magni's ritual for Anduin.",
+  "gear": true
+ },
+ {
+  "npc": 5387,
+  "npcname": "High Explorer Magellas",
+  "id": 271766,
+  "name": "Heavehammer",
+  "note": "Reward of Prehistoric Prism, which Magellas ends.",
+  "blurb": "In the novel The Shattering he tries to decipher the Ulduar tablet and translates Magni's ritual for Anduin.",
+  "gear": true
+ },
+ {
+  "npc": 576,
+  "npcname": "Watcher Ladimore",
+  "id": 2000,
+  "name": "Archeus",
+  "note": "Reward of A Daughter's Love, which Watcher Ladimore starts",
+  "blurb": "In Terror by Torchlight she commands the Night Watch and is found mortally wounded after facing the Necromancer.",
+  "gear": true
+ }
+]

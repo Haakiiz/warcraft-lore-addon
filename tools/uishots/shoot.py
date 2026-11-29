@@ -36,6 +36,7 @@ SHOTS = [  # scenario, crop (frame names, or box:x0,y0,x1,y1 on the 1920x1080 sc
     ("item_tip", "GameTooltip"),
     ("item_tip_gear", "GameTooltip"),
     ("lore_items", "WarcraftLoreFrame"),
+    ("lore_items_lethon", "WarcraftLoreFrame"),
 ]
 
 
