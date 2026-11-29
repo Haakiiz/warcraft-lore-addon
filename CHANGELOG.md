@@ -1,5 +1,19 @@
 # Warcraft Lore – changelog
 
+## v1.2.0
+
+- **Veteran lore in item tooltips.** 441 items that belong to 118 veterans now say who they belong to. Hover over the
+  Abominable Head from the Ruins of Lordaeron and the tooltip reads "Warcraft Lore: The Baron (TFT · FK)" plus a short line
+  about Garithos. This covers the veteran's own things, drops from them, items you hand in to them, and quest rewards
+  from quests that are about them. Chat links show it too; comparison tooltips do not.
+- **Never in the way on gear.** Gear (210 of the items) only gets the one name line. Other items show the short text
+  the first three times, then only the name line. Hold **Shift** to see the text again.
+- **Two new settings:** turn item lore off, or keep it to one line for every item.
+- **Lore window:** the new "Items in WoW" section groups items that share a source. Baron Rivendare's 24 items now take
+  three lines.
+- The items include Kel'Thuzad's phylactery, Onyxia's and Nefarian's heads, the Emerald Dragons' loot, the Four
+  Horsemen's loot and WoW Forever items such as Narassin's Tome.
+
 ## v1.1.0
 
 - **No more pings for old friends.** The nearby alert (sound, chat line and pill) now only comes for veterans you
