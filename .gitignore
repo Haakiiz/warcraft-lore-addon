@@ -9,4 +9,13 @@ tools/research/npcs_*.json
 .kritikk/HIGH/*_tmp/
 .env
 .kritikk/*/_cache_*.json
+
+# Scratch: raw wiki downloads, run logs, local test pages, agent worktrees
+.kritikk/*/_books.json
+.kritikk/*/_pages.json
 .kritikk/*/_*.log
+.kritikk/*/w/
+.kritikk/*/v/
+simulering/_*
+.claude/worktrees/
+.claude/scheduled_tasks.lock

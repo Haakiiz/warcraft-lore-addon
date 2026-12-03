@@ -1,5 +1,15 @@
 # Warcraft Lore – changelog
 
+## v1.3.0
+
+- **Old friends stay quiet when you target them too.** The small pill that pops up when you target a veteran now
+  only comes the first time you target one you have never met. Targeting Thrall for the tenth time is silent; `/wcl`
+  still opens his story, and an open lore window still follows your target.
+- **Link veterans in chat.** Shift-click a veteran in the Veterans list, shift-click the portrait in the lore window,
+  or type `/wcl link` with a veteran targeted. It puts `[Warcraft Lore: Thrall]` in your chat box. Other players with
+  the addon see a link they can click to read the story; everyone else sees the plain text. Shift-click a link to
+  pass it on.
+
 ## v1.2.0
 
 - **Veteran lore in item tooltips.** 441 items that belong to 118 veterans now say who they belong to. Hover over the

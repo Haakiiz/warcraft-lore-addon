@@ -565,6 +565,47 @@ function C.After(fn, seconds)
     fn()
 end
 
+-------------------------------------------------------------------- Chat links (ChatLinks.lua)
+-- Puts text into the open chat box, or opens the chat box with it. Returns true on success.
+function C.InsertChatText(text)
+    local insert = ChatEdit_InsertLink or (type(ChatFrameUtil) == "table" and ChatFrameUtil.InsertLink)
+    if type(insert) == "function" then
+        local ok, done = pcall(insert, text)
+        if ok and done then
+            return true
+        end
+    end
+    local open = ChatFrame_OpenChat or (type(ChatFrameUtil) == "table" and ChatFrameUtil.OpenChat)
+    if type(open) == "function" then
+        return (pcall(open, text))
+    end
+    noteMissing("ChatFrame_OpenChat")
+    return false
+end
+
+-- Adds fn as a message filter for every event in the list. Returns true if it could.
+function C.AddChatFilter(events, fn)
+    local add = ChatFrame_AddMessageEventFilter
+        or (type(ChatFrameUtil) == "table" and ChatFrameUtil.AddMessageEventFilter)
+    if type(add) ~= "function" then
+        noteMissing("ChatFrame_AddMessageEventFilter")
+        return false
+    end
+    for _, event in ipairs(events) do
+        pcall(add, event, fn)
+    end
+    return true
+end
+
+-- Calls fn(link, text, button) after every chat link click. Returns true if it could.
+function C.HookLinkClick(fn)
+    if type(hooksecurefunc) ~= "function" or type(SetItemRef) ~= "function" then
+        noteMissing("SetItemRef")
+        return false
+    end
+    return (pcall(hooksecurefunc, "SetItemRef", fn))
+end
+
 -- True while a Shift key is held.
 function C.IsShiftDown()
     if type(IsShiftKeyDown) ~= "function" then

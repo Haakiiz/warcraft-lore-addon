@@ -1,12 +1,12 @@
 # ROADMAP – Warcraft Lore
 
 **Mål: 1000 downloads på CurseForge.**
-Nå: **69** (2026-10-20, v0.8.1). Siden: https://www.curseforge.com/wow/addons/rts-veterans
+Nå: **227** (2026-12-03, v1.2.0). Siden: https://www.curseforge.com/wow/addons/rts-veterans
 
 Status: [x] ferdig · [~] delvis · [ ] gjenstår · ★ = størst effekt på downloads.
 
-> Addonen har allerede mer innhold enn de fleste lore-addons (130 veteraner, journal, 41 achievements,
-> kartnåler, minnesmerker, to temaer, tre språk). Det som stopper veksten nå er **synlighet og publikum**,
+> Addonen har allerede mer innhold enn de fleste lore-addons (168 veteraner, 441 gjenstander, journal,
+> 59 achievements, kartnåler, minnesmerker, to temaer, tre språk, Forever og Classic Era). Det som stopper veksten nå er **synlighet og publikum**,
 > ikke funksjoner. Derfor kommer markedsføring og flere spillklienter før nye funksjoner i denne planen.
 >
 > Merk: CurseForge teller hver nedlasting av en fil, også når appen oppdaterer addonen for en eksisterende
@@ -21,6 +21,7 @@ Skriv inn tallet fra CurseForge-siden hver mandag.
 |------------|----------:|---------|------------------------|
 | 2026-10-15 |        59 | v0.8.0  | Utgangspunkt           |
 | 2026-10-20 |        69 | v0.8.1  | Ny beskrivelse og nye skjermbilder; v0.8.1 (minnesmerke-filtre, Ansirem) |
+| 2026-12-03 |       227 | v1.2.0  | v0.9–v1.2: bibliotek, Classic Era, Forever 1.0-lansering, rolige varsler, gjenstander. ~3,6 nedlastinger/dag siden 20.10 |
 
 ## Milepæl 1 – Butikkvinduet (59 → 100)
 
@@ -30,20 +31,29 @@ Folk som finner siden skal forstå addonen på fem sekunder. Billig, og må gjø
       v0.7 og v0.8 (Journal, achievements, minnesmerker, tysk/fransk, WC2-temaet). Limt inn på CurseForge.
 - [~] ★ **Nye skjermbilder i WC2-temaet** (lagt inn 2026-10-20) + én kort GIF (gjenstår) (target Thrall → tooltip → lore-vindu → achievement-banner).
       Hovedbildet er det første folk ser i søket. De seks bildene i galleriet viser det gamle utseendet.
-- [ ] **Kategorier og tagger på CurseForge**: legg til «Achievements», «Map & Minimap», «Roleplay» og «Quests & Leveling»
-      i tillegg til dagens, så addonen dukker opp i flere lister.
+- [~] **Kategorier og tagger på CurseForge**: «Roleplay», «Quests & Leveling» og «Tooltip» er på (sjekket 2026-12-03).
+      Gjenstår: «Achievements» og «Map & Minimap» (Manage Project → Categories), så addonen dukker opp i flere lister.
 - [x] **Forklar `/wcl auto`** og hvordan man slår av alerts på siden (avsnittet «Too chatty?» i beskrivelsen).
 - [ ] **Spilltest-gjelden** (se TODO.md og TASKS.md): alert-pill, minimapknapp, toast-teksturer, `/wcl list`, WC2-temaet.
       Én Lua-feil i første økt gir avinstallasjon og en dårlig kommentar.
 
 ## Milepæl 2 – Bli funnet (100 → 250)
 
-- [ ] ★ **Lore-innlegg der Forever-spillerne er**: Forever-subreddit og Discord.
+- [~] ★ **Lore-innlegg der Forever-spillerne er**: Forever-subreddit og Discord. *6 ferdige utkast i
+      `media/lore-posts.md` (2026-12-03), med kortversjon for Discord. Håkon poster selv, maks ett i uka.*
       Ikke «sjekk ut addonen min», men «Visste du at denne NPC-en i Barrens var med i et Warcraft III-oppdrag?»
       med et skjermbilde, og lenken nederst. Én historie per innlegg; 130 veteraner = mange innlegg.
-- [ ] **Last opp til Wago Addons og WoWInterface** i tillegg til CurseForge.
-      Packageren støtter begge (`WAGO_API_TOKEN`, `WOWI_API_TOKEN` + `X-Wago-ID`/`X-WoWI-ID` i .toc).
-      Teller ikke mot CurseForge-målet, men gir nye brukere og ryktespredning.
+- [ ] ⏰ **PÅMINNELSE TIL HÅKON (lagt inn 2026-12-03): Last opp til Wago Addons og WoWInterface.**
+      Workflowen er klar (v1.3): `release.yml` sender `WAGO_API_TOKEN` og `WOWI_API_TOKEN`, og packageren hopper
+      over sidene til ID-ene står i .toc. Det som gjenstår krever kontoene dine (ca. 20 min):
+      1. **Wago:** logg inn på addons.wago.io med GitHub, lag prosjektet «Warcraft Lore», kopier prosjekt-ID-en.
+         Lag en API-nøkkel under kontoinnstillingene.
+      2. **WoWInterface:** lag konto, last opp første zip for hånd (siden må finnes før API-et virker),
+         noter tallet i adressen (`/downloads/info<ID>`). Lag en API-token i filkontrollpanelet.
+      3. Legg nøklene inn som GitHub-secrets `WAGO_API_TOKEN` og `WOWI_API_TOKEN`
+         (repo → Settings → Secrets and variables → Actions).
+      4. Gi meg de to ID-ene, så legger jeg `## X-Wago-ID:` og `## X-WoWI-ID:` i begge .toc-filene.
+      Teller ikke mot CurseForge-målet, men gir nye brukere (mange Classic-spillere bruker Wago-appen).
 - [ ] **Gjør GitHub-repoet offentlig** og lenk til det fra CurseForge (Source/Issues). Gir tillit og bidragsytere.
 - [ ] **Svar på hver kommentar** på CurseForge innen et døgn, og nevn rettelsen i changelogen.
 
@@ -51,16 +61,13 @@ Folk som finner siden skal forstå addonen på fem sekunder. Billig, og må gjø
 
 Forever er en liten klient. De store publikumene er Classic Era/Anniversary og Retail.
 
-- [ ] ★★ **Classic Era-bygg** (`WarcraftLore_Vanilla.toc`). *Påbegynt 2026-11-02 på `session/classic-era`: egen TOC
-      (11509), nivåtak 60, oppføringer med `forever = true` filtreres bort. Gjenstår: test i Classic-klienten.* Det meste av databasen er hentet fra Wowhead Classic,
-      så NPC-ID-ene og koordinatene passer allerede. Compat.lua samler de versjonsavhengige kallene.
-      *Gjenstår:* Classic har andre uiMapID-er, mangler `issecretvalue`, har ikke `Settings.RegisterCanvasLayoutCategory`
-      på alle klienter, og Season of Discovery-ID-ene (Uther, Gregory) finnes bare der.
-      Krever at du (eller en tester) kan logge inn på Classic. Dette er det enkeltpunktet som kan gi flest downloads.
+- [x] ★★ **Classic Era-bygg** (`WarcraftLore_Vanilla.toc`, v0.10.0): samme nedlasting, nivåtak 60, Forever-only
+      oppføringer filtreres bort. CurseForge viser nå både Forever (1.60.1) og Classic (1.15.9).
 - [ ] ★ **Retail-bygg** (`WarcraftLore_Mainline.toc`). Samme API som Forever, men mange NPC-er har ny ID, nytt sted
       eller er borte etter Cataclysm. Krever en egen gjennomgang av dataene, sone for sone. Gjør Classic Era først.
-- [ ] **Delbare veterankort i chatten** (`|Hwclvet:ID|h[Thrall]|h`, hook på `SetItemRef`). Andre spillere ser lenken
-      og spør hva det er – gratis reklame inne i spillet.
+- [x] **Delbare veterankort i chatten** (v1.3): `[Warcraft Lore: Thrall]` sendes som ren tekst; med addonen blir det
+      en klikkbar lenke (`garrmission:wcl` + hook på `SetItemRef`). Andre spillere ser teksten og spør hva det er.
+      *Må testes i spillet: lenke i guild/say, klikk, shift-klikk.*
 - [ ] **Flere språk**: esES og ruRU (store CurseForge-publikum), senere ptBR, koKR, zhCN.
       `L`-tabellen fra v0.7 finnes; koreansk og kinesisk trenger `STANDARD_TEXT_FONT`.
 
@@ -75,7 +82,7 @@ Forever er en liten klient. De store publikumene er Classic Era/Anniversary og R
 - [ ] **Raskere lister** med 350+ oppføringer: bygg ved åpning, gjenbruk rader, cache på NPC-ID.
 - [ ] **Bidragsformat** for nye NPC-er og rettelser: GitHub issue-mal + `tests/validate_db.py` i Actions på hver PR.
 
-## Ferdig (v0.1–v0.8)
+## Ferdig (v0.1–v1.3)
 
 - [x] Tooltip-linje, lore-vindu med 3D-portrett, «Through the ages» og «Related» (v0.1–v0.5)
 - [x] Nærhetsvarsel med samlede varsler i byer, `/wcl test`, `/wcl why` (v0.1–v0.5)
@@ -89,13 +96,20 @@ Forever er en liten klient. De store publikumene er Classic Era/Anniversary og R
 - [x] Warcraft II-tema som standard, med bryter til klassisk utseende (v0.8)
 - [x] Automatisk utgivelse til CurseForge ved tag (`.github/workflows/release.yml`)
 - [x] Bibliotek: 18 History of Warcraft-bøker, 16 veteraner i høynivå-dungeons/raids/AV, full kvalitetssjekk (v0.9)
+- [x] Classic Era-støtte (v0.10), 1.0 for Forever-lanseringen (v1.0), rolige varsler bare for nye veteraner (v1.1)
+- [x] Gjenstander med lore i tooltips: 441 gjenstander hos 118 veteraner (v1.2)
+- [x] Target-pillen bare for nye veteraner, veteranlenker i chatten (v1.3)
 
 ## Anbefalt rekkefølge
 
-1. Milepæl 1 i sin helhet (en kveld eller to): beskrivelse, bilder, GIF, tagger, spilltest.
-2. Første lore-innlegg på Reddit/Discord samme uke som de nye bildene er oppe.
-3. Classic Era-bygget. Størst effekt, men mest arbeid og krever testing på en Classic-klient.
-4. Deretter én synlig nyhet per oppdatering (chatlenker, språk, nye soner), hver med et eget innlegg.
+*Oppdatert 2026-12-03.*
+
+1. Gi ut v1.3 (chatlenker) og test lenkene i spillet.
+2. Post det første lore-innlegget (`media/lore-posts.md`, forslag: Gordo eller The Baron) samme uke.
+3. Legg til de to manglende CurseForge-kategoriene (5 minutter).
+4. Wago + WoWInterface når du har tid (påminnelsen i Milepæl 2).
+5. Deretter én synlig nyhet per oppdatering (språk, TomTom-pil, nye soner), hver med et eget innlegg.
+   Retail-bygget er det neste store løftet når veksten flater ut.
 
 Bakgrunn: den simulerte tidslinjen «Sagaen om Warcraft Lore» (`simulering/story.js`,
 https://claude.ai/artifact/2hq7XRetf3PKrCvDYLs2WC) var kilden til mange av funksjonsønskene over.
