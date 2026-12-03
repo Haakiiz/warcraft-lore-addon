@@ -74,6 +74,21 @@ local function buildPortrait(inner)
     holder:SetSize(RING, RING)
     holder:SetPoint("TOPLEFT", PAD - 6, -(HEADER + 8))
 
+    -- Shift-click on the portrait links the shown veteran in chat.
+    holder:EnableMouse(true)
+    holder:SetScript("OnMouseUp", function()
+        if shownNPC and ns.ChatLinks and C.IsShiftDown() then
+            ns.ChatLinks.Insert(ns.NPCS[shownNPC])
+        end
+    end)
+    -- Taking the mouse must not stop the window being dragged by its portrait.
+    holder:RegisterForDrag("LeftButton")
+    holder:SetScript("OnDragStart", function() frame:StartMoving() end)
+    holder:SetScript("OnDragStop", function()
+        frame:StopMovingOrSizing()
+        savePosition()
+    end)
+
     portrait = holder:CreateTexture(nil, "ARTWORK")
     portrait:SetSize(58, 58)
     portrait:SetPoint("CENTER")

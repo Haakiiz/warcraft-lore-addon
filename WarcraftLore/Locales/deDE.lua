@@ -316,3 +316,10 @@ L["Tells of %s"] = "Erzählt von %s"
 L["%d places"] = "%d Orte"
 L["Student of History"] = "Geschichtsstudent"
 L["Read every History of Warcraft book."] = "Lies jedes Buch der Reihe „History of Warcraft“."
+
+-- v1.3: chat links
+L["the chat link"] = "den Chat-Link"
+L["Chat links are not available in this client."] = "Chat-Links sind in diesem Client nicht verfügbar."
+L["Target a veteran (or open one in the lore window) and type /wcl link."] = "Visiere einen Veteranen an (oder öffne einen im Lore-Fenster) und tippe /wcl link."
+L["Could not open the chat box."] = "Das Chatfenster konnte nicht geöffnet werden."
+L["/wcl link – link your target's veteran in chat (or shift-click a veteran in the list)"] = "/wcl link – den Veteranen deines Ziels im Chat verlinken (oder Shift-Klick auf einen Veteranen in der Liste)"

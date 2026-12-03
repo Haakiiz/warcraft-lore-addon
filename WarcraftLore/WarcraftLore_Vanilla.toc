@@ -25,3 +25,4 @@ Minimap.lua
 MapPins.lua
 Options.lua
 Share.lua
+ChatLinks.lua

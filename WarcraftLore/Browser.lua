@@ -834,6 +834,11 @@ local function acquireRow(i)
     end)
     r:SetScript("OnClick", function(self)
         closePopup()
+        -- Shift-click links the veteran in chat, like an item.
+        if self.item and not self.item.memorial and ns.ChatLinks and C.IsShiftDown() then
+            ns.ChatLinks.Insert(self.item.entry)
+            return
+        end
         if self.item and not ns.FeatureOff("window") then
             -- The lore window sits in a higher strata than this window, so it opens on top,
             -- docked next to this one.

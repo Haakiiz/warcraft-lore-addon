@@ -817,6 +817,26 @@ local function cmdShow()
     end
 end
 
+-- /wcl link: puts a link to your target's veteran (or the one in the open lore window) in the chat box.
+local function cmdLink()
+    if not ns.ChatLinks then
+        chat(L["Chat links are not available in this client."])
+        return
+    end
+    local entry = ns.Lookup("target")
+    if not entry then
+        local shown = ns.UI and ns.UI.GetShownNPC and ns.UI.GetShownNPC()
+        entry = shown and ns.NPCS[shown]
+    end
+    if not entry then
+        chat(L["Target a veteran (or open one in the lore window) and type /wcl link."])
+        return
+    end
+    if not ns.ChatLinks.Insert(entry) then
+        chat(L["Could not open the chat box."])
+    end
+end
+
 local function cmdID()
     if noTarget(chat, L["You have no target."]) then
         return
@@ -875,6 +895,33 @@ end
 -- per session: chat line, sound and the pill. Only veterans the player has never met (on any
 -- character, any NPC ID of the merged veteran) are announced: walking past an old friend is silent.
 local alerted = {}
+
+-- Set when Core.lua loads: a meeting stored before this is from an earlier session.
+local SESSION_START = type(time) == "function" and time() or 0
+
+-- True when this NPC's veteran (any of its merged NPC IDs) was met in an earlier session.
+-- A veteran first met a moment ago (by mouseover, just before the click) still counts as new.
+local function metBeforeSession(npcID)
+    local group = ns.VeteranOf(npcID)
+    for _, id in ipairs(group and group.ids or { npcID }) do
+        local e = metEntry(id)
+        if e and (tonumber(e.first) or 0) < SESSION_START then
+            return true
+        end
+    end
+    return false
+end
+
+-- Marks every NPC ID of npcID's veteran in set.
+local function markGroup(set, npcID)
+    local group = ns.VeteranOf(npcID)
+    for _, id in ipairs(group and group.ids or { npcID }) do
+        set[id] = true
+    end
+end
+
+-- Veterans whose target pill has been shown this session.
+local targetPilled = {}
 
 -- True when this NPC's veteran (any of its merged NPC IDs) has been met before.
 local function metBefore(npcID)
@@ -1223,6 +1270,7 @@ local function cmdHelp()
     chat(L["/wcl minimap – show or hide the minimap button (now: %s)"]:format(
         (WarcraftLoreDB.minimap and WarcraftLoreDB.minimap.hide) and L["hidden"] or L["shown"]))
     chat(L["/wcl why – explain why your target is or is not recognised"])
+    chat(L["/wcl link – link your target's veteran in chat (or shift-click a veteran in the list)"])
     chat(L["/wcl test – show a test alert (small pill, chat line, sound)"])
     chat(L["/wcl journal – open the Lore Journal (your achievements)"])
     chat(L["/wcl reset – move the windows back to the center"])
@@ -1250,7 +1298,7 @@ end
 
 local COMMANDS = {
     [""] = cmdShow, id = cmdID, list = cmdList, browse = cmdList, minimap = cmdMinimap,
-    auto = cmdAuto, alert = cmdAlert, test = cmdTest, ["alert test"] = cmdTest, why = cmdWhy,
+    auto = cmdAuto, alert = cmdAlert, link = cmdLink, test = cmdTest, ["alert test"] = cmdTest, why = cmdWhy,
     debug = cmdDebug,
     journal = function()
         if ns.Journal then
@@ -1333,6 +1381,9 @@ local onAddonLoaded = guard("init", L["the addon setup"], function()
             chat(L["Found no way to hook tooltips in this client, so the tooltip line is off. Type /wcl debug."])
         end
     end)()
+    if ns.ChatLinks then
+        guard("chatlink-hook", L["the chat link"], ns.ChatLinks.Init)()
+    end
     guard("memorial-hook", L["the memorial tooltip line"], function()
         ns.memorialHook = C.HookObjectTooltip(onObjectTooltip)
     end)()
@@ -1347,12 +1398,16 @@ local onTargetChanged = guard("target", L["the target alert"], function()
     end
     local entry, npcID, _, name = ns.Lookup("target")
     if entry then
+        local known = metBeforeSession(npcID)
         ns.MarkMet(npcID)
         if WarcraftLoreDB.auto and not ns.FeatureOff("window") then
             if ns.UI.IsShown() then
                 ns.UI.ShowEntry(npcID, entry, "target")   -- already open: follow the target
-            elseif ns.Toast then
-                ns.Toast.Show(npcID, entry, name, "target") -- otherwise a small pill; click for the story
+            elseif ns.Toast and not known and not alerted[npcID] and not targetPilled[npcID] then
+                -- A small pill (click for the story), only the first time a veteran never met
+                -- before is targeted; old friends stay quiet (/wcl still opens their story).
+                markGroup(targetPilled, npcID)
+                ns.Toast.Show(npcID, entry, name, "target")
             end
         end
     end

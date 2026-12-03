@@ -14,6 +14,10 @@ permissions:
 env:
   CF_API_KEY: ${{ secrets.CF_API_KEY }}
   GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+  # Wago and WoWInterface: the packager only uploads there once the TOCs have X-Wago-ID / X-WoWI-ID
+  # and these secrets are set (see ROADMAP.md, milestone 2). Until then it skips them.
+  WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+  WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
 
 jobs:
   release:
@@ -51,6 +55,7 @@ jobs:
           python3 tests/test_classic.py
           python3 tests/test_theme.py
           python3 tests/test_item_tooltip.py
+          python3 tests/test_v13.py
 
       - name: Release notes (newest CHANGELOG section only)
         run: python3 tools/release_notes.py CHANGELOG.md RELEASE_NOTES.md
