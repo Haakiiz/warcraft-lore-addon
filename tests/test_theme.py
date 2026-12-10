@@ -1,7 +1,7 @@
 """The two looks in Style.lua (Lua 5.1 via lupa, fake client from test_journal.py): Warcraft II is the
 default (also for saved settings without a theme), ApplyTheme changes the colors inside the shared
 tables, every window header gets a switch button, the switch saves the theme and reloads (after the
-confirmation popup when the client has one), and the WC2 panels have a bevel while badges stay flat.
+confirmation popup when the client has one), and the WC2 panels and badges have a bevel.
 
 Usage: python tests/test_theme.py   (needs: pip install lupa)
 """
@@ -46,7 +46,7 @@ def main():
                    and ev("ns.Style.ThemeLabel('wc2')") == "Warcraft II look"
                    and ev("ns.Style.ThemeLabel('classic')") == "Classic look"))
 
-    # WC2 panels: shadow on top/left, the edge color on bottom/right; badges keep one color.
+    # WC2 panels: shadow on top/left, the edge color on bottom/right; badges are bronze plates.
     lua.execute("""
         local S = ns.Style
         panel = S.box(UIParent)
@@ -60,8 +60,10 @@ def main():
     r.append(check("WC2 panel: bottom and right take the edge color",
                    abs(ev("panel.edges[2].color[1]") - ev("ns.Style.COL.gold[1]")) < 1e-6
                    and abs(ev("panel.edges[4].color[1]") - ev("ns.Style.COL.gold[1]")) < 1e-6))
-    r.append(check("WC2 badge keeps one color on all edges",
-                   all(abs(ev(f"tag.edges[{i}].color[1]") - ev("ns.Style.COL.gold[1]")) < 1e-6 for i in range(1, 5))))
+    # WC2 badges are the bronze plate art (Wc2Tag); the drawn edges are hidden.
+    r.append(check("WC2 badge is the bronze plate art with no drawn edges",
+                   ev("tag.plate ~= nil")
+                   and all(ev(f"tag.edges[{i}].color[4]") == 0 for i in range(1, 5))))
 
     # A window in each theme: frame art, inner panel, header with close and switch button.
     for theme, other in (("wc2", "classic"), ("classic", "wc2")):
@@ -122,6 +124,8 @@ def main():
     toc = (ADDON / "WarcraftLore.toc").read_text(encoding="utf-8")
     r.append(check("theme textures exist", (ADDON / "Textures" / "WC2Leather.tga").exists()
                    and (ADDON / "Textures" / "WC2Stone.tga").exists()))
+    used = ("Wc2Corner", "Wc2Banner", "Wc2Ornament", "Wc2Divider", "Wc2Parchment", "Wc2PortraitRing", "Wc2Tag")
+    r.append(check("WC2 art from design/nano exists", all((ADDON / "Textures" / f"{n}.tga").exists() for n in used)))
     r.append(check("Locale.lua loads before Style.lua", toc.index("Locale.lua") < toc.index("Style.lua")))
 
     passed = sum(1 for x in r if x)

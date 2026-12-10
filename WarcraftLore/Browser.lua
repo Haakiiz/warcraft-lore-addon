@@ -56,6 +56,7 @@ local rows = {}
 local popup, popupOwner
 local hoverRow
 local ctlLevel, catchLevel                -- frame levels: controls sit above the popup's click catcher
+local onParchment = false                 -- WC2: the list sits on parchment with dark ink (set in Init)
 
 local function hideBookOnly()
     return type(WarcraftLoreDB) == "table" and WarcraftLoreDB.hideBookOnly == true
@@ -774,6 +775,9 @@ local function applyRowState(r)
         r.sel:Hide()
     end
     local nc = (r.met or selected) and COL.title or COL.text
+    if onParchment then
+        nc = (r.met or selected) and S.INK or S.ink(COL.text)   -- met stands out: the darkest ink
+    end
     r.nameText:SetTextColor(nc[1], nc[2], nc[3])
 end
 
@@ -787,7 +791,11 @@ local function acquireRow(i)
     r:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -(i - 1) * ROW_H)
     C.RegisterClicks(r)
     r.alt = r:CreateTexture(nil, "BACKGROUND", nil, 0)     -- every other row is a little lighter
-    r.alt:SetColorTexture(1, 1, 1, 0.025)
+    if onParchment then
+        r.alt:SetColorTexture(0.35, 0.22, 0.08, 0.07)
+    else
+        r.alt:SetColorTexture(1, 1, 1, 0.025)
+    end
     r.alt:SetAllPoints()
     if i % 2 == 0 then r.alt:Show() else r.alt:Hide() end
     r.sel = r:CreateTexture(nil, "BACKGROUND", nil, 1)     -- shown in the lore window right now
@@ -810,12 +818,12 @@ local function acquireRow(i)
     r.nameText:SetPoint("LEFT", COL_MARK, 0)
     r.nameText:SetJustifyV("MIDDLE")
     r.nameText:SetWordWrap(false)
-    r.zoneText = text(r, C.FONT_BODY, 11, COL.muted)
+    r.zoneText = text(r, C.FONT_BODY, 11, onParchment and S.ink(COL.muted) or COL.muted)
     r.zoneText:SetPoint("LEFT", COL_MARK + COL_NAME, 0)
     r.zoneText:SetWidth(ZONE_W - 4)
     r.zoneText:SetJustifyV("MIDDLE")
     r.zoneText:SetWordWrap(false)
-    r.gamesText = text(r, C.FONT_BODY, 11, COL.dim)         -- dim "·" separators; the codes carry their own color
+    r.gamesText = text(r, C.FONT_BODY, 11, onParchment and S.ink(COL.dim) or COL.dim)         -- dim "·" separators; the codes carry their own color
     r.gamesText:SetPoint("RIGHT", -10, 0)
     r.gamesText:SetJustifyH("RIGHT")
     r.gamesText:SetJustifyV("MIDDLE")
@@ -868,7 +876,7 @@ local function fillRow(r, it)
     local limit = COL_NAME - 8
     r.nameText:SetWidth(math.max(20, math.min(math.ceil(r.nameText:GetStringWidth()) + 1, limit)))
     r.zoneText:SetText(it.entry.zone or "")
-    r.gamesText:SetText(it.label)
+    r.gamesText:SetText(onParchment and S.Inkify(it.label) or it.label)
     applyRowState(r)
     r:Show()
 end
@@ -1120,6 +1128,9 @@ local function buildProgress(inner)
     progress.fill = solid(progress, "ARTWORK", COL.met)
     progress.fill:SetPoint("TOPLEFT", progress.track, "TOPLEFT")
     progress.fill:SetPoint("BOTTOMLEFT", progress.track, "BOTTOMLEFT")
+    if onParchment then
+        S.barFrame(progress, progress.track, 14)
+    end
 
     -- Small text button at the right end: opens the Lore Journal (achievements).
     local jb = raise(CreateFrame("Button", nil, progress))
@@ -1220,6 +1231,9 @@ local function buildSearch(inner, above)
     holder:SetSize(CONTENT_W, 24)
     holder:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -8)
     holder:SetColors(COL.inner, 1, COL.headerLine, 1)
+    if onParchment then
+        S.dressInset(holder, 28)
+    end
 
     local glass = holder:CreateTexture(nil, "ARTWORK")
     glass:SetTexture(TEX .. "Magnifier")
@@ -1283,6 +1297,9 @@ local function filterButton(parent, width, withChevron)
         b.chevron:SetSize(10, 10)
         b.chevron:SetPoint("RIGHT", -8, 0)
         b.chevron:SetVertexColor(COL.muted[1], COL.muted[2], COL.muted[3])
+    end
+    if onParchment then
+        S.dressInset(b, 26)
     end
     b.active, b.open, b.hover = false, false, false
     local function paint(self)
@@ -1469,8 +1486,11 @@ local function buildList(inner, above)
     local head = CreateFrame("Frame", nil, inner)
     head:SetSize(CONTENT_W, 15)
     head:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -6)
+    if onParchment then
+        head:SetFrameLevel(inner:GetFrameLevel() + 3)
+    end
     local function heading(str)
-        local fs = text(head, C.FONT_BODY, 9, COL.violet)
+        local fs = text(head, C.FONT_BODY, 9, onParchment and S.ink(COL.gold) or COL.violet)
         fs:SetText(str)
         return fs
     end
@@ -1479,7 +1499,7 @@ local function buildList(inner, above)
     local appears = heading(L["APPEARS IN"])
     appears:SetPoint("TOPRIGHT", -10, 0)
     appears:SetJustifyH("RIGHT")
-    local line = solid(head, "BORDER", COL.divider)
+    local line = solid(head, "BORDER", onParchment and S.ink(COL.gold) or COL.divider)
     line:SetPoint("BOTTOMLEFT"); line:SetPoint("BOTTOMRIGHT"); line:SetHeight(1)
 
     scroll = raise(CreateFrame("ScrollFrame", nil, inner))
@@ -1512,12 +1532,23 @@ local function buildList(inner, above)
     thumb:Hide()
     scrollHit = makeDraggable(track, thumb, scroll, closePopup)
 
-    emptyText = text(inner, C.FONT_BODY, 12, COL.muted)
+    -- WC2: the list (column heads and rows) lies on one parchment sheet.
+    local textHolder = inner
+    if onParchment then
+        local sheet = S.parchment(inner)
+        textHolder = sheet          -- the "no match" lines go on the sheet, not under it
+        sheet:SetFrameLevel(inner:GetFrameLevel() + 1)
+        sheet:SetPoint("TOPLEFT", head, "TOPLEFT", -8, 8)
+        sheet:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 4, -6)
+        scroll:SetPoint("BOTTOMRIGHT", inner, "BOTTOMRIGHT", -PAD - 4, PAD + 6)
+    end
+
+    emptyText = text(textHolder, C.FONT_BODY, 12, onParchment and S.INK or COL.muted)
     emptyText:SetPoint("TOP", scroll, "TOP", 0, -40)
     emptyText:SetJustifyH("CENTER")
     emptyText:SetText(L["No veterans match."])
     emptyText:Hide()
-    emptyHint = text(inner, C.FONT_BODY, 11, COL.muted)
+    emptyHint = text(textHolder, C.FONT_BODY, 11, onParchment and S.ink(COL.muted) or COL.muted)
     emptyHint:SetPoint("TOP", emptyText, "BOTTOM", 0, -4)
     emptyHint:SetJustifyH("CENTER")
     emptyHint:SetText(L["Try another name, or clear the filters."])
@@ -1543,6 +1574,7 @@ function Browser.Init()
     frame:Hide()
     C.RegisterEscapeClose(frame)
     catchLevel = frame:GetFrameLevel() + 20
+    onParchment = S.IsWC2()
     ctlLevel = catchLevel + 5
 
     S.buildFrameArt(frame, W, H)

@@ -43,6 +43,7 @@ local gameBoxes, sections = {}, {}
 local relatedBlock         -- "Related" section with one clickable row per related veteran
 local agesHeader, booksHeader   -- "Through the ages" / "In the books" headings
 local booksBlock
+local sourcesBlock        -- "Sources": one clickable row per address (click: copy box)
 local bookRows = {}      -- compact one-line rows, one per book appearance
 
 local function savePosition()
@@ -130,10 +131,15 @@ local function buildPortrait(inner)
         ringParts[i] = t
     end
     portraitRing = ringFrame:CreateTexture(nil, "OVERLAY")
-    portraitRing:SetTexture(TEX .. "RingThin")
-    portraitRing:SetSize(66, 66)
     portraitRing:SetPoint("CENTER")
-    portraitRing:SetVertexColor(COL.violet[1], COL.violet[2], COL.violet[3])
+    if S.IsWC2() then -- the riveted gold ring; its hole is about 73 % of its width
+        portraitRing:SetTexture(TEX .. "Wc2PortraitRing")
+        portraitRing:SetSize(80, 80)
+    else
+        portraitRing:SetTexture(TEX .. "RingThin")
+        portraitRing:SetSize(66, 66)
+        portraitRing:SetVertexColor(COL.violet[1], COL.violet[2], COL.violet[3])
+    end
 
     local x0 = PAD - 6 + RING + 8
     local wText = INNER_W - x0 - PAD
@@ -242,14 +248,23 @@ local function setPortrait(entry, unit, npcID)
 end
 
 -------------------------------------------------------------------- scrolling content
+-- WC2: sections are a centered title between gold lines over a parchment panel with dark ink;
+-- the title band is taller than the classic label line, and rows of the Related and Sources
+-- blocks start under it.
+local SECTION_TOP = 22     -- classic; UI.Init sets the WC2 value
+local PANEL_PAD = 10       -- text inset inside a parchment panel
+
 local function gameBox(i)
     if gameBoxes[i] then
         return gameBoxes[i]
     end
-    local b = box(content)
+    local wc2 = S.IsWC2()
+    local b = wc2 and S.parchment(content) or box(content)
     b:SetWidth(CONTENT_W)
     b.bar = solid(b, "ARTWORK", COL.violet)
-    b.bar:SetPoint("TOPLEFT"); b.bar:SetPoint("BOTTOMLEFT"); b.bar:SetWidth(4)
+    b.bar:SetPoint("TOPLEFT", wc2 and 3 or 0, wc2 and -3 or 0)
+    b.bar:SetPoint("BOTTOMLEFT", wc2 and 3 or 0, wc2 and 3 or 0)
+    b.bar:SetWidth(4)
     b.badge = badge(b)
     b.badge:SetPoint("TOPLEFT", 12, -8)
     b.icon = b:CreateTexture(nil, "ARTWORK")
@@ -271,6 +286,18 @@ end
 local function newSection()
     local s = CreateFrame("Frame", nil, content)
     s:SetWidth(CONTENT_W)
+    if S.IsWC2() then
+        s.label = S.sectionTitle(s, -4, 14)
+        s.panel = S.parchment(s)
+        s.panel:SetPoint("TOPLEFT", 0, -SECTION_TOP)
+        s.panel:SetPoint("BOTTOMRIGHT", 0, 0)
+        s.panel:Hide()
+        s.body = text(s.panel, C.FONT_BODY, 12, S.INK)
+        s.body:SetPoint("TOPLEFT", PANEL_PAD + 2, -PANEL_PAD)
+        s.body:SetWidth(CONTENT_W - 2 * PANEL_PAD - 4)
+        s.body:SetSpacing(3)
+        return s
+    end
     s.line = solid(s, "BORDER", COL.divider)
     s.line:SetPoint("TOPLEFT"); s.line:SetPoint("TOPRIGHT"); s.line:SetHeight(1)
     s.label = text(s, C.FONT_BODY, 10, COL.violet)
@@ -280,6 +307,15 @@ local function newSection()
     s.body:SetWidth(CONTENT_W)
     s.body:SetSpacing(2)
     return s
+end
+
+-- Sets a section's title; in WC2 the gold lines are sized to the text.
+local function setLabel(s, label)
+    if s.label.lines then
+        S.setSectionTitle(s.label, label, CONTENT_W)
+    else
+        s.label:SetText(label)
+    end
 end
 
 local function section(i)
@@ -299,7 +335,7 @@ local function relatedRow(i)
     end
     local r = CreateFrame("Button", nil, relatedBlock)
     r:SetSize(CONTENT_W, ROW_H)
-    r:SetPoint("TOPLEFT", 0, -(22 + (i - 1) * ROW_H))
+    r:SetPoint("TOPLEFT", 0, -(SECTION_TOP + (i - 1) * ROW_H))
     r.hl = solid(r, "BACKGROUND", COL.violet, 0.14)
     r.hl:SetAllPoints()
     r.hl:Hide()
@@ -323,7 +359,7 @@ local function fillRelated(groups)
         relatedBlock = newSection()
         relatedBlock.body:Hide()
         relatedBlock.rows = {}
-        relatedBlock.label:SetText(L["RELATED"])
+        setLabel(relatedBlock, L["RELATED"])
     end
     for _, r in ipairs(relatedBlock.rows) do r:Hide() end
     for i, g in ipairs(groups) do
@@ -337,8 +373,136 @@ local function fillRelated(groups)
         r.label:SetText(line)
         r:Show()
     end
-    relatedBlock:SetHeight(22 + #groups * ROW_H + 2)
+    relatedBlock:SetHeight(SECTION_TOP + #groups * ROW_H + 2)
     return relatedBlock
+end
+
+-------------------------------------------------------------------- Met in / Sources
+-- "%XX" -> the character, "_" -> space (for wiki page names in addresses).
+local function unescape(s)
+    s = s:gsub("_", " ")
+    return (s:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
+end
+
+-- A short, readable name for a source address: "warcraft.wiki.gg · To Tame a Land",
+-- "Wowhead · NPC 4949". Anything else shows its host and last path part.
+function UI.SourceLabel(url)
+    if type(url) ~= "string" then
+        return "?"
+    end
+    local host, path = url:match("^%a+://([^/]+)/?(.*)$")
+    if not host then
+        return url
+    end
+    host = host:gsub("^www%.", "")
+    local page = path:match("^wiki/(.+)$")
+    if page then
+        return host .. " · " .. unescape(page)
+    end
+    if host == "wowhead.com" then
+        local kind, id = path:match("(%a+)=(%d+)")
+        local names = { npc = "NPC", item = L["item"], quest = L["quest"], object = L["object"], spell = L["spell"] }
+        if kind and id then
+            return "Wowhead · " .. (names[kind] or kind) .. " " .. id
+        end
+        return "Wowhead"
+    end
+    local last = path:match("([^/]+)/?$")
+    return last and (host .. " · " .. unescape(last)) or host
+end
+
+local MET_IN_MAX = 4
+
+-- One line naming where the player met this character: the missions of every game appearance
+-- (or the campaign when no mission is stored) in release order, each in its game's color, up to
+-- MET_IN_MAX and then "+N more below". Book-only characters get their book titles. Returns the
+-- label and the text, or nil when there is nothing to name.
+function UI.MetIn(entry)
+    local names, seen, bookNames = {}, {}, {}
+    local function addName(list, name, code)
+        if type(name) == "string" and name ~= "" and not seen[name] then
+            seen[name] = true
+            list[#list + 1] = "|cff" .. (ns.GAME_COLOR[code] or "e8dcb5") .. name .. END
+        end
+    end
+    for _, app in ipairs(UI.Timeline(entry)) do
+        if app.game == "BOOK" then
+            addName(bookNames, app.campaign, "BOOK")
+        elseif app.missions and #app.missions > 0 then
+            for _, m in ipairs(app.missions) do addName(names, m, app.game) end
+        else
+            addName(names, app.campaign, app.game)
+        end
+    end
+    local label = L["MET IN"]
+    if #names == 0 then
+        names, label = bookNames, L["READ ABOUT IN"]
+    end
+    if #names == 0 then
+        return nil
+    end
+    local shown = {}
+    for i = 1, math.min(#names, MET_IN_MAX) do shown[i] = names[i] end
+    local line = table.concat(shown, S.HEX_MUTED .. " · " .. END)
+    if #names > MET_IN_MAX then
+        line = line .. "  " .. S.HEX_MUTED .. L["+%d more below"]:format(#names - MET_IN_MAX) .. END
+    end
+    return label, line
+end
+
+local SOURCE_ROW_H = 18
+
+local function sourceRow(i)
+    local rows = sourcesBlock.rows
+    if rows[i] then
+        return rows[i]
+    end
+    local r = CreateFrame("Button", nil, sourcesBlock)
+    r:SetSize(CONTENT_W, SOURCE_ROW_H)
+    r:SetPoint("TOPLEFT", 0, -(SECTION_TOP + (i - 1) * SOURCE_ROW_H))
+    r.hl = solid(r, "BACKGROUND", COL.violet, 0.14)
+    r.hl:SetAllPoints()
+    r.hl:Hide()
+    r.label = text(r, C.FONT_BODY, 11, COL.muted)
+    r.label:SetPoint("LEFT", 4, 0)
+    r.label:SetPoint("RIGHT", -4, 0)
+    r.label:SetJustifyV("MIDDLE")
+    r.label:SetWordWrap(false)
+    C.RegisterClicks(r)
+    r:SetScript("OnEnter", function(self)
+        self.hl:Show()
+        self.label:SetTextColor(COL.title[1], COL.title[2], COL.title[3])
+    end)
+    r:SetScript("OnLeave", function(self)
+        self.hl:Hide()
+        self.label:SetTextColor(COL.muted[1], COL.muted[2], COL.muted[3])
+    end)
+    -- Addons cannot open a web browser, so a click shows the address ready to copy.
+    r:SetScript("OnClick", ns.Guard("window", L["the lore window"], function(self)
+        if ns.Share and ns.Share.ShowLink then
+            ns.Share.ShowLink(self.url)
+        end
+    end))
+    rows[i] = r
+    return r
+end
+
+local function fillSources(list)
+    if not sourcesBlock then
+        sourcesBlock = newSection()
+        sourcesBlock.body:Hide()
+        sourcesBlock.rows = {}
+        setLabel(sourcesBlock, L["SOURCES"])
+    end
+    for _, r in ipairs(sourcesBlock.rows) do r:Hide() end
+    for i, url in ipairs(list) do
+        local r = sourceRow(i)
+        r.url = url
+        r.label:SetText(UI.SourceLabel(url))
+        r:Show()
+    end
+    sourcesBlock:SetHeight(SECTION_TOP + #list * SOURCE_ROW_H + 2)
+    return sourcesBlock
 end
 
 local function clearContent()
@@ -348,6 +512,7 @@ local function clearContent()
     if agesHeader then agesHeader:Hide() end
     if booksHeader then booksHeader:Hide() end
     if booksBlock then booksBlock:Hide() end
+    if sourcesBlock then sourcesBlock:Hide() end
 end
 
 local function layout(blocks)
@@ -408,12 +573,20 @@ end
 -- Folded into the per-game boxes (instead of a summary on top of them) so each game says it once.
 local function fillGameBox(b, app)
     local c = { ns.GameRGB(app.game) }
-    b:SetColors(c, 0.07, c, 0.45)
-    b.bar:SetColorTexture(c[1], c[2], c[3], 1)
+    local wc2 = S.IsWC2()
+    local ink = wc2 and S.ink(c) or c
+    if b.SetColors then
+        b:SetColors(c, 0.07, c, 0.45)
+    end
+    b.bar:SetColorTexture(ink[1], ink[2], ink[3], 1)
     b.badge:Set(ns.GAME_SHORT[app.game] or app.game, c)
     local year = GAME_YEAR[app.game]
-    b.title:SetText((ns.GAME_LONG[app.game] or app.game) .. (year and ("  " .. S.HEX_MUTED .. year .. END) or ""))
-    b.title:SetTextColor(c[1], c[2], c[3])
+    local title = (ns.GAME_LONG[app.game] or app.game) .. (year and ("  " .. S.HEX_MUTED .. year .. END) or "")
+    b.title:SetText(wc2 and S.Inkify(title) or title)
+    b.title:SetTextColor(ink[1], ink[2], ink[3])
+    if wc2 then
+        b.body:SetTextColor(S.INK[1], S.INK[2], S.INK[3])
+    end
     C.SetIconTexture(b.icon, "Interface\\Icons\\" .. roleIcon(app), QUESTION_MARK)
     local lines = {}
     if app.role and app.role ~= "" then
@@ -426,12 +599,21 @@ local function fillGameBox(b, app)
         local label = #app.missions == 1 and L["Mission"] or L["Missions"]
         lines[#lines + 1] = S.HEX_MUTED .. label .. END .. "  " .. table.concat(app.missions, ", ")
     end
-    b.body:SetText(table.concat(lines, "\n"))
+    local body = table.concat(lines, "\n")
+    b.body:SetText(wc2 and S.Inkify(body) or body)
     b:SetHeight(30 + b.body:GetStringHeight() + 10)
 end
 
 local function fillSection(s, label, body, color)
-    s.label:SetText(label)
+    setLabel(s, label)
+    if s.panel then -- WC2: dark ink on parchment
+        s.body:SetText(S.Inkify(body))
+        local c = color and S.ink(color) or S.INK
+        s.body:SetTextColor(c[1], c[2], c[3])
+        s.panel:Show()
+        s:SetHeight(SECTION_TOP + PANEL_PAD + s.body:GetStringHeight() + PANEL_PAD + 2)
+        return
+    end
     s.body:SetText(body)
     local c = color or COL.text
     s.body:SetTextColor(c[1], c[2], c[3])
@@ -441,8 +623,8 @@ end
 local function heading(label)
     local h = newSection()
     h.body:Hide()
-    h.label:SetText(label)
-    h:SetHeight(24)
+    setLabel(h, label)
+    h:SetHeight(h.panel and SECTION_TOP or 24)
     return h
 end
 
@@ -525,6 +707,10 @@ function UI.Init()
     local inner = S.buildInner(frame)
     S.buildHeader(inner, L["Warcraft Lore"], function() frame:Hide() end)
     buildPortrait(inner)
+    if S.IsWC2() then
+        SECTION_TOP = 28
+        S.goldDivider(inner, -(HEADER + 8 + RING + 3))
+    end
 
     scroll = CreateFrame("ScrollFrame", nil, inner)
     scroll:SetPoint("TOPLEFT", PAD, -(HEADER + 8 + RING + 6))
@@ -750,6 +936,10 @@ function UI.ShowEntry(npcID, entry, unit, dock, keepPlace, raised)
         fillSection(s, label, body, color)
         blocks[#blocks + 1] = s
     end
+    local metLabel, metLine = UI.MetIn(entry)
+    if metLine then
+        add(metLabel, metLine)
+    end
     if entry.story and entry.story ~= "" then
         add(L["STORY"], entry.story)
     end
@@ -781,7 +971,9 @@ function UI.ShowEntry(npcID, entry, unit, dock, keepPlace, raised)
     if #items > 0 then
         add(L["ITEMS IN WOW"], table.concat(items, "\n"))
     end
-    add(L["SOURCES"], table.concat(entry.sources or {}, "\n"), COL.muted)
+    if entry.sources and #entry.sources > 0 then
+        blocks[#blocks + 1] = fillSources(entry.sources)
+    end
     layout(blocks)
     if dock then
         dockTo(dock)
@@ -910,7 +1102,9 @@ function UI.ShowMemorial(key, dock, keepPlace, raised)
             blocks[#blocks + 1] = b
         end
     end
-    add(L["SOURCES"], table.concat(entry.sources or {}, "\n"), COL.muted)
+    if entry.sources and #entry.sources > 0 then
+        blocks[#blocks + 1] = fillSources(entry.sources)
+    end
     layout(blocks)
     if dock then
         dockTo(dock)

@@ -233,6 +233,9 @@ def test_layout():
     ents()
     blocks = layout(lua)
     descs = [d for d, _ in blocks]
+    assert descs[0] == "MET IN", descs     # where you met them comes first, above the story
+    blocks = blocks[1:]
+    descs = descs[1:]
     assert descs[0] == "STORY", descs
     assert descs[1] == "THROUGH THE AGES", descs
     # games in release order (WC1 1994 before WC3 2002), then the books header and block
@@ -300,7 +303,7 @@ def test_layout():
     )()
     descs = [d for d, _ in layout(lua)]
     assert "THROUGH THE AGES" not in descs and "IN THE BOOKS" in descs, descs
-    assert descs[0] == "IN THE BOOKS", descs
+    assert descs[0] == "READ ABOUT IN" and descs[1] == "IN THE BOOKS", descs  # book-only: titles up top
     cover = next(t for t in g.textures.values() if t.path and str(t.path).endswith("PortraitCover"))
     assert cover.shown, "cover is shown while the model is shown"
     assert cover.vertexColor is not None, "cover is white and tinted to COL.inner at runtime"

@@ -275,6 +275,31 @@ local function build()
     return f
 end
 
+-- Shows a web address ready to copy (addons cannot open a browser). Prints it in chat if the
+-- client cannot make the text box.
+function Share.ShowLink(url)
+    if type(url) ~= "string" or url == "" then
+        return
+    end
+    if not frame then
+        frame = build()
+    end
+    if not frame then
+        say(url)
+        return
+    end
+    -- Above the lore window (DIALOG, or FULLSCREEN_DIALOG when raised over the world map).
+    frame:SetFrameStrata("TOOLTIP")
+    if titleFs then titleFs:SetText(L["Open in your browser"]) end
+    hint:SetText(L["Copy the address with Ctrl+C and paste it into your web browser."])
+    importBtn:Hide()
+    exportMode = true
+    box:SetText(url)
+    frame:Show()
+    box:SetFocus()
+    box:HighlightText()
+end
+
 -- which = "export" or "import". Says so in chat if the client cannot make the text box.
 function Share.Open(which)
     if not frame then
@@ -284,6 +309,7 @@ function Share.Open(which)
         say(L["Import and export are not available in this client."])
         return
     end
+    frame:SetFrameStrata("DIALOG")
     if which == "export" then
         if titleFs then titleFs:SetText(TITLE_EXPORT) end
         hint:SetText(L["Copy this text with Ctrl+C. Paste it with /wcl import on another account."])

@@ -147,10 +147,11 @@ ns.NPCS = {
                 role = "Suggests Baine Bloodhoof as Garrosh's defender and is called as Tyrande's witness at Garrosh's trial",
             },
         },
-        story = "After the Third War, Thrall gathered the orcs and found them a new home in Kalimdor. "
-             .. "He founded Durotar, named after his father Durotan, with Orgrimmar as its capital, named after Orgrim Doomhammer. "
+        story = "The orc whose dream built your capital. "
+             .. "A prophet's vision sent Thrall west across the sea with the Horde, and in Kalimdor he faced the pit lord Mannoroth beside Grom Hellscream. "
+             .. "Afterwards he founded Durotar, named after his father Durotan, with Orgrimmar as its capital, named after Orgrim Doomhammer. "
              .. "In The Founding of Durotar, Rexxar helped him secure the young nation. "
-             .. "In World of Warcraft he leads the Horde as Warchief from his hall in the Valley of Wisdom in Orgrimmar.",
+             .. "In World of Warcraft he is Warchief of the Horde, holding court in the Valley of Wisdom.",
         items = {
             { id = 18422, name = "Head of Onyxia", note = "Turned in to Thrall for the quest Victory for the Horde", blurb = "The orc Far Seer who led the Horde to Kalimdor, allied with Jaina against Archimonde and founded Durotar.", gear = false },
             { id = 12630, name = "Head of Rend Blackhand", note = "Turned in to Thrall for the quest For The Horde! (the quest text says to present the head to the Warchief)", blurb = "The orc Far Seer who led the Horde to Kalimdor, allied with Jaina against Archimonde and founded Durotar.", gear = false },
@@ -272,11 +273,11 @@ ns.NPCS = {
                 role = "Optional unit (Ogre Warlord of the Stonemaul): Sylvanas' banshees can possess him and his ogres to fight Varimathras",
             },
         },
-        story = "Mug'thol led a group of Stonemaul ogres that stayed in Lordaeron after the Second War. "
-             .. "In The Dark Lady, Sylvanas Windrunner had her banshees possess him so that his ogres would fight Varimathras instead of waiting in the hills. "
-             .. "Later he and his warband were sent to the ruins of Alterac to retrieve the Crown of Will for Sylvanas. "
+        story = "The ogre warlord of Alterac is wearing a crown he was sent to deliver. "
+             .. "In The Frozen Throne mission The Dark Lady, Sylvanas Windrunner had her banshees possess Mug'thol so that his Stonemaul ogres would fight Varimathras. "
+             .. "Later she sent him and his warband to the ruins of Alterac to retrieve the Crown of Will. "
              .. "Instead of handing it over he put it on, which freed him from the banshee's possession. "
-             .. "He then settled in the ruins of Alterac as the warlord of the Crushridge ogres, and Horde adventurers were sent to take the crown back.",
+             .. "He stayed in the ruins as warlord of the Crushridge ogres, and Horde adventurers are sent to take the crown back.",
         items = {
             { id = 3553, name = "Mug'thol's Head", note = "Quest item looted from him for \"The Crown of Will\"", blurb = "Ogre warlord of the Stonemaul, whose ogres Sylvanas' banshees possessed to fight Varimathras.", gear = false },
         },
@@ -742,10 +743,10 @@ ns.NPCS = {
                 role = "Sponsors the Speedbarge boat race, lets Aram pilot for him, and helps the travelers into Gadgetzan and out again aboard his zeppelin Cloudkicker",
             },
         },
-        story = "Gazlowe was chief engineer when Orgrimmar was built, and dug tunnels under the city in search of water. "
-             .. "When the city was finished, Thrall paid him for the work. "
-             .. "He then founded the port town of Ratchet at the mouth of the Southfury River in the Barrens. "
-             .. "In World of Warcraft he runs Ratchet, a neutral trading port in the Barrens.",
+        story = "The tunnels under Orgrimmar were dug by the goblin who now runs Ratchet. "
+             .. "As chief engineer when the city was built, Gazlowe searched for water underground, and in To Tame a Land he sends Rexxar down to seal off the kobold dens. "
+             .. "When the city was finished, Thrall paid him for the work, and he went on to found the port town of Ratchet at the mouth of the Southfury River. "
+             .. "In World of Warcraft he still runs Ratchet, a neutral trading port in the Barrens.",
         items = {
             { id = 5080, name = "Gazlowe's Ledger", note = "Quest item in \"The Missing Shipment\"", blurb = "Engineer who sent Rexxar to seal the kobold dens under Orgrimmar; in The Goblin Way he strong-arms Noggenfogger.", gear = false },
             { id = 5084, name = "Baron Longshore's Head", note = "Turn-in: brought to Gazlowe for the quest WANTED: Baron Longshore", blurb = "Engineer who sent Rexxar to seal the kobold dens under Orgrimmar; in The Goblin Way he strong-arms Noggenfogger.", gear = false },
@@ -1027,10 +1028,10 @@ ns.NPCS = {
                 role = "Stonemaul ogre present in the ogre village in Dustwallow Marsh (Warcraft III: Reforged only)",
             },
         },
-        story = "Draz'Zilb was among the ogres present when Rexxar arrived at Stonemaul Village. "
-             .. "Rexxar challenged the chieftain Kor'gall, who refused to aid the Horde, and Kor'gall died in the duel. "
+        story = "The ogre mage of Brackenwall Village was there when Rexxar killed his chieftain. "
+             .. "Draz'Zilb was among the ogres at Stonemaul Village when Rexxar arrived and challenged Kor'gall, who refused to aid the Horde, and Kor'gall died in the duel. "
              .. "In World of Warcraft he is an intelligent ogre mage in Brackenwall Village. "
-             .. "He orchestrated the ousting of the corrupt Mok'Morokk from the Stonemaul clan with the aid of Horde adventurers.",
+             .. "With the help of Horde adventurers he has the corrupt Mok'Morokk ousted from the Stonemaul clan.",
         items = {
             { id = 5841, name = "Searing Heart", note = "Turn-in: 7 brought to Draz'Zilb in Identifying the Brood", blurb = "Stonemaul ogre present in the ogre village when Rexxar arrives to ask the ogres for their aid.", gear = false },
             { id = 5840, name = "Searing Tongue", note = "Turn-in: 7 brought to Draz'Zilb in Identifying the Brood", blurb = "Stonemaul ogre present in the ogre village when Rexxar arrives to ask the ogres for their aid.", gear = false },
@@ -1206,10 +1207,10 @@ ns.NPCS = {
                 role = "Optional quest NPC (abomination): the player finds and frees him from a spider den and returns him to Melisara",
             },
         },
-        story = "Some time after the Forsaken established the Undercity, Gordo served at a camp northwest of the Capital City Ruins. "
-             .. "He wandered into the forest to collect goods and did not return, so Melisara sent Garek Bandarion and Dark Ranger Anya to find him. "
-             .. "They freed him from a spider web, and he returned to camp. "
-             .. "In World of Warcraft he wanders the road between Deathknell and Brill looking for gloom weed for Junior Apothecary Holland.",
+        story = "The abomination on the road between Deathknell and Brill has been getting lost for a long time. "
+             .. "In Forsaken Kingdom he served at a camp northwest of the Capital City Ruins, wandered into the forest to collect goods and did not return. "
+             .. "Melisara sent Garek Bandarion and Dark Ranger Anya to find him, and they freed him from a spider web and brought him back to camp. "
+             .. "In World of Warcraft he is out on the road again, this time looking for gloom weed for Junior Apothecary Holland.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Gordo",
@@ -1551,9 +1552,10 @@ ns.NPCS = {
                 role = "Assisted Faranell in showing the effects of the Forsaken Blight to Sylvanas shortly before the War against the Lich King",
             },
         },
-        story = "While the Forsaken kingdom was being founded, Grand Apothecary Putress had Garek Bandarion and Dark Ranger Anya bring corpses to Keever. "
-             .. "They delivered the body of Othmar Garithos, which Keever turned into an abomination. "
-             .. "In World of Warcraft he works in the Apothecarium of the Undercity, experimenting on caged prisoners under Master Apothecary Faranell.",
+        story = "The apothecary who first stitched the Baron together still works in the Undercity. "
+             .. "While the Forsaken kingdom was being founded, Grand Apothecary Putress had Garek Bandarion and Dark Ranger Anya bring corpses to Keever. "
+             .. "Among them was the body of Grand Marshal Othmar Garithos, which Keever turned into an abomination. "
+             .. "In World of Warcraft he works in the Apothecarium, experimenting on caged prisoners under Master Apothecary Faranell.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Apothecary_Keever",
@@ -5477,10 +5479,10 @@ ns.NPCS = {
                 role = "Scourge abomination who stands among the undead forces in Stratholme as Garek Bandarion and Ilastar Songbreeze hunt Baron Rivendare",
             },
         },
-        story = "Ramstein the Gorger is an elite abomination boss in Slaughter Square, in the burning city of Stratholme, where he serves the Scourge. "
-             .. "He is stitched together from many corpses and is responsible for the death of thousands, including the ranger lord Nathanos Marris. "
+        story = "This is the abomination that killed Nathanos Marris. "
+             .. "Ramstein the Gorger is stitched together from many corpses and serves the Scourge in Slaughter Square, in the burning city of Stratholme, and he is responsible for the death of thousands. "
              .. "Nathanos, now the undead Nathanos Blightcaller, hunted him across the Plaguelands for months until Ramstein fled to the safety of Stratholme. "
-             .. "In Warcraft III: Reforged, Forsaken Kingdom, he is already in Stratholme when Garek Bandarion and Ilastar Songbreeze enter the city to hunt down Baron Rivendare.",
+             .. "In Warcraft III: Reforged, Forsaken Kingdom, he is already in the city when Garek Bandarion and Ilastar Songbreeze come to hunt down Baron Rivendare.",
         items = {
             { id = 15880, name = "Head of Ramstein the Gorger", note = "Ramstein's own head, linked to the Ramstein (quest).", blurb = "His head: the abomination who stood among the Scourge forces in Stratholme as Garek hunted Baron Rivendare.", gear = false },
             { id = 13515, name = "Ramstein's Lightning Bolts", note = "Drops from Ramstein, listed in his loot table.", blurb = "Stitched Scourge abomination who stands among the undead in Stratholme as Garek Bandarion hunts Baron Rivendare.", gear = true },
@@ -5699,11 +5701,11 @@ ns.NPCS = {
                 role = "His remains are gathered by Garek Bandarion and Dark Ranger Anya and stitched into a new abomination by Apothecary Keever",
             },
         },
-        story = "The Baron is the abomination that was once Othmar Garithos, the bigoted Grand Marshal who led the last human forces of Lordaeron after the Third War. "
-             .. "After Sylvanas had him killed, the Forsaken stitched his body into an abomination, and he was cut down and sewn back together several times. "
-             .. "By the time of WoW Forever he has gone rogue and roams King's Alley in the Ruins of Lordaeron. "
-             .. "Captain Truman, one of his captains in life, still serves him without knowing that both of them are now undead. "
-             .. "When adventurers bring the Baron's head to Master Apothecary Faranell, he reveals who the creature really is.",
+        story = "The abomination roaming King's Alley was once Grand Marshal Othmar Garithos. "
+             .. "In The Frozen Throne he led the last human forces of Lordaeron, condemned Kael'thas and his blood elves to death, and fought beside Sylvanas against Balnazzar until she had him killed. "
+             .. "The Forsaken stitched his body into an abomination, and he was cut down and sewn back together several times. "
+             .. "By the time of WoW Forever he has gone rogue, and Captain Truman, one of his captains in life, still serves him without knowing that both of them are now undead. "
+             .. "Bring the Baron's head to Master Apothecary Faranell, and he reveals who the creature really is.",
         items = {
             { id = 280438, name = "Abominable Head", note = "Horde drop from him; starts \"Unending Torment\", handed to Master Apothecary Faranell", blurb = "Grand Marshal Garithos, who condemned Kael'thas; Sylvanas had him killed and the Forsaken stitched him back together.", gear = false },
             { id = 268518, name = "Head of the Baron", note = "Alliance drop from him; Captain Truman wants it for \"Abominable Creatures\"", blurb = "Grand Marshal Garithos, who condemned Kael'thas; Sylvanas had him killed and the Forsaken stitched him back together.", gear = false },
