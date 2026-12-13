@@ -10,6 +10,11 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 
 **168 confirmed veterans, 441 items with their story, 12 memorials, 18 History of Warcraft books and 59 achievements.** From Thrall and Sylvanas to Tirion Fordring, Falstad Wildhammer and the goblins of Gadgetzan. Every one is checked against a source, and only characters you can actually meet in this version of the game are included.
 
+## New in v1.3: share a veteran
+
+- **Veteran links in chat:** shift-click a veteran in the Veterans list or the portrait in the lore window, or type `/wcl link` with a veteran targeted. `[Warcraft Lore: Thrall]` goes into your chat box. Players with the addon can click it to read the story; everyone else sees plain text.
+- **Quieter when you target old friends:** the small pill only pops up the first time you target a veteran you have never met.
+
 ## New in v1.2: items with a story
 
 - **Veteran lore in item tooltips:** 441 items that belong to a veteran now say whose they are. Loot the Abominable Head in the Ruins of Lordaeron and the tooltip reads "Warcraft Lore: The Baron (TFT · FK)", plus a short line about Grand Marshal Garithos. Their own things, drops from them, items you hand in to them, and rewards from quests about them.
@@ -57,6 +62,7 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 - `/wcl theme` – switch between the Warcraft II look and the classic look
 - `/wcl options` – open the settings
 - `/wcl auto` / `/wcl alert` – toggle the target alert / the nearby alert
+- `/wcl link` – put a link to your target's story in the chat box
 - `/wcl export` / `/wcl import` – copy or merge your met list
 - `/wcl minimap` – show or hide the minimap button
 - `/wcl test`, `/wcl reset`, `/wcl id`, `/wcl debug`
