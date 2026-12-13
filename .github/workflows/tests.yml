@@ -50,3 +50,4 @@ jobs:
           python tests/test_classic.py
           python tests/test_theme.py
           python tests/test_v13.py
+          python tests/test_lore_header.py

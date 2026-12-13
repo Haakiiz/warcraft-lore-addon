@@ -1,14 +1,21 @@
-Ever run into a random quest giver and later found out they were in a Warcraft II mission? This addon tells you, then lets you collect them all.
+Ever run into a random quest giver and later found out they were in a Warcraft III mission? This addon tells you, then lets you collect them all.
 
 Warcraft Lore flags NPCs who also appear in the real-time strategy games and the novels, shows their story in a lore window, and turns finding them into a collection with achievements.
 
-- Warcraft: Orcs & Humans
-- Warcraft II: Tides of Darkness and Beyond the Dark Portal
 - Warcraft III: Reign of Chaos and The Frozen Throne
 - Warcraft III Reforged: Forsaken Kingdom
 - Warcraft novels and short stories (labelled "Book", never presented as a game appearance)
+- Warcraft: Orcs & Humans and Warcraft II, through the memorials and the books
 
 **168 confirmed veterans, 441 items with their story, 12 memorials, 18 History of Warcraft books and 59 achievements.** From Thrall and Sylvanas to Tirion Fordring, Falstad Wildhammer and the goblins of Gadgetzan. Every one is checked against a source, and only characters you can actually meet in this version of the game are included.
+
+## New in v1.4: a new Warcraft II look
+
+- **Hand-painted art:** gold corners, a red title banner, a riveted portrait ring and parchment panels in every window. The alert pill and the achievement banner are stone slabs with a gold frame. The classic look is still one click away.
+- **Fewer repeat alerts:** click an alert pill and that veteran counts as met, so the alert never comes back.
+- **MET IN at the top of the lore window:** the missions the veteran appears in, at a glance. Book-only veterans get READ ABOUT IN.
+- **Stories that start with the surprise,** for Thrall, Gazlowe, The Baron and five more. The rest will follow.
+- **Readable sources:** click one to get the address ready to copy.
 
 ## New in v1.3: share a veteran
 
@@ -29,13 +36,13 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 ## Discover
 
 - **Tooltip line:** veterans get one extra line, e.g. "Warcraft Veteran: WC3 · TFT", each game in its own color. Other NPCs stay clean.
-- **Calm alerts:** a small glowing pill when a veteran is nearby. In cities you get one alert and one "Also nearby: …" line, not a flood.
+- **Calm alerts:** a small glowing pill when a veteran is nearby. In cities you get one alert and one "Also nearby: …" line, not a flood. Click the pill and the veteran counts as met.
 - **World map pins:** see where veterans and memorials are, green once you've met or visited them. Hover for details, click for the story.
 
 ## Read
 
 - **Lore window with a live 3D portrait:** the veteran as they look in WoW today, inside a ring that glows in the game's colors.
-- **Story first, then "Through the ages":** every game appearance in release order with year and role, and the books as compact rows.
+- **MET IN, the story, then "Through the ages":** every game appearance in release order with year and role, and the books as compact rows. Sources are listed at the bottom.
 - **Related:** follow the thread from Thrall to Cairne to Baine, or from Tyrande to Shandris.
 - **Library:** the 18 in-game *History of Warcraft* books retell the strategy games. Find every copy on the world map and earn **Student of History**.
 

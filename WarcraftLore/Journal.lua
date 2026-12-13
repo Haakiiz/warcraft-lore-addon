@@ -42,6 +42,7 @@ local chips = {}
 local rows = {}
 local filter = nil          -- category key; nil = all (session only)
 local barWidth = CONTENT_W
+local wc2 = false           -- WC2: rows are parchment cards with dark ink, chips are tabs (set in build)
 
 -------------------------------------------------------------------- helpers
 -- "3 Oct 2026" in the client language (ns.FormatDate, Locale.lua).
@@ -113,7 +114,17 @@ local function styleRow(row, a)
     local done = a.done and not row.later and true or false
     row.done = done
     row:SetAlpha(row.later and 0.55 or 1)
-    if done then
+    if wc2 then
+        local t = done and S.ink(COL.gold) or S.INK
+        row.title:SetTextColor(t[1], t[2], t[3])
+        local d = done and S.INK or S.ink(COL.muted)
+        row.desc:SetTextColor(d[1], d[2], d[3])
+        local f = done and COL.gold or COL.violet
+        row.fill:SetColorTexture(f[1], f[2], f[3], 1)
+        row.icon:SetVertexColor(done and 1 or 0.6, done and 1 or 0.6, done and 1 or 0.6)
+        row.icon:SetDesaturated(not done)
+        row.bg:SetVertexColor(done and 1 or 0.82, done and 1 or 0.8, done and 1 or 0.76)
+    elseif done then
         row:SetColors(COL.gold, 0.08, COL.gold, 0.55)
         row.title:SetTextColor(COL.gold[1], COL.gold[2], COL.gold[3])
         row.desc:SetTextColor(COL.text[1], COL.text[2], COL.text[3])
@@ -155,7 +166,7 @@ local function showRowTooltip(row)
 end
 
 local function newRow()
-    local row = box(content)
+    local row = wc2 and S.parchment(content) or box(content)
     row:SetSize(CONTENT_W - 6, ROW_H)
     row:EnableMouse(true)
     row.icon = row:CreateTexture(nil, "ARTWORK")
@@ -178,8 +189,13 @@ local function newRow()
     row.fill = solid(row, "OVERLAY", COL.violet)
     row.fill:SetPoint("BOTTOMLEFT", TEXT_X, 7)
     row.fill:SetHeight(3)
-    row.count = text(row, C.FONT_BODY, 10, COL.muted)
+    row.count = text(row, C.FONT_BODY, 10, wc2 and S.ink(COL.muted) or COL.muted)
     row.count:SetPoint("LEFT", row.track, "RIGHT", 8, 0)
+    if wc2 then
+        row.date:SetTextColor(S.ink(COL.gold)[1], S.ink(COL.gold)[2], S.ink(COL.gold)[3])
+        row.track:SetColorTexture(0.2, 0.13, 0.06, 0.35)
+        row.barArt = S.barFrame(row, row.track, 11)
+    end
     row.count:SetJustifyV("MIDDLE")
     row:SetScript("OnEnter", showRowTooltip)
     row:SetScript("OnLeave", function() C.HideTooltip() end)
@@ -201,6 +217,7 @@ local function fillRow(row, a, index)
             p = total
         end
         row.track:Show()
+        for _, t in ipairs(row.barArt or {}) do t:Show() end
         row.count:SetText(("%d/%d"):format(p, total))
         row.count:Show()
         if p > 0 then
@@ -211,6 +228,7 @@ local function fillRow(row, a, index)
         end
     else
         row.track:Hide(); row.fill:Hide(); row.count:SetText(""); row.count:Hide()
+        for _, t in ipairs(row.barArt or {}) do t:Hide() end
     end
     local when = a.done and formatDate(a.earned)
     row.date:SetText(when or "")
@@ -240,7 +258,11 @@ local function updateChips()
     for _, chip in ipairs(chips) do
         local on = chip.key == filter
         chip.on = on
-        chip:SetColors(on and COL.violet or COL.inner, on and 0.25 or 0.5, on and COL.title or COL.violet, on and 1 or 0.4)
+        if chip.art then
+            S.tintParts(chip.art, on and 1 or 0.6, on and 1 or 0.6, on and 1 or 0.6)
+        else
+            chip:SetColors(on and COL.violet or COL.inner, on and 0.25 or 0.5, on and COL.title or COL.violet, on and 1 or 0.4)
+        end
         local c = on and COL.title or COL.muted
         chip.label:SetTextColor(c[1], c[2], c[3])
     end
@@ -342,6 +364,10 @@ local function buildChips(inner, above)
         chip:SetSize(math.floor((labels[i] + extra) * shrink), 22)
         C.RegisterClicks(chip)
         chip.key = cat.key
+        if wc2 then
+            chip:SetColors(COL.inner, 0, COL.inner, 0)
+            chip.art = S.slice3(chip, chip, "Wc2Tab", 26, "BORDER", 1, 2)
+        end
         chip.label = text(chip, C.FONT_BODY, 10, COL.muted)
         chip.label:SetPoint("CENTER", 0, 0)
         chip.label:SetJustifyV("MIDDLE")
@@ -375,6 +401,7 @@ local function build()
     frame:Hide()
     C.RegisterEscapeClose(frame)
 
+    wc2 = S.IsWC2()
     S.buildFrameArt(frame, W, H)
     local inner = S.buildInner(frame)
     S.buildHeader(inner, L["Lore Journal"], function() frame:Hide() end)
@@ -391,6 +418,9 @@ local function build()
     summaryFill = solid(head, "ARTWORK", COL.gold)
     summaryFill:SetPoint("TOPLEFT", 0, -22)
     summaryFill:SetHeight(4)
+    if wc2 then
+        S.barFrame(head, summaryBar, 14)
+    end
 
     local chipRow = buildChips(inner, head)
 

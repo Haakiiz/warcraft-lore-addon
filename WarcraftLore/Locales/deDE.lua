@@ -323,3 +323,14 @@ L["Chat links are not available in this client."] = "Chat-Links sind in diesem C
 L["Target a veteran (or open one in the lore window) and type /wcl link."] = "Visiere einen Veteranen an (oder öffne einen im Lore-Fenster) und tippe /wcl link."
 L["Could not open the chat box."] = "Das Chatfenster konnte nicht geöffnet werden."
 L["/wcl link – link your target's veteran in chat (or shift-click a veteran in the list)"] = "/wcl link – den Veteranen deines Ziels im Chat verlinken (oder Shift-Klick auf einen Veteranen in der Liste)"
+
+-- Lore window: met in, sources
+L["MET IN"] = "BEGEGNET IN"
+L["READ ABOUT IN"] = "NACHZULESEN IN"
+L["+%d more below"] = "+%d weitere unten"
+L["item"] = "Gegenstand"
+L["quest"] = "Quest"
+L["object"] = "Objekt"
+L["spell"] = "Zauber"
+L["Open in your browser"] = "Im Browser öffnen"
+L["Copy the address with Ctrl+C and paste it into your web browser."] = "Kopiere die Adresse mit Strg+C und füge sie in deinen Webbrowser ein."

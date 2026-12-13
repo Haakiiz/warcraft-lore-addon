@@ -176,20 +176,221 @@ function Style.box(parent, frameType, flat)
 end
 local box = Style.box
 
+-- A texture from the addon's Textures folder (the WC2 art made from design/nano, see TEXTURES.md).
+function Style.art(parent, layer, name)
+    local t = parent:CreateTexture(nil, layer)
+    t:SetTexture(TEX .. name)
+    return t
+end
+local art = Style.art
+
+-- Framed art stretched over any width: the two ends keep their shape (cap = share of the art's
+-- width each end takes), only the middle stretches. Size of the art in px: for the cap width.
+local SLICE = {
+    Wc2Inset = { 256, 64, 0.09 }, Wc2BarFrame = { 256, 32, 0.05 },
+    Wc2Tab = { 128, 64, 0.12 }, Wc2Tag = { 128, 64, 0.12 },
+}
+
+-- Puts the art `name` over `region` (a frame or a texture), grown by padX/padY on each side.
+-- `h` is the height it is drawn at (for the end width). Returns the three textures.
+function Style.slice3(owner, region, name, h, layer, padX, padY)
+    local spec = SLICE[name]
+    local cap = math.floor(spec[1] * spec[3] * h / spec[2] + 0.5)
+    padX, padY = padX or 0, padY or 0
+    local l = art(owner, layer or "BORDER", name)
+    l:SetPoint("TOPLEFT", region, "TOPLEFT", -padX, padY)
+    l:SetPoint("BOTTOMLEFT", region, "BOTTOMLEFT", -padX, -padY)
+    l:SetWidth(cap)
+    l:SetTexCoord(0, spec[3], 0, 1)
+    local r = art(owner, layer or "BORDER", name)
+    r:SetPoint("TOPRIGHT", region, "TOPRIGHT", padX, padY)
+    r:SetPoint("BOTTOMRIGHT", region, "BOTTOMRIGHT", padX, -padY)
+    r:SetWidth(cap)
+    r:SetTexCoord(1 - spec[3], 1, 0, 1)
+    local m = art(owner, layer or "BORDER", name)
+    m:SetPoint("TOPLEFT", l, "TOPRIGHT")
+    m:SetPoint("BOTTOMRIGHT", r, "BOTTOMLEFT")
+    m:SetTexCoord(spec[3], 1 - spec[3], 0, 1)
+    return { l, m, r }
+end
+
+function Style.tintParts(parts, r, g, b, a)
+    for _, t in ipairs(parts) do t:SetVertexColor(r, g, b, a or 1) end
+end
+
+-- WC2: turns a Style.box (search field, dropdown button) into the dark inset with a gold rim.
+-- The drawn 1 px edges are hidden; the fill under the art still shows hover and focus.
+function Style.dressInset(b, h)
+    for _, e in ipairs(b.edges) do e:Hide() end
+    b.art = Style.slice3(b, b, "Wc2Inset", h, "BORDER", 2, 2)
+    return b
+end
+
+-- WC2: the gold-rimmed bar frame around a thin progress track (a texture).
+function Style.barFrame(owner, track, h)
+    return Style.slice3(owner, track, "Wc2BarFrame", h, "BORDER", 5, math.floor((h - 4) / 2)) -- under the fill: the art is dark inside
+end
+
+-- WC2: a small bronze plate (the Wc2Tag art, darkened so light text reads on it) with the label
+-- in the game's color, so it reads the same on leather and on parchment.
+local PLATE_SHADE = 0.55
+
 function Style.badge(parent, frameType)
     local b = box(parent, frameType, true)
     b:SetHeight(16)
     b.label = text(b, C.FONT_BODY, 10)
     b.label:SetPoint("CENTER", b, "CENTER", 0, 0)
     b.label:SetJustifyV("MIDDLE")
+    local wc2 = Style.IsWC2()
     function b:Set(label, c)
         self.label:SetText(label)
         self.label:SetTextColor(c[1], c[2], c[3])
-        self:SetColors(c, 0.12, c, 1)
-        self:SetWidth(math.floor(self.label:GetStringWidth() + 14))
+        if wc2 then
+            if not self.plate then
+                self.plate = art(self, "ARTWORK", "Wc2Tag")
+                self.plate:SetPoint("TOPLEFT", -2, 2)
+                self.plate:SetPoint("BOTTOMRIGHT", 2, -2)
+                self.plate:SetTexCoord(0, 1, 0.12, 0.88) -- the plate fills the middle of the 2:1 art
+                self.plate:SetVertexColor(PLATE_SHADE, PLATE_SHADE, PLATE_SHADE)
+                self.label:SetDrawLayer("OVERLAY", 2)
+            end
+            self.bg:SetColorTexture(0, 0, 0, 0)
+            for _, e in ipairs(self.edges) do e:SetColorTexture(0, 0, 0, 0) end
+        else
+            self:SetColors(c, 0.12, c, 1)
+        end
+        self:SetWidth(math.floor(self.label:GetStringWidth() + (wc2 and 18 or 14)))
         self:Show()
     end
     return b
+end
+
+-------------------------------------------------------------------- WC2 parchment and ornaments
+-- Light parchment panels with dark ink, framed by a thin stone edge; section titles centered
+-- between two gold lines. Built from colors only; textures from design/nano can replace them later.
+local PARCH, PARCH_EDGE = { rgb("dcc697") }, { rgb("bfa36e") }
+local PARCH_FRAME, PARCH_RIM = { rgb("6f675a") }, { rgb("1a120a") }
+local GOLD_LINE, GOLD_DARK = { rgb("c9a14a") }, { rgb("4a3412") }
+Style.INK = { rgb("2e2112") }
+local INK_K = 0.34          -- how far a color is darkened to read on parchment
+
+-- A color darkened into ink that reads on the parchment.
+function Style.ink(c)
+    return { c[1] * INK_K, c[2] * INK_K, c[3] * INK_K }
+end
+
+-- The same for every |cffRRGGBB color code in a string (colored names in the Met in line).
+function Style.Inkify(str)
+    return (str:gsub("|cff(%x%x)(%x%x)(%x%x)", function(r, g, b)
+        local function d(h) return ("%02x"):format(math.floor(tonumber(h, 16) * INK_K)) end
+        return "|cff" .. d(r) .. d(g) .. d(b)
+    end))
+end
+
+-- A parchment panel: dark rim, a 2 px stone frame, the parchment, a soft darker edge inside.
+function Style.parchment(parent, frameType)
+    local f = CreateFrame(frameType or "Frame", nil, parent)
+    local rim = solid(f, "BACKGROUND", PARCH_RIM)
+    rim:SetAllPoints()
+    rim:SetDrawLayer("BACKGROUND", -3)
+    local stone = solid(f, "BACKGROUND", PARCH_FRAME)
+    stone:SetPoint("TOPLEFT", 1, -1); stone:SetPoint("BOTTOMRIGHT", -1, 1)
+    stone:SetDrawLayer("BACKGROUND", -2)
+    f.bg = art(f, "BACKGROUND", "Wc2Parchment") -- stretched, not tiled: the art has a darker rim
+    f.bg:SetPoint("TOPLEFT", 3, -3); f.bg:SetPoint("BOTTOMRIGHT", -3, 3)
+    local edge = outline(f, 3, 1, PARCH_EDGE, "BORDER")
+    edge[1]:SetColorTexture(PARCH_RIM[1], PARCH_RIM[2], PARCH_RIM[3], 0.35) -- shadow under the top
+    return f
+end
+
+-- A centered title between two gold lines, each ending in a small stud by the text.
+-- Returns the label; set its text with Style.setSectionTitle so the lines follow its width.
+function Style.sectionTitle(parent, y, size)
+    local label = text(parent, C.FONT_TITLE, size or 14, COL.title)
+    label:SetPoint("TOP", parent, "TOP", 0, y or 0)
+    label:SetJustifyH("CENTER")
+    if label.SetShadowOffset then
+        label:SetShadowOffset(1, -1)
+        label:SetShadowColor(0, 0, 0, 1)
+    end
+    local parts = {}
+    -- The ornament art points left with its curl on the right: as is left of the text, mirrored right.
+    for side = -1, 1, 2 do
+        local p = side < 0 and "RIGHT" or "LEFT"
+        local line = art(parent, "ARTWORK", "Wc2Ornament")
+        line:SetHeight(10)
+        line:SetPoint(p, label, side < 0 and "LEFT" or "RIGHT", side * 8, 1)
+        if side > 0 then
+            line:SetTexCoord(1, 0, 0, 1)
+        end
+        parts[#parts + 1] = line
+    end
+    label.lines = parts
+    return label
+end
+
+function Style.setSectionTitle(label, s, width)
+    label:SetText(s)
+    local len = math.max(10, math.floor((width - label:GetStringWidth()) / 2 - 8 - 6))
+    for _, line in ipairs(label.lines) do
+        line:SetWidth(len)
+    end
+end
+
+-- A gold divider across a panel with a small gold stud in the middle.
+function Style.goldDivider(parent, y)
+    local line = solid(parent, "ARTWORK", GOLD_LINE)
+    line:SetPoint("TOPLEFT", 6, y); line:SetPoint("TOPRIGHT", -6, y); line:SetHeight(2)
+    local shade = solid(parent, "ARTWORK", GOLD_DARK)
+    shade:SetPoint("TOPLEFT", line, "BOTTOMLEFT"); shade:SetPoint("TOPRIGHT", line, "BOTTOMRIGHT"); shade:SetHeight(1)
+    local gem = art(parent, "OVERLAY", "Wc2Divider")
+    gem:SetSize(76, 19)
+    gem:SetPoint("CENTER", line, "CENTER", 0, 0)
+    return line
+end
+
+-- Gold corner pieces over the stone frame: the corner art (drawn for the top left), mirrored.
+local CORNER = 44
+local function goldCorners(f, size)
+    local spots = {
+        { "TOPLEFT", 0, 1, 0, 1 }, { "TOPRIGHT", 1, 0, 0, 1 },
+        { "BOTTOMLEFT", 0, 1, 1, 0 }, { "BOTTOMRIGHT", 1, 0, 1, 0 },
+    }
+    local holder = CreateFrame("Frame", nil, f)
+    holder:SetAllPoints()
+    holder:SetFrameLevel(f:GetFrameLevel() + 6)
+    for _, s in ipairs(spots) do
+        local t = art(holder, "OVERLAY", "Wc2Corner")
+        t:SetSize(size or CORNER, size or CORNER)
+        t:SetPoint(s[1], 0, 0)
+        t:SetTexCoord(s[2], s[3], s[4], s[5])
+    end
+    return holder
+end
+
+-- WC2: a small framed slab for alerts: dark stone, stone rails top and bottom, gold corners.
+-- The 1 px edges of the classic look are hidden but kept, so callers can still color them.
+function Style.slab(f, edges)
+    local stone = art(f, "BACKGROUND", "Wc2StoneTile")
+    stone:SetAllPoints()
+    stone:SetVertexColor(0.42, 0.38, 0.34)
+    f.stone = stone
+    for _, side in ipairs({ "TOP", "BOTTOM" }) do
+        local rail = art(f, "BORDER", "Wc2StoneEdge")
+        rail:SetPoint(side .. "LEFT", 0, 0)
+        rail:SetPoint(side .. "RIGHT", 0, 0)
+        rail:SetHeight(6)
+        if side == "BOTTOM" then rail:SetTexCoord(0, 1, 1, 0) end
+    end
+    for _, side in ipairs({ "LEFT", "RIGHT" }) do
+        local rail = solid(f, "BORDER", COL.stone or { 0.6, 0.58, 0.54 })
+        rail:SetVertexColor(0.45, 0.43, 0.4)
+        rail:SetPoint("TOP" .. side, 0, 0)
+        rail:SetPoint("BOTTOM" .. side, 0, 0)
+        rail:SetWidth(4)
+    end
+    for _, e in ipairs(edges or {}) do e:SetAlpha(0) end
+    return goldCorners(f, 18)
 end
 
 -------------------------------------------------------------------- frame art: classic
@@ -349,6 +550,7 @@ local function wc2FrameArt(f, w, h)
     line(WC2_SHADOW, "TOPRIGHT", -1, -1, "BOTTOMRIGHT", -1, 1, 2, nil)
     outline(f, 0, 1, WC2_RIM, "OVERLAY")
     outline(f, STONE, 1, WC2_RIM, "OVERLAY")
+    goldCorners(f)
 end
 
 -- The content area: the leather darkened enough for text, with an inset edge.
@@ -382,6 +584,11 @@ local function wc2Header(inner, titleText, onClose)
         title:SetShadowColor(0, 0, 0, 1)
     end
     title:SetText(titleText)
+
+    -- The title sits on the red banner art; its folded ends hang out past the text.
+    local banner = art(inner, "ARTWORK", "Wc2Banner")
+    banner:SetSize(math.floor(math.max(170, title:GetStringWidth() * 1.45 + 40)), HEADER + 10)
+    banner:SetPoint("CENTER", inner, "TOP", 0, -HEADER / 2 - 1)
 
     local close = Style.redButton(inner, 20, 18, "X", 11)
     close:SetPoint("RIGHT", inner, "TOPRIGHT", -PAD + 4, -HEADER / 2)

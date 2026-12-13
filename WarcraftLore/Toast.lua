@@ -1,7 +1,7 @@
 -- Toast.lua – the veteran alert pill, shown for nearby veterans (nameplate / map position) and when
 -- you target one: a small glowing pill at the top of the screen with a round portrait, the name
 -- and the game codes (max 3 at once, extra ones queue).
--- Click opens the lore window of the named veteran, "+N more" opens the Veterans list for the zone, right-click dismisses, shift-drag moves them.
+-- Any click marks the veteran as met (no more alerts for it); left-click opens the lore window of the named veteran, "+N more" opens the Veterans list for the zone, right-click dismisses, shift-drag moves them.
 
 local ADDON_NAME, ns = ...
 local C = ns.Compat
@@ -152,6 +152,10 @@ local function build()
     t.bg:SetColorTexture(0.071, 0.059, 0.110, 0.94)
 
     t.edges = S.outline(t, 0, 1, COL.violet, "BORDER")
+    if S.IsWC2 and S.IsWC2() then
+        t.bg:Hide()
+        S.slab(t, t.edges)
+    end
 
     -- Round portrait in a thin ring tinted with the game's color.
     t.portrait = t:CreateTexture(nil, "ARTWORK")
@@ -163,8 +167,14 @@ local function build()
     t.ringGlow:SetSize(54, 54)
     t.ringGlow:SetPoint("CENTER", t.portrait, "CENTER")
     t.ring = t:CreateTexture(nil, "OVERLAY")
-    t.ring:SetTexture(TEX .. "RingThin")
-    t.ring:SetSize(40, 40)
+    if S.IsWC2 and S.IsWC2() then
+        t.ring:SetTexture(TEX .. "Wc2PortraitRing")   -- the lore window's riveted ring, tinted lightly
+        t.ring:SetSize(46, 46)
+        t.wc2Ring = true
+    else
+        t.ring:SetTexture(TEX .. "RingThin")
+        t.ring:SetSize(40, 40)
+    end
     t.ring:SetPoint("CENTER", t.portrait, "CENTER")
 
     t.name = S.text(t, C.FONT_TITLE, 15, COL.title)
@@ -187,6 +197,10 @@ local function build()
     t:SetScript("OnClick", ns.Guard("pill", L["the alert pill"], function(self, button)
         if moving or C.Now() - lastDragEnd < CLICK_GRACE then
             return -- the mouse-up that ends a drag is not a click
+        end
+        -- Any click on the pill counts as meeting the veteran, so its alert never comes back.
+        if self.npcID and ns.MarkMet then
+            ns.MarkMet(self.npcID)
         end
         if button == "RightButton" then
             dismiss(self)
@@ -304,7 +318,11 @@ local function display(npcID, entry, name, unit, more)
     t.r, t.g, t.b = r, g, b
     t.glow:SetVertexColor(r, g, b)
     t.glow:SetAlpha(GLOW_HI)
-    t.ring:SetVertexColor(r, g, b)
+    if t.wc2Ring then
+        t.ring:SetVertexColor(0.55 + 0.45 * r, 0.55 + 0.45 * g, 0.55 + 0.45 * b)
+    else
+        t.ring:SetVertexColor(r, g, b)
+    end
     t.ringGlow:SetVertexColor(r, g, b, 0.8)
     t.name:SetText(name or entry.name or "?")
     t.more = more
@@ -387,12 +405,22 @@ local function buildBanner()
     b.bg:SetAllPoints()
     b.bg:SetColorTexture(0.071, 0.059, 0.110, 0.94)
     b.edges = S.outline(b, 0, 1, COL.gold, "BORDER")
+    local textX = 12
+    if S.IsWC2 and S.IsWC2() then
+        b.bg:Hide()
+        S.slab(b, b.edges)
+        b.shield = b:CreateTexture(nil, "ARTWORK")
+        b.shield:SetTexture(TEX .. "Wc2Shield")
+        b.shield:SetSize(BANNER_H * 2 - 8, BANNER_H - 4)
+        b.shield:SetPoint("LEFT", -4, 0)
+        textX = BANNER_H * 2 - 14
+    end
     b.head = S.text(b, C.FONT_BODY, 10, COL.gold)
-    b.head:SetPoint("TOPLEFT", b, "TOPLEFT", 12, -8)
+    b.head:SetPoint("TOPLEFT", b, "TOPLEFT", textX, -8)
     b.head:SetText(L["ACHIEVEMENT EARNED"])
     b.title = S.text(b, C.FONT_TITLE, 14, COL.title)
     b.title:SetPoint("TOPLEFT", b.head, "BOTTOMLEFT", 0, -3)
-    b.title:SetWidth(BANNER_W - 24)
+    b.title:SetWidth(BANNER_W - textX - 12)
     b.title:SetWordWrap(false)
     b.title:SetJustifyH("LEFT")
     b:SetScript("OnClick", function(self, button)

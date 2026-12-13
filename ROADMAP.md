@@ -13,6 +13,26 @@ Status: [x] ferdig · [~] delvis · [ ] gjenstår · ★ = størst effekt på do
 > bruker. Jevne, ekte oppdateringer (f.eks. annenhver uke) gir derfor både flere tellinger og plass på
 > «Recently updated». Ikke lag tomme versjoner bare for tellingens skyld.
 
+## Neste gang (lagt inn 2026-12-03, før leggetid)
+
+Arbeidet på grenen `claude/story-style-c` ble sluppet som v1.4.0 (2026-12-14).
+v1.3 (target-pill + chatlenker) er PR #34 og venter på spilltest.
+
+- [~] **Story i stil C («kroken først») for alle veteraner.** Håkon valgte stil C. Pilot med 8 er gjort:
+      Thrall, Gazlowe, The Baron, Mug'thol, Gordo, Draz'Zilb, Ramstein og Apothecary Keever.
+      Første setning er den mest overraskende biten, så sammenhengen, så hva de gjør i WoW. Kun fakta som
+      allerede står i oppføringen (story, appearances, books); 3–6 setninger (validatoren).
+      *Gjenstår:* Håkon sier om de 8 leser bra → de andre ~160 i samme stil, med arbeidere + kritiker mot kildene.
+- [x] **MET IN øverst i lore-vinduet** (på grenen): de første 4 oppdragene i spillfarge + «+N more below»;
+      bok-veteraner får READ ABOUT IN med boktitlene.
+- [x] **Kilder som kan klikkes** (på grenen): lesbare navn («warcraft.wiki.gg · To Tame a Land») og klikk åpner
+      et kopi-vindu med adressen markert. Nettleseren kan ikke åpnes direkte fra en addon.
+- [~] **README og CurseForge-beskrivelsen lover for mye om WC1/WC2.** (CurseForge-beskrivelsen rettet i v1.4.0; README gjenstår.) Ingen veteran man kan møte er med i
+      Warcraft 1 eller 2 (Uther/Gregory ble fjernet: bare Season of Discovery). WC1/WC2 finnes bare via
+      18 minnesmerker og 16 bokopptredener fra romanene. Skriv om åpningen («…in a Warcraft II mission») og
+      spill-listen, f.eks. «Warcraft III and the novels», med WC1/WC2 via minnesmerkene og bøkene.
+- [ ] **Lange navn kuttes i lore-vinduets overskrift** («Warchief Rend Blackha…»): mindre skrift eller to linjer.
+
 ## Måling
 
 Skriv inn tallet fra CurseForge-siden hver mandag.
