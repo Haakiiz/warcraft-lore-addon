@@ -104,9 +104,12 @@ def main():
         return true
     end)()""") is True))
     r.append(check("+N button shown with a count", ev("more.shown") is True and ev("pill.moreText.text") == "+2 more"))
+    lua.execute("markedMet = {}; ns.MarkMet = function(id) markedMet[#markedMet + 1] = id end")
     lua.execute("pill.scripts.OnClick(pill, 'LeftButton')")
     r.append(check("pill click opens the named veteran even with +N more",
                    ev("#opened") == 1 and ev("opened[1]") == 101 and ev("#browserCalls") == 0))
+    r.append(check("left-click on the pill marks the veteran as met",
+                   ev("#markedMet") == 1 and ev("markedMet[1]") == 101))
 
     lua.execute("ns.Toast.Show(102, E(102), 'Beta', nil, 3)")
     lua.execute("""
@@ -147,6 +150,8 @@ def main():
             if f.npcID == 204 and not f.pool then waiting = f end
         end
     """)
+    r.append(check("right-click (dismiss) marks the veteran as met too",
+                   ev("markedMet[2]") == 201 and ev("markedMet[3]") == 202))
     r.append(check("queued pill shows +5 more once it appears",
                    ev("waiting ~= nil") and ev("waiting.moreText.text") == "+5 more" and ev("waiting.moreBtn.shown") is True))
 

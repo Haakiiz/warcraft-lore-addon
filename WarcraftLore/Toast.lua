@@ -1,7 +1,7 @@
 -- Toast.lua – the veteran alert pill, shown for nearby veterans (nameplate / map position) and when
 -- you target one: a small glowing pill at the top of the screen with a round portrait, the name
 -- and the game codes (max 3 at once, extra ones queue).
--- Click opens the lore window of the named veteran, "+N more" opens the Veterans list for the zone, right-click dismisses, shift-drag moves them.
+-- Any click marks the veteran as met (no more alerts for it); left-click opens the lore window of the named veteran, "+N more" opens the Veterans list for the zone, right-click dismisses, shift-drag moves them.
 
 local ADDON_NAME, ns = ...
 local C = ns.Compat
@@ -197,6 +197,10 @@ local function build()
     t:SetScript("OnClick", ns.Guard("pill", L["the alert pill"], function(self, button)
         if moving or C.Now() - lastDragEnd < CLICK_GRACE then
             return -- the mouse-up that ends a drag is not a click
+        end
+        -- Any click on the pill counts as meeting the veteran, so its alert never comes back.
+        if self.npcID and ns.MarkMet then
+            ns.MarkMet(self.npcID)
         end
         if button == "RightButton" then
             dismiss(self)
