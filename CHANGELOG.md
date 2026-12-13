@@ -1,5 +1,19 @@
 # Warcraft Lore – changelog
 
+## v1.4.0
+
+- **A new Warcraft II look.** Hand-painted art for the default look: gold corners, a red title banner, a riveted
+  portrait ring and parchment panels in the lore window, the Veterans list and the Lore Journal. The alert pill and the
+  achievement banner are now stone slabs with a gold frame. The classic look is unchanged (`/wcl theme`).
+- **Fewer repeat alerts.** Clicking an alert pill now counts as meeting that veteran, so the alert never comes back.
+  Left-click still opens the story, and right-click still dismisses the pill.
+- **MET IN at the top of the lore window:** the first missions the veteran appears in, in the game's color, with
+  "+N more below". Veterans known only from the novels get READ ABOUT IN with the book titles.
+- **Stories that start with the surprise.** Eight veterans have a new story that opens with the most surprising part:
+  Thrall, Gazlowe, The Baron, Mug'thol, Gordo, Draz'Zilb, Ramstein and Apothecary Keever. More will follow.
+- **Readable sources:** "warcraft.wiki.gg · Baron Rivendare" instead of a long web address. Click one to get the
+  address ready to copy.
+
 ## v1.3.0
 
 - **Old friends stay quiet when you target them too.** The small pill that pops up when you target a veteran now
