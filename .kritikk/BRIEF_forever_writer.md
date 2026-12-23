@@ -1,4 +1,4 @@
-# Brief W2: verify and write WoW Forever veterans (for Claude Sonnet 5.5)
+# Brief W2: verify and write WoW Forever veterans (for Claude Sonnet 5.6)
 
 You get a short list of leads: WoW Forever NPCs that may be the same character as someone in the Warcraft
 RTS games or official novels/short stories. For each lead: VERIFY it, then WRITE a Data.lua entry or REJECT it.
@@ -7,7 +7,7 @@ RTS games or official novels/short stories. For each lead: VERIFY it, then WRITE
 - Only confirmed lore. If identity is not explicit in a source, REJECT. Never invent missions, books, IDs, items or coords.
 - Counts: WC1, WC2, BTDP, WC3, TFT, FK (Warcraft III Reforged: Forsaken Kingdom), BOOK (official novels, novellas,
   short stories incl. audio). NOT: comics, manga, RPG books, guides (Chronicle, Exploring Azeroth), Hearthstone, HotS,
-  in-game books, quest text. ★ NOT the audio short story *Unbowed* (owner's decision): drop those appearances.
+  in-game books, quest text. ★ The official Forever short stories (*Unbowed*, *Cost of Honor*, *The Road to Eternity*) DO count (owner's decision, 2026-12-23).
 - A unit TYPE (Footman, Skeletal Mage, Wendigo) is not a character. Same name is not same person.
 - `role` = one concrete clause about what the character DOES there. Never a bare "Major/Minor/Supporting character".
 - `story` = 3–6 sentences, plain player-facing English. Describe them as they are in WoW Forever; later events must be

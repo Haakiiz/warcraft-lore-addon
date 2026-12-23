@@ -9,7 +9,8 @@ This is a ROUGH first pass: decide every candidate and report. You do NOT write 
   TFT (The Frozen Throne), FK (Warcraft III Reforged: Forsaken Kingdom). Cinematics count.
 - BOOK: official novels, novellas, short stories (also audio short stories).
 - NOT counted: comics, manga, RPG books, guides (Exploring Azeroth, Chronicle), Hearthstone, Heroes of the Storm,
-  in-game books, quest text, Warcraft Adventures, and anything that ONLY exists in WoW Forever itself.
+  in-game books, quest text, Warcraft Adventures, and anything that ONLY exists in WoW Forever itself
+  (exception: its official short stories count as BOOK, owner's decision 2026-12-23).
 - A unit TYPE is not a character (Footman, Grunt, Skeletal Mage, Wendigo, Fel Ancient, Doomguard): REJECT.
 - Same name is not same person. The page must say the WoW Forever NPC and the RTS/book character are ONE person.
 
