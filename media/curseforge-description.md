@@ -7,7 +7,12 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 - Warcraft novels and short stories (labelled "Book", never presented as a game appearance)
 - Warcraft: Orcs & Humans and Warcraft II, through the memorials and the books
 
-**168 confirmed veterans, 441 items with their story, 12 memorials, 18 History of Warcraft books and 59 achievements.** From Thrall and Sylvanas to Tirion Fordring, Falstad Wildhammer and the goblins of Gadgetzan. Every one is checked against a source, and only characters you can actually meet in this version of the game are included.
+**174 confirmed veterans, 442 items with their story, 12 memorials, 18 History of Warcraft books and 59 achievements.** From Thrall and Sylvanas to Tirion Fordring, Falstad Wildhammer and the goblins of Gadgetzan. Every one is checked against a source, and only characters you can actually meet in this version of the game are included.
+
+## New in v1.5: the WoW Forever short stories
+
+- **Characters from the WoW Forever short stories now count.** Four new veterans: Demar Brant in the Riverglades (*Cost of Honor*), Valdrus Blackthorne in Hyjal Summit and Jereman on Mount Hyjal (*The Road to Eternity*), and Danitha Morr in Tirisfal Glades (*Unbowed*).
+- **Two more from the novels:** Perith Stormhoof, Cairne's most trusted scout, in Mulgore, and Windle Sparkshine, the lamplighter of Dalaran.
 
 ## New in v1.4: a new Warcraft II look
 
