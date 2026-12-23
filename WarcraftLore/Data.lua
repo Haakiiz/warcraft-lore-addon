@@ -5952,6 +5952,201 @@ ns.NPCS = {
         confidence = "confirmed",
     },
 
+    [272203] = {
+        name = "Perith Stormhoof",
+        zone = "Mulgore",
+        coords = "33.1, 65.9",
+        forever = true,
+        related = { 3057, 2993 },
+        appearances = {
+            {
+                game = "BOOK",
+                campaign = "Sylvanas",
+                missions = {},
+                role = "Escorts Sylvanas Windrunner to her meeting with Cairne Bloodhoof in Thunder Bluff after the Third War",
+            },
+            {
+                game = "BOOK",
+                campaign = "The Shattering: Prelude to Cataclysm",
+                missions = {},
+                role = "Slips past the Grimtotem patrols to tell Baine that Cairne is dead, then travels to Garadar to bring the news to Thrall",
+            },
+            {
+                game = "BOOK",
+                campaign = "Jaina Proudmoore: Tides of War",
+                missions = {},
+                role = "Carries Baine's secret warning to Jaina Proudmoore that the Horde will march on Theramore, and hands her the mace Fearbreaker",
+            },
+            {
+                game = "BOOK",
+                campaign = "War Crimes",
+                missions = {},
+                role = "Testifies at Garrosh Hellscream's trial and, on Baine's order, reveals the secret meetings between Baine and Jaina",
+            },
+            {
+                game = "BOOK",
+                campaign = "Before the Storm",
+                missions = {},
+                role = "Tells Baine that Magni Bronzebeard has come to Mulgore, and delivers the letter that ends Baine's friendship with Anduin",
+            },
+        },
+        story = "Perith Stormhoof is one of the Longwalkers, the trusted scouts of High Chieftain Cairne Bloodhoof. "
+             .. "In WoW Forever you find him deep inside Palemane Rock in Mulgore, where Cairne sent him to talk with the gnolls and they answered with violence. "
+             .. "You help him fight his way out, and Cairne calls him his most trusted scout. "
+             .. "In the novel The Shattering: Prelude to Cataclysm, he brings Baine the news of Cairne's death and then carries word to Thrall in Garadar. "
+             .. "In Jaina Proudmoore: Tides of War, Baine sends him in secret to warn Jaina that the Horde is coming for Theramore. "
+             .. "That errand comes back to him in War Crimes, when Tyrande calls him as a witness at Garrosh Hellscream's trial.",
+        items = {},
+        sources = {
+            "https://warcraft.wiki.gg/wiki/Perith_Stormhoof",
+            "https://www.wowhead.com/forever/npc=272203/perith-stormhoof",
+            "https://www.wowhead.com/forever/quest=98430/the-longwalkers",
+        },
+        confidence = "confirmed",
+    },
+
+    [256372] = {
+        name = "Windle Sparkshine",
+        zone = "Alterac Mountains",
+        coords = "14.4, 66.7",
+        forever = true,
+        alsoIn = { "Dalaran" },
+        appearances = {
+            {
+                game = "BOOK",
+                campaign = "Jaina Proudmoore: Tides of War",
+                missions = {},
+                role = "Father of Jaina's apprentice Kinndy; after her death in the attack on Theramore he lights the lamps of Dalaran with her glowing image",
+            },
+        },
+        story = "Windle Sparkshine is a gnome mage of the Kirin Tor and the lamplighter of Dalaran. "
+             .. "In WoW Forever you find him in Dalaran, where he sells Windle's Lighter, a lighter that turns on the lights of the city. "
+             .. "In the novel Jaina Proudmoore: Tides of War, his daughter Kinndy is Jaina's apprentice, and Jaina promises him and his wife Jaxi to keep her safe. "
+             .. "Kinndy dies in the attack on Theramore. "
+             .. "The Kirin Tor then gives Windle special permission to show a glowing image of his laughing daughter above each lamp post he lights.",
+        items = {
+            { id = 285104, name = "Windle's Lighter", note = "Sold by Windle in Dalaran; turns on the lights of the city (WoW Forever only)", blurb = "Dalaran's lamplighter, who in the novel Tides of War lights the lamps with the image of his lost daughter Kinndy.", gear = false },
+        },
+        sources = {
+            "https://warcraft.wiki.gg/wiki/Windle_Sparkshine",
+            "https://warcraft.wiki.gg/wiki/Kinndy_Sparkshine",
+            "https://www.wowhead.com/forever/npc=256372",
+        },
+        confidence = "confirmed",
+    },
+
+    [257558] = {
+        name = "Demar Brant",
+        zone = "Riverglades",
+        coords = "66.6, 79.9",
+        forever = true,
+        appearances = {
+            {
+                game = "BOOK",
+                campaign = "Cost of Honor",
+                missions = {},
+                role = "Tells young listeners at a campfire how Doomhammer killed Anduin Lothar at Blackrock Spire and how Turalyon rallied the Alliance and won",
+            },
+        },
+        story = "Demar Brant is the Knight Commander of the Brotherhood of the Horse and leads the garrison of Farholde Keep in the Riverglades. "
+             .. "In WoW Forever he tells adventurers that the keep is losing ground to the Horde and the Twilight's Hammer, and he blames Stormwind for hiding behind its walls. "
+             .. "In the short story Cost of Honor, he gathers young listeners around a fire and tells them what really happened at Blackrock Spire in the Second War. "
+             .. "He describes how Orgrim Doomhammer killed Anduin Lothar, and how Turalyon took up Lothar's broken sword and beat the Warchief. "
+             .. "Afterwards the brotherhood broke with Stormwind and the Alliance to hunt the fleeing remnants of the Horde.",
+        items = {},
+        sources = {
+            "https://warcraft.wiki.gg/wiki/Demar_Brant",
+            "https://warcraft.wiki.gg/wiki/Cost_of_Honor",
+            "https://worldofwarcraft.blizzard.com/en-us/news/24316096",
+        },
+        confidence = "confirmed",
+    },
+
+    [250079] = {
+        name = "Valdrus Blackthorne",
+        zone = "Hyjal Summit",
+        coords = "",
+        forever = true,
+        related = { 259944 },
+        appearances = {
+            {
+                game = "BOOK",
+                campaign = "The Road to Eternity",
+                missions = {},
+                role = "Calls himself the Wild King and rallies his followers at a fire on Mount Hyjal with the promise of true immortality",
+            },
+        },
+        story = "Valdrus Blackthorne, the Wild King, is the final boss of the Hyjal Summit raid. "
+             .. "In the fight his own powers overwhelm him, and he takes a new form with the abilities of several Wild Gods. "
+             .. "In the short story The Road to Eternity, he speaks to his followers around a fire on Mount Hyjal and blames Malfurion Stormrage for the loss of his immortality. "
+             .. "He plans to draw on Nordrassil and the second Well of Eternity for more of the Wild Gods' essence. "
+             .. "The spirits he has already taken claw at him from within, but he hides the pain so that nobody leaves him.",
+        items = {},
+        sources = {
+            "https://warcraft.wiki.gg/wiki/The_Road_to_Eternity",
+            "https://warcraft.wiki.gg/wiki/Hyjal_Summit_(instance)",
+            "https://worldofwarcraft.blizzard.com/en-us/news/24315648",
+            "https://www.wowhead.com/forever/npc=250079",
+        },
+        confidence = "confirmed",
+    },
+
+    [259944] = {
+        name = "Jereman",
+        zone = "Mount Hyjal",
+        coords = "63, 25.8",
+        forever = true,
+        foreverIDs = { 267158 },
+        appearances = {
+            {
+                game = "BOOK",
+                campaign = "The Road to Eternity",
+                missions = {},
+                role = "Raven Wild God who watches Blackthorne's speech unseen from a tree and whispers a single word: Fool",
+            },
+        },
+        story = "Jereman is a Wild God in the shape of a great dread raven. "
+             .. "In WoW Forever you find her in the Cradle of Tranquility on Mount Hyjal, where you help her get her strength back. "
+             .. "Once she has recovered, she wants to fly to the summit and learn what became of the other Wild Gods. "
+             .. "In the short story The Road to Eternity, she sits far back in a tree while Blackthorne, the Wild King, promises his followers eternal life. "
+             .. "She shakes her head and whispers one word, \"Fool\", and nobody hears it.",
+        items = {},
+        sources = {
+            "https://warcraft.wiki.gg/wiki/Jereman",
+            "https://warcraft.wiki.gg/wiki/The_Road_to_Eternity",
+            "https://worldofwarcraft.blizzard.com/en-us/news/24315648",
+            "https://www.wowhead.com/forever/npc=267158",
+        },
+        confidence = "confirmed",
+    },
+
+    [246378] = {
+        name = "Danitha Morr",
+        zone = "Tirisfal Glades",
+        coords = "22.1, 44.7",
+        forever = true,
+        appearances = {
+            {
+                game = "BOOK",
+                campaign = "Unbowed",
+                missions = {},
+                role = "Finds the undead paladin Cormack at his own open grave, reminds him of his father Gavinrad and helps him reach the Light again",
+            },
+        },
+        story = "Danitha Morr leads the Forsaken paladins at Bandarion Keep in Tirisfal Glades. "
+             .. "She was a Knight of the Silver Hand who died when Lordaeron fell, and in undeath she lost her connection to the Light. "
+             .. "After Garek Bandarion's sacrifice she sought the Light again, gathered other lost knights and founded an order at Dawn's Watch, which was renamed Bandarion Keep in his honor. "
+             .. "In the short story Unbowed, she follows the undead paladin Cormack to his own open grave and tells him, \"I chose to fill my grave, not return to it.\" "
+             .. "She helps him see that the Light still answers him, even though it burns.",
+        items = {},
+        sources = {
+            "https://warcraft.wiki.gg/wiki/Danitha_Morr",
+            "https://warcraft.wiki.gg/wiki/Unbowed",
+            "https://worldofwarcraft.blizzard.com/en-us/news/24313105",
+        },
+        confidence = "confirmed",
+    },
+
     -- ===================================================================== Silverpine Forest
     [1938] = {
         name = "Dalar Dawnweaver",

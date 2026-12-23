@@ -1,11 +1,11 @@
-# Brief S2: screen WoW Forever candidates (for Claude Haiku 5.5)
+# Brief S2: screen WoW Forever candidates (for Claude Sonnet 5.6)
 
 Same goal and rules as .kritikk/BRIEF_forever_worker.md (in the repo)
 (read its "What counts" section first). Differences this round:
 - Your input is ONE file `cand_<group>.json` in the work dir. Each item: `name`, `wiki_title`, `signals`,
   `reverse_book_hits`, `excerpts`, `forever_ids` (NPC IDs from the Forever datamine; may be empty), `source`.
 - Many items are NOT characters (items, zones, quests, spells, mounts): REJECT them in one line, "not a character".
-- ★ The audio short story *Unbowed* does NOT count (owner's decision). A character whose only lore is Unbowed = REJECT.
+- ★ The official Forever short stories (*Unbowed*, *Cost of Honor*, *The Road to Eternity*) DO count (owner's decision, 2026-12-23).
 - For each remaining item read the page: `python3 -I <repo>/tools/research/lookup.py <workdir> page "<name>"`.
   If the page is missing there, use the live API (see the old brief). Wowhead is not reachable.
 - Key question: is this a character a player can MEET in WoW Forever (Forever NPC row, Forever section, or a Forever ID),

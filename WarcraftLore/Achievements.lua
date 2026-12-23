@@ -45,6 +45,7 @@ local ZONE_LEVEL = {
     ["Warsong Gulch"] = 10, ["Arathi Basin"] = 20, ["Alterac Valley"] = 51,
     -- new in WoW Forever (minimum levels from wowhead.com/forever where known)
     ["Zephras Isle"] = 1, ["Riverglades"] = 36, ["Mount Hyjal"] = 60, ["Shen'dralas"] = 45,
+    ["Hyjal Summit"] = 60,
 }
 Achievements.ZONE_LEVEL = ZONE_LEVEL
 

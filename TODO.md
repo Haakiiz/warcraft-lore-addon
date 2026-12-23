@@ -22,7 +22,7 @@ A rough pass, not NPC-by-NPC: the wiki was still filling in. Added: The Baron (=
 
 - [~] Mount Hyjal (Renewed): 0 hits (65 NPCs + 17 named bosses, all Forever-only)
 - [x] Shen'dralas: Mordent Evenshade (*Wolfheart*) added (253471)
-- [~] Riverglades: 0 hits (Cho'gall and Gul'dan are only mentioned, not NPCs)
+- [x] Riverglades: Demar Brant (short story *Cost of Honor*); no other hits, rechecked name by name 2026-12-23 (Cho'gall and Gul'dan are only mentioned, not NPCs)
 - [~] Zephras Isle: 0 hits in 134 NPCs
 - [~] City of Dalaran / Dalaran: Image of Archmage Modera added (Silverpine, outside the walls). Archmage Modera herself added (246748 + 276235)
 - [~] Ruins of Lordaeron: The Baron added (no coords: instance)
@@ -35,7 +35,7 @@ the Forever categories and every page using the Forever templates: 4 880 names, 
 4 Sonnet verifiers. Added Mordent, Muln, Modera, Lariia, Dalar Dawnweaver; foreverIDs for Leonid and Ansirem.
 Re-run with `tools/research/forever_scan.py` (only new wiki names + the watch list are checked).
 Watch list (`tools/research/forever_watch.json`): book namesakes in the datamine with no Forever location yet:
-Windle Sparkshine, Perith Stormhoof, Randal, Bluebell, Tiala Whitemane, Goldrinn.
+Randal, Bluebell, Goldrinn, and from *Unbowed* Cormack and Arec Mistmantle.
 
 2026-11-07 reverse check and memorials: every RTS/book character NAMED in Forever quests, Forever NPC pages and
 Forever sections (247 characters; `tools/research/forever_mentions.py`) and 34 Forever object pages. Added Doctor
@@ -53,7 +53,17 @@ the classic era or Forever), the Homecoming villagers (names from WC3 map makers
 Sylvanas and Varimathras in War of the Damned: the mission page lists them without saying what they do, so no new
 appearance was added.
 
-- Not included (Håkon, 2026-11-06): characters who only appear in the Forever audio short story *Unbowed* (Cormack, Danitha Morr, Arec Mistmantle)
+2026-12-23 Riverglades and Krol'dok Stronghold, name by name (Sonnet 5.6, web search; warcraft.wiki.gg API was not
+reachable, so `forever_scan.py` and `forever_mentions.py` were NOT run and `forever_seen.json` is unchanged):
+152 Riverglades names and 11 dungeon names, 0 veterans from the old games or novels. The zone's links to the old games are places and factions
+(Sunnyglade from Warcraft I, the Brotherhood of the Horse), not returning characters.
+Grizzek (255895) rejected: nothing ties him to Grizzek Fizzwrench of *Before the Storm*.
+Added from the watch list, now with a Forever location: Perith Stormhoof (272203) and Windle Sparkshine (256372).
+- [ ] Run the full scan (both scripts) from an environment that can reach warcraft.wiki.gg
+
+- Forever short stories count (Håkon, 2026-12-23; replaces the 2026-11-06 decision to leave out *Unbowed*). Added Demar Brant
+  (257558), Valdrus Blackthorne (250079), Jereman (259944) and Danitha Morr (246378). Cormack and Arec Mistmantle (*Unbowed*)
+  have no NPC in the game yet: watch list. *Al'Aketh Rising* (Constable Aonda) is a comic, so it does not count.
 
 2026-10-29 launch health check: all classic NPC IDs were found on wowhead.com/forever with the same names (.kritikk/FOREVER/forever_id_check.md on the session/release-qa branch); the first Forever-zone veterans are also on that branch, not yet on main.
 
@@ -123,7 +133,8 @@ Thunder Bluff, Mulgore, The Barrens, Ashenvale, Darkshore, Teldrassil, Stonetalo
 - [x] Uldaman – 0 NPCs
 - [x] Maraudon – 0 NPCs
 - [x] Other higher dungeons and raids (2026-10-24, worker + critic): BRS (Rend, Nefarius), BRD (Moira), BWL (Nefarian), Onyxia's Lair (Onyxia), Scholomance (Ras Frostwhisper), Stratholme (Rivendare, Balnazzar, Dathrohan, Barthilas), Naxxramas (Kel'Thuzad, Sapphiron, Sir Zeliek), AQ20 (Rajaxx); 0 in MC, ZG, Dire Maul (King Gordok rejected: title). Rejected: Ramstein (forces list only), Dagran Thaurissan, Ragnaros, Gandling.
-- [ ] Forever: Krol'Dok Stronghold (Riverglades), the new Dalaran dungeon, Hyjal Summit, Barrow Deeps (Mount Hyjal)
+- [x] Forever: Krol'dok Stronghold (Riverglades): 0 NPCs (2026-12-23)
+- [ ] Forever: the new Dalaran dungeon, Hyjal Summit, Barrow Deeps (Mount Hyjal)
 
 ## Addon follow-ups
 
