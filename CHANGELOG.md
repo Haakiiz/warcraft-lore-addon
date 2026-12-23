@@ -1,12 +1,13 @@
 # Warcraft Lore – changelog
 
-## Unreleased
+## v1.5.0
 
 - **Characters from the WoW Forever short stories now count.** Four new veterans: Demar Brant in the Riverglades (*Cost of
   Honor*), Valdrus Blackthorne in Hyjal Summit and Jereman on Mount Hyjal (*The Road to Eternity*), and Danitha Morr in
   Tirisfal Glades (*Unbowed*).
 - **Two more new veterans from the novels:** Perith Stormhoof in Mulgore (*Sylvanas*, *The Shattering*, *Tides of
   War*, *War Crimes*, *Before the Storm*) and Windle Sparkshine, the lamplighter of Dalaran (*Tides of War*).
+- **One new achievement:** Veterans of Dalaran.
 
 ## v1.4.0
 
