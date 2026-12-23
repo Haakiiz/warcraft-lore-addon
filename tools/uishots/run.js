@@ -34,7 +34,7 @@ const toc = fs.readFileSync(path.join(addonDir, "WarcraftLore.toc"), "utf8");
 const files = toc.split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith("#"));
 console.log("TOC: " + files.join(", "));
 for (const f of files) {
-  runFile(path.join(addonDir, f), [
+  runFile(path.join(addonDir, f.replace(/\\/g, "/")), [
     () => lua.lua_pushstring(L, to_luastring("WarcraftLore")),
     () => lua.lua_getglobal(L, to_luastring("__NS")),
   ]);

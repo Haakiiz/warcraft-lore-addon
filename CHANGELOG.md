@@ -7,6 +7,7 @@
   Tirisfal Glades (*Unbowed*).
 - **Two more new veterans from the novels:** Perith Stormhoof in Mulgore (*Sylvanas*, *The Shattering*, *Tides of
   War*, *War Crimes*, *Before the Storm*) and Windle Sparkshine, the lamplighter of Dalaran (*Tides of War*).
+- **One new achievement:** Veterans of Dalaran.
 
 ## v1.4.0
 
