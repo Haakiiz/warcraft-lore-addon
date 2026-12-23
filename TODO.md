@@ -34,6 +34,11 @@ A rough pass, not NPC-by-NPC: the wiki was still filling in. Added: The Baron (=
 the Forever categories and every page using the Forever templates: 4 880 names, 407 candidates, 12 Haiku screeners,
 4 Sonnet verifiers. Added Mordent, Muln, Modera, Lariia, Dalar Dawnweaver; foreverIDs for Leonid and Ansirem.
 Re-run with `tools/research/forever_scan.py` (only new wiki names + the watch list are checked).
+2026-12-23 full scan with the scripts (5 Sonnet 5.6 agents): 3106 new wiki names, 115 candidates, 18 mentioned
+characters, plus Riverglades and Krol'dok Stronghold (66 NPC pages opened, 118 quests read): no new veterans.
+Some Riverglades quest givers have no wiki page yet. Not added: Amnennar the Coldbringer (only named in *Traveler*),
+Cormack and Arec Mistmantle (not in game), Goldrinn (datamine ID only, no location; stays on the watch list).
+
 Watch list (`tools/research/forever_watch.json`): book namesakes in the datamine with no Forever location yet:
 Randal, Bluebell, Goldrinn, and from *Unbowed* Cormack and Arec Mistmantle.
 
