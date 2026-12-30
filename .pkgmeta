@@ -16,9 +16,12 @@ ignore:
   - TASKS.md
   - TODO.md
   - ROADMAP.md
+  - PLAN_ITEM_TOOLTIPS.md
   - tests
   - tools
   - .kritikk
   - .claude
   - media
   - simulering
+  - design
+  - feedback

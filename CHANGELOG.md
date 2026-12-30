@@ -1,5 +1,10 @@
 # Warcraft Lore – changelog
 
+## v1.5.1
+
+- **Much smaller download.** The addon zip is back under 1 MB, down from about 21 MB. Artwork source files were packed by
+  mistake in v1.4.0 and v1.5.0. Nothing changes in the game.
+
 ## v1.5.0
 
 - **Characters from the WoW Forever short stories now count.** Four new veterans: Demar Brant in the Riverglades (*Cost of
