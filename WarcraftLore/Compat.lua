@@ -311,6 +311,37 @@ function C.RegisterClicks(button)
     end
 end
 
+-- Enables clickable |H...|h hyperlinks on a frame's FontStrings.
+-- Returns true if the client supports SetHyperlinksEnabled.
+function C.EnableHyperlinks(frame, onClick, onEnter, onLeave)
+    if not (frame and frame.SetHyperlinksEnabled) then
+        return false
+    end
+    if not pcall(frame.SetHyperlinksEnabled, frame, true) then
+        return false
+    end
+    if onClick then
+        frame:SetScript("OnHyperlinkClick", function(self, link, text, button)
+            if type(link) == "string" and not C.IsSecret(link) then
+                onClick(self, link, text, button)
+            end
+        end)
+    end
+    if onEnter then
+        frame:SetScript("OnHyperlinkEnter", function(self, link, text)
+            if type(link) == "string" and not C.IsSecret(link) then
+                onEnter(self, link, text)
+            end
+        end)
+    end
+    if onLeave then
+        frame:SetScript("OnHyperlinkLeave", function(self, link, text)
+            onLeave(self, link, text)
+        end)
+    end
+    return true
+end
+
 -- Fonts. STANDARD_TEXT_FONT follows the client's language; the others exist in every client.
 C.FONT_BODY = STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF"
 C.FONT_TITLE = "Fonts\\MORPHEUS.TTF"

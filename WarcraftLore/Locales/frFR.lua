@@ -334,3 +334,8 @@ L["object"] = "élément"
 L["spell"] = "sort"
 L["Open in your browser"] = "Ouvrir dans le navigateur"
 L["Copy the address with Ctrl+C and paste it into your web browser."] = "Copiez l'adresse avec Ctrl+C et collez-la dans votre navigateur web."
+
+-- Lore window: story cross-links and back button
+L["Back"] = "Retour"
+L["Back to %s"] = "Retour à %s"
+L["Click to view"] = "Cliquer pour voir"
