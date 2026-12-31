@@ -218,6 +218,13 @@ class Scene:
                     j = text.find("|t", i)
                     i = (j + 2) if j >= 0 else n
                     continue
+                if nx == "H":
+                    j = text.find("|h", i)
+                    i = (j + 2) if j >= 0 else n
+                    continue
+                if nx == "h":
+                    i += 2
+                    continue
             out.append((ch, color))
             i += 1
         return out

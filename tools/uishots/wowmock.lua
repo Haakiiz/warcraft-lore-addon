@@ -56,6 +56,7 @@ end
 local function plainCodepoints(text)
     local s = tostring(text or "")
     s = s:gsub("||", "\1")
+    s = s:gsub("|H[^|]+|h", ""):gsub("|h", "")
     s = s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", ""):gsub("|n", "\n")
     s = s:gsub("\1", "|")
     local out = {}

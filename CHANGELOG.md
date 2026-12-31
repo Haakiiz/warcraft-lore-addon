@@ -1,7 +1,11 @@
 # Warcraft Lore – changelog
 
-## v1.5.4
+## v1.6.0
 
+- **Clickable character names in stories + Back button.** Whenever a veteran's or memorial's story mentions another
+  known veteran or commemorated hero (such as Thrall, Rexxar, or Orgrim Doomhammer in Drek'Thar's story), the name is
+  now a clickable link right inside the text. Clicking it jumps straight to that entry, and a new **< Back** button in
+  the window header takes you step by step back to where you came from (works for Related links too).
 - **Rewritten stories for all remaining 124 veterans.** Every veteran in the database (all 174) now has a fuller,
   more readable 1–2 paragraph story that bridges their RTS and pre-WoW novel appearances directly to what they are
   doing now, leaving later novels to the appearances list below.

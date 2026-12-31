@@ -45,6 +45,9 @@ local agesHeader, booksHeader   -- "Through the ages" / "In the books" headings
 local booksBlock
 local sourcesBlock        -- "Sources": one clickable row per address (click: copy box)
 local bookRows = {}      -- compact one-line rows, one per book appearance
+local navHistory = {}    -- stack of { kind = "npc"|"memorial", id = ..., key = ..., name = ... }
+local MAX_HISTORY = 30
+local backButton, headerTitle, innerFrame
 
 local function savePosition()
     local point, _, relativePoint, x, y = frame:GetPoint(1)
@@ -283,6 +286,8 @@ local function gameBox(i)
     return b
 end
 
+local onStoryLinkClick, onStoryLinkEnter, onStoryLinkLeave
+
 local function newSection()
     local s = CreateFrame("Frame", nil, content)
     s:SetWidth(CONTENT_W)
@@ -296,6 +301,7 @@ local function newSection()
         s.body:SetPoint("TOPLEFT", PANEL_PAD + 2, -PANEL_PAD)
         s.body:SetWidth(CONTENT_W - 2 * PANEL_PAD - 4)
         s.body:SetSpacing(3)
+        C.EnableHyperlinks(s.panel, onStoryLinkClick, onStoryLinkEnter, onStoryLinkLeave)
         return s
     end
     s.line = solid(s, "BORDER", COL.divider)
@@ -306,6 +312,7 @@ local function newSection()
     s.body:SetPoint("TOPLEFT", 0, -24)
     s.body:SetWidth(CONTENT_W)
     s.body:SetSpacing(2)
+    C.EnableHyperlinks(s, onStoryLinkClick, onStoryLinkEnter, onStoryLinkLeave)
     return s
 end
 
@@ -348,7 +355,7 @@ local function relatedRow(i)
     r:SetScript("OnEnter", function(self) self.hl:Show() end)
     r:SetScript("OnLeave", function(self) self.hl:Hide() end)
     r:SetScript("OnClick", ns.Guard("window", L["the lore window"], function(self)
-        UI.ShowEntry(self.group.id, self.group.entry, nil, nil, true)
+        UI.NavigateTo({ kind = "npc", id = self.group.id, entry = self.group.entry })
     end))
     rows[i] = r
     return r
@@ -604,17 +611,374 @@ local function fillGameBox(b, app)
     b:SetHeight(30 + b.body:GetStringHeight() + 10)
 end
 
-local function fillSection(s, label, body, color)
+-------------------------------------------------------------------- story cross-links & back history
+local LINK_COLOR_WC2 = "|cff183d73"      -- deep royal-blue ink on parchment
+local LINK_COLOR_CLASSIC = "|cffc4a8ff"  -- light violet on dark background
+
+local TITLE_PREFIXES = {
+    "High Overlord ", "High Priestess ", "High Tinker ", "High Explorer ", "High Inquisitor ",
+    "High Priest ", "Grand Crusader ", "Scarlet Commander ", "Master Apothecary ", "Fleet Master ",
+    "Ranger Lord ", "Arch Druid ", "Archdruid ", "Archmage ", "Archbishop ", "Highlord ",
+    "Warchief ", "Princess ", "General ", "Marshal ", "Magistrate ", "Executor ", "Innkeeper ",
+    "Apothecary ", "Craftsman ", "Wharfmaster ", "Mekgineer ", "Watcher ", "Brother ", "Advisor ",
+    "Huntress ", "Keeper ", "Doctor ", "Master ", "Prince ", "Major ", "Count ", "Chief ",
+    "Baron ", "Grunt ", "Lady ", "Lord ", "King ", "Sir ",
+}
+
+local STOP_FIRST = {
+    storm = true, black = true, green = true, silver = true, shadow = true, blood = true,
+    frost = true, light = true, stone = true, iron = true, night = true, grand = true,
+    elder = true, first = true, watch = true, scout = true, guard = true, image = true,
+    shade = true, scarlet = true, dark = true, young = true, great = true,
+}
+
+local linkIndex -- { byFirst = { [word] = { { lower, len, target }, ... } } }
+
+function UI.ResetLinkIndex()
+    linkIndex = nil
+end
+
+local function stripTitle(name)
+    for _, pre in ipairs(TITLE_PREFIXES) do
+        if name:sub(1, #pre) == pre and #name - #pre >= 4 then
+            return name:sub(#pre + 1)
+        end
+    end
+    return nil
+end
+
+local function buildLinkIndex()
+    if linkIndex then
+        return linkIndex
+    end
+    local exact = {}        -- lower phrase -> { target, prio }
+    local firstCounts = {}  -- lower first word -> count across distinct targets
+    local firstOwner = {}   -- lower first word -> { target, prio }
+
+    local function register(phrase, target, prio)
+        if type(phrase) ~= "string" or #phrase < 4 then
+            return
+        end
+        local low = phrase:lower()
+        local cur = exact[low]
+        if not cur or prio < cur.prio then
+            exact[low] = { target = target, prio = prio }
+        end
+    end
+
+    local function noteFirst(phrase, target, prio)
+        local w = phrase:match("^([%a']+)")
+        if not w or #w < 5 then
+            return
+        end
+        local low = w:lower()
+        if STOP_FIRST[low] then
+            return
+        end
+        local prev = firstOwner[low]
+        if not prev then
+            firstOwner[low] = { target = target, prio = prio }
+            firstCounts[low] = 1
+        elseif prev.target.kind ~= target.kind or prev.target.id ~= target.id or prev.target.key ~= target.key then
+            firstCounts[low] = (firstCounts[low] or 1) + 1
+        end
+    end
+
+    -- 1) Veterans (lowest npcID wins for determinism, matching ChatLinks).
+    local npcIDs = {}
+    for id in pairs(ns.NPCS or {}) do npcIDs[#npcIDs + 1] = id end
+    table.sort(npcIDs)
+    for _, id in ipairs(npcIDs) do
+        local e = ns.NPCS[id]
+        if type(e) == "table" and type(e.name) == "string" and e.name ~= "" then
+            local target = { kind = "npc", id = id }
+            register(e.name, target, 1)
+            local stripped = stripTitle(e.name)
+            if stripped then
+                register(stripped, target, 1)
+                noteFirst(stripped, target, 1)
+            else
+                noteFirst(e.name, target, 1)
+            end
+        end
+    end
+
+    -- 2) Memorials: single-person memorials (prio 2) before History of Warcraft books (prio 3).
+    local memKeys = {}
+    for k in pairs(ns.MEMORIALS or {}) do memKeys[#memKeys + 1] = k end
+    table.sort(memKeys, function(a, b)
+        local ea, eb = ns.MEMORIALS[a], ns.MEMORIALS[b]
+        local oa, ob = (ea and ea.order) or 999, (eb and eb.order) or 999
+        if oa ~= ob then return oa < ob end
+        return a < b
+    end)
+    for _, k in ipairs(memKeys) do
+        local e = ns.MEMORIALS[k]
+        if type(e) == "table" and type(e.honors) == "table" then
+            local prio = (e.kind ~= "book" or #e.honors == 1) and 2 or 3
+            local target = { kind = "memorial", key = k }
+            for _, h in ipairs(e.honors) do
+                if type(h) == "string" and h ~= "" then
+                    register(h, target, prio)
+                    local stripped = stripTitle(h)
+                    if stripped then
+                        register(stripped, target, prio)
+                        noteFirst(stripped, target, prio)
+                    else
+                        noteFirst(h, target, prio)
+                    end
+                end
+            end
+        end
+    end
+
+    -- Add unique first names (e.g. "Sylvanas", "Tyrande", "Arthas", "Uther") when unambiguous.
+    for low, count in pairs(firstCounts) do
+        if count == 1 and not exact[low] then
+            local info = firstOwner[low]
+            exact[low] = { target = info.target, prio = info.prio + 3 }
+        end
+    end
+
+    local byFirst = {}
+    for low, info in pairs(exact) do
+        local fw = low:match("^([%a']+)")
+        if fw then
+            local list = byFirst[fw]
+            if not list then
+                list = {}
+                byFirst[fw] = list
+            end
+            list[#list + 1] = { lower = low, len = #low, target = info.target }
+        end
+    end
+    for _, list in pairs(byFirst) do
+        table.sort(list, function(a, b) return a.len > b.len end)
+    end
+    linkIndex = { byFirst = byFirst }
+    return linkIndex
+end
+
+local function isSelfTarget(target, selfNPC, selfMemorial)
+    if target.kind == "npc" and selfNPC then
+        if target.id == selfNPC then
+            return true
+        end
+        local g = ns.VeteranOf and ns.VeteranOf(selfNPC)
+        if g and g.idSet and g.idSet[target.id] then
+            return true
+        end
+    elseif target.kind == "memorial" and selfMemorial and target.key == selfMemorial then
+        return true
+    end
+    return false
+end
+
+-- Turns names of other known veterans and memorials inside a story into clickable WoW hyperlinks.
+function UI.LinkifyStory(story, selfNPC, selfMemorial)
+    if type(story) ~= "string" or story == "" then
+        return story
+    end
+    local byFirst = buildLinkIndex().byFirst
+    local lowStory = story:lower()
+    local color = S.IsWC2() and LINK_COLOR_WC2 or LINK_COLOR_CLASSIC
+    local out, i, n = {}, 1, #story
+    while i <= n do
+        local ws, we = lowStory:find("[%a']+", i)
+        if not ws then
+            out[#out + 1] = story:sub(i)
+            break
+        end
+        if ws > i then
+            out[#out + 1] = story:sub(i, ws - 1)
+        end
+        local word = lowStory:sub(ws, we)
+        local cands = byFirst[word]
+        -- Also try stripping possessive "'s" from the first word (e.g. "Thrall's").
+        if not cands and word:sub(-2) == "'s" then
+            cands = byFirst[word:sub(1, -3)]
+        end
+        local matched
+        if cands then
+            for _, c in ipairs(cands) do
+                local endPos = ws + c.len - 1
+                if endPos <= n and lowStory:sub(ws, endPos) == c.lower then
+                    local nextCh = endPos < n and lowStory:sub(endPos + 1, endPos + 1) or ""
+                    if not nextCh:match("%a") then
+                        matched = c
+                        break
+                    end
+                end
+            end
+        end
+        if matched then
+            local raw = story:sub(ws, ws + matched.len - 1)
+            if isSelfTarget(matched.target, selfNPC, selfMemorial) then
+                out[#out + 1] = raw
+            else
+                local link = matched.target.kind == "npc"
+                    and ("wcl:npc:" .. tostring(matched.target.id))
+                    or ("wcl:mem:" .. tostring(matched.target.key))
+                out[#out + 1] = ("|H%s|h%s%s|r|h"):format(link, color, raw)
+            end
+            i = ws + matched.len
+        else
+            out[#out + 1] = story:sub(ws, we)
+            i = we + 1
+        end
+    end
+    return table.concat(out)
+end
+
+local function parseStoryLink(link)
+    if type(link) ~= "string" then
+        return nil
+    end
+    local kind, val = link:match("^wcl:(%a+):(.+)$")
+    if kind == "npc" then
+        local id = tonumber(val)
+        local e = id and ns.NPCS and ns.NPCS[id]
+        if e then return { kind = "npc", id = id, entry = e } end
+    elseif kind == "mem" then
+        local item = ns.MemorialOf and ns.MemorialOf(val)
+        if item then return { kind = "memorial", key = val, item = item } end
+    end
+    return nil
+end
+
+local function currentNav()
+    if shownNPC and shownEntry then
+        return { kind = "npc", id = shownNPC, entry = shownEntry, name = shownEntry.name }
+    elseif shownMemorial then
+        local item = ns.MemorialOf and ns.MemorialOf(shownMemorial)
+        return { kind = "memorial", key = shownMemorial, name = item and item.entry and item.entry.name or shownMemorial }
+    end
+    return nil
+end
+
+local function updateBackButton()
+    if not backButton then
+        return
+    end
+    if #navHistory > 0 then
+        backButton:Show()
+        if not S.IsWC2() and headerTitle then
+            headerTitle:ClearAllPoints()
+            headerTitle:SetPoint("LEFT", backButton, "RIGHT", 8, 0)
+        end
+    else
+        backButton:Hide()
+        if not S.IsWC2() and headerTitle and innerFrame then
+            headerTitle:ClearAllPoints()
+            headerTitle:SetPoint("LEFT", innerFrame, "TOPLEFT", PAD, -HEADER / 2)
+        end
+    end
+end
+
+local function clearHistory()
+    for i = #navHistory, 1, -1 do
+        navHistory[i] = nil
+    end
+    updateBackButton()
+end
+
+local navInProgress = false
+
+function UI.NavigateTo(target)
+    if not target then
+        return
+    end
+    local cur = currentNav()
+    if cur and (cur.kind ~= target.kind or cur.id ~= target.id or cur.key ~= target.key) then
+        navHistory[#navHistory + 1] = cur
+        if #navHistory > MAX_HISTORY then
+            table.remove(navHistory, 1)
+        end
+    end
+    navInProgress = true
+    if target.kind == "npc" then
+        local entry = target.entry or (ns.NPCS and ns.NPCS[target.id])
+        if entry then
+            UI.ShowEntry(target.id, entry, nil, nil, true)
+        end
+    elseif target.kind == "memorial" then
+        UI.ShowMemorial(target.key, nil, true)
+    end
+    navInProgress = false
+    updateBackButton()
+end
+
+function UI.GoBack()
+    local prev = table.remove(navHistory)
+    if not prev then
+        updateBackButton()
+        return false
+    end
+    navInProgress = true
+    if prev.kind == "npc" then
+        local entry = prev.entry or (ns.NPCS and ns.NPCS[prev.id])
+        if entry then
+            UI.ShowEntry(prev.id, entry, nil, nil, true)
+        end
+    elseif prev.kind == "memorial" then
+        UI.ShowMemorial(prev.key, nil, true)
+    end
+    navInProgress = false
+    updateBackButton()
+    return true
+end
+
+function UI.HistoryDepth()
+    return #navHistory
+end
+
+onStoryLinkClick = ns.Guard("window", L["the lore window"], function(_, link)
+    local target = parseStoryLink(link)
+    if target then
+        UI.NavigateTo(target)
+    end
+end)
+
+onStoryLinkEnter = function(self, link)
+    local target = parseStoryLink(link)
+    if not target then
+        return
+    end
+    if target.kind == "npc" then
+        local zone = target.entry.zone or ""
+        local sub = zone ~= "" and (zone .. " · " .. L["Click to view"]) or L["Click to view"]
+        C.ShowTooltip(self, "ANCHOR_CURSOR", { { target.entry.name, 1, 0.9, 0.6 }, { sub, 0.8, 0.8, 0.8 } })
+    elseif target.kind == "memorial" then
+        local entry = target.item.entry
+        local honors = entry.kind == "book" and L["Tells of %s"] or L["Honors %s"]
+        C.ShowTooltip(self, "ANCHOR_CURSOR", {
+            { entry.name, 1, 0.9, 0.6 },
+            { honors:format(ns.MemorialHonors(entry)), 0.8, 0.8, 0.8, true },
+            { L["Click to view"], 0.6, 0.85, 1 },
+        })
+    end
+end
+
+onStoryLinkLeave = function()
+    C.HideTooltip()
+end
+
+local function fillSection(s, label, body, color, linkSelf)
     setLabel(s, label)
     if s.panel then -- WC2: dark ink on parchment
-        s.body:SetText(S.Inkify(body))
+        local rendered = S.Inkify(body)
+        if linkSelf then
+            rendered = UI.LinkifyStory(rendered, linkSelf.npc, linkSelf.memorial)
+        end
+        s.body:SetText(rendered)
         local c = color and S.ink(color) or S.INK
         s.body:SetTextColor(c[1], c[2], c[3])
         s.panel:Show()
         s:SetHeight(SECTION_TOP + PANEL_PAD + s.body:GetStringHeight() + PANEL_PAD + 2)
         return
     end
-    s.body:SetText(body)
+    local rendered = linkSelf and UI.LinkifyStory(body, linkSelf.npc, linkSelf.memorial) or body
+    s.body:SetText(rendered)
     local c = color or COL.text
     s.body:SetTextColor(c[1], c[2], c[3])
     s:SetHeight(24 + s.body:GetStringHeight() + 2)
@@ -682,6 +1046,51 @@ local function fillBooks(books)
     return booksBlock
 end
 
+local function buildBackButton(inner)
+    local b, enter, leave
+    local labelText = "< " .. L["Back"]
+    if S.IsWC2() then
+        b = S.redButton(inner, 62, 18, labelText, 10)
+        enter, leave = b:GetScript("OnEnter"), b:GetScript("OnLeave")
+    else
+        b = CreateFrame("Button", nil, inner)
+        b:SetSize(62, 18)
+        local edges = S.outline(b, 0, 1, COL.headerLine, "BORDER")
+        local lbl = text(b, C.FONT_BODY, 10, COL.violet)
+        lbl:SetPoint("CENTER", 0, 0)
+        lbl:SetText(labelText)
+        b.label = lbl
+        enter = function()
+            lbl:SetTextColor(COL.title[1], COL.title[2], COL.title[3])
+            for _, e in ipairs(edges) do e:SetColorTexture(COL.violet[1], COL.violet[2], COL.violet[3], 1) end
+        end
+        leave = function()
+            lbl:SetTextColor(COL.violet[1], COL.violet[2], COL.violet[3])
+            for _, e in ipairs(edges) do e:SetColorTexture(COL.headerLine[1], COL.headerLine[2], COL.headerLine[3], 1) end
+        end
+        C.RegisterClicks(b)
+    end
+    local w = b.label and math.max(54, math.floor(b.label:GetStringWidth() + 16)) or 62
+    b:SetWidth(w)
+    b:SetPoint("LEFT", inner, "TOPLEFT", PAD - 4, -HEADER / 2)
+    b:SetScript("OnClick", ns.Guard("window", L["the lore window"], function()
+        UI.GoBack()
+    end))
+    b:SetScript("OnEnter", function(self)
+        if enter then enter(self) end
+        local prev = navHistory[#navHistory]
+        if prev and prev.name then
+            C.ShowTooltip(self, "ANCHOR_TOP", { { L["Back to %s"]:format(prev.name), 1, 1, 1 } })
+        end
+    end)
+    b:SetScript("OnLeave", function(self)
+        if leave then leave(self) end
+        C.HideTooltip()
+    end)
+    b:Hide()
+    return b
+end
+
 -------------------------------------------------------------------- init
 function UI.Init()
     if frame then
@@ -699,13 +1108,19 @@ function UI.Init()
         self:StopMovingOrSizing()
         savePosition()
     end)
-    frame:SetScript("OnHide", notifyBrowser)
+    frame:SetScript("OnHide", function()
+        clearHistory()
+        notifyBrowser()
+    end)
     frame:Hide()
     C.RegisterEscapeClose(frame)
 
     S.buildFrameArt(frame, W, H)
     local inner = S.buildInner(frame)
-    S.buildHeader(inner, L["Warcraft Lore"], function() frame:Hide() end)
+    innerFrame = inner
+    local _, title = S.buildHeader(inner, L["Warcraft Lore"], function() frame:Hide() end)
+    headerTitle = title
+    backButton = buildBackButton(inner)
     buildPortrait(inner)
     if S.IsWC2() then
         SECTION_TOP = 28
@@ -901,6 +1316,9 @@ end
 -- (Related link) keeps whatever level it has, any other open goes back to DIALOG.
 function UI.ShowEntry(npcID, entry, unit, dock, keepPlace, raised)
     UI.Init()
+    if not navInProgress and not keepPlace then
+        clearHistory()
+    end
     if raised then
         frame:SetFrameStrata("FULLSCREEN_DIALOG")
     elseif not keepPlace then
@@ -930,10 +1348,10 @@ function UI.ShowEntry(npcID, entry, unit, dock, keepPlace, raised)
     clearContent()
     local blocks = {}
     local n = 0
-    local function add(label, body, color)
+    local function add(label, body, color, linkSelf)
         n = n + 1
         local s = section(n)
-        fillSection(s, label, body, color)
+        fillSection(s, label, body, color, linkSelf)
         blocks[#blocks + 1] = s
     end
     local metLabel, metLine = UI.MetIn(entry)
@@ -941,7 +1359,7 @@ function UI.ShowEntry(npcID, entry, unit, dock, keepPlace, raised)
         add(metLabel, metLine)
     end
     if entry.story and entry.story ~= "" then
-        add(L["STORY"], entry.story)
+        add(L["STORY"], entry.story, nil, { npc = npcID })
     end
     local games, books = {}, {}
     for _, app in ipairs(UI.Timeline(entry)) do
@@ -980,12 +1398,14 @@ function UI.ShowEntry(npcID, entry, unit, dock, keepPlace, raised)
     elseif docked and not keepPlace then
         applyPosition()
     end
+    updateBackButton()
     frame:Show()
     notifyBrowser()
 end
 
 function UI.ShowUnknown(name, npcID, unit)
     UI.Init()
+    clearHistory()
     showHeader(name or L["Unknown NPC"], "", npcID, {})
     setRing({ COL.dim }, 0.6)
     setPortrait(nil, unit, npcID)
@@ -1003,6 +1423,7 @@ end
 
 function UI.ShowMessage(msg)
     UI.Init()
+    clearHistory()
     showHeader(L["Warcraft Lore"], "", nil, {})
     setRing({ COL.dim }, 0.6)
     setPortrait(nil, nil)
@@ -1030,6 +1451,9 @@ function UI.ShowMemorial(key, dock, keepPlace, raised)
     local item = key and ns.MemorialOf and ns.MemorialOf(key)
     if not item then
         return UI.ShowMessage(L["This memorial is not in the database."])
+    end
+    if not navInProgress and not keepPlace then
+        clearHistory()
     end
     local entry = item.entry
     if raised then
@@ -1078,14 +1502,14 @@ function UI.ShowMemorial(key, dock, keepPlace, raised)
     clearContent()
     local blocks = {}
     local n = 0
-    local function add(label, body, color)
+    local function add(label, body, color, linkSelf)
         n = n + 1
         local s = section(n)
-        fillSection(s, label, body, color)
+        fillSection(s, label, body, color, linkSelf)
         blocks[#blocks + 1] = s
     end
     if entry.story and entry.story ~= "" then
-        add(L["STORY"], entry.story)
+        add(L["STORY"], entry.story, nil, { memorial = key })
     end
     local games = {}
     for _, app in ipairs(UI.Timeline(entry)) do
@@ -1111,6 +1535,7 @@ function UI.ShowMemorial(key, dock, keepPlace, raised)
     elseif docked and not keepPlace then
         applyPosition()
     end
+    updateBackButton()
     frame:Show()
     notifyBrowser()
 end
