@@ -13,6 +13,32 @@ in the Warcraft RTS games or the official novels and short stories, and tells th
 - Forever is built on the modern Mainline/Midnight API, **not** the Classic API.
 - Addons cannot reach the internet in game, so all lore ships inside the addon.
 
+## Open task: fix the name links in the stories
+
+Status: **not fixed**. Found in v1.6.0 on 2026-12-31. Delete this section when the fix is merged.
+
+The clickable names (`buildLinkIndex` and `UI.LinkifyStory` in `WarcraftLore/UI.lua`) go to the wrong character in four
+stories:
+
+| Story | Text | Links to (wrong) | Should be |
+|---|---|---|---|
+| Marshal Redpath (2263) | "Marcus" in "Marcus Redpath", his own name | General Marcus Jonathan (466) | No link |
+| Fleet Master Seahorn (2487) | "the Baron" | The Baron, i.e. Garithos (250660) | Baron Revilgaz (2496) |
+| Riggle Bassbait (15077) | "the Baron" | The Baron, i.e. Garithos (250660) | Baron Revilgaz (2496) |
+| Leonid Barthalomew (11036) | "thrall" in "a mindless Scourge thrall" | Thrall (4949) | No link |
+
+Likely causes: matching ignores upper and lower case, a first name alone counts as a match even when another surname
+follows, and "The Baron" matches any "the Baron".
+
+What to do:
+
+1. Fix the matching so these four are right. "the Baron" in Apothecary Keever's story does mean Garithos and must keep
+   its link.
+2. Go through **all** the links, not just these four. `python tools/story_links.py` lists every one with the stories it
+   appears in, memorials included. Read the sentence whenever a link rests on a first name, a title or a common word.
+3. Add the four cases to `tests/test_story_links.py`, then run all the tests.
+4. Add a line to `CHANGELOG.md` and suggest v1.6.1. Do not push a tag without Håkon's yes.
+
 ## Where things are
 
 | Path | Contents |

@@ -42,6 +42,11 @@ SHOTS = [  # scenario, crop (frame names, or box:x0,y0,x1,y1 on the 1920x1080 sc
     ("lore_book", "WarcraftLoreFrame"),
     ("lore_sources", "WarcraftLoreFrame"),
     ("lore_link", "WarcraftLoreFrame,WarcraftLoreShare"),
+    # CurseForge gallery only, see gallery.py
+    ("gal_thrall", "WarcraftLoreFrame"),
+    ("gal_thrall_classic", "WarcraftLoreFrame"),
+    ("gal_link_from", "WarcraftLoreFrame"),
+    ("gal_link_to", "WarcraftLoreFrame"),
 ]
 
 

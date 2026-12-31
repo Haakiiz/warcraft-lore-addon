@@ -9,6 +9,12 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 
 **174 confirmed veterans, 442 items with their story, 12 memorials, 18 History of Warcraft books and 60 achievements.** From Thrall and Sylvanas to Tirion Fordring, Falstad Wildhammer and the goblins of Gadgetzan. Every one is checked against a source, and only characters you can actually meet in this version of the game are included.
 
+## New in v1.6: a new story for every veteran
+
+- **All 174 stories are rewritten.** Most start with where you met them, in Warcraft III or in the novels set before WoW, and they all end with where the character stands today. Later novels are kept for the appearances list below the story.
+- **Click a name in a story:** when a story mentions another veteran, or a hero with a memorial, the name is a link. Go from Drek'Thar to Thrall to Rexxar without closing the window.
+- **Back button:** the new button at the top of the lore window takes you back one step at a time. It works for the "Related" names too.
+
 ## New in v1.5: the WoW Forever short stories
 
 - **Characters from the WoW Forever short stories now count.** Four new veterans: Demar Brant in the Riverglades (*Cost of Honor*), Valdrus Blackthorne in Hyjal Summit and Jereman on Mount Hyjal (*The Road to Eternity*), and Danitha Morr in Tirisfal Glades (*Unbowed*).
@@ -20,7 +26,6 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 - **Hand-painted art:** gold corners, a red title banner, a riveted portrait ring and parchment panels in every window. The alert pill and the achievement banner are stone slabs with a gold frame. The classic look is still one click away.
 - **Fewer repeat alerts:** click an alert pill and that veteran counts as met, so the alert never comes back.
 - **MET IN at the top of the lore window:** the missions the veteran appears in, at a glance. Book-only veterans get READ ABOUT IN.
-- **Stories that start with the surprise,** for Thrall, Gazlowe, The Baron and five more. The rest will follow.
 - **Readable sources:** click one to get the address ready to copy.
 
 ## New in v1.3: share a veteran
@@ -49,7 +54,7 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 
 - **Lore window with a live 3D portrait:** the veteran as they look in WoW today, inside a ring that glows in the game's colors.
 - **MET IN, the story, then "Through the ages":** every game appearance in release order with year and role, and the books as compact rows. Sources are listed at the bottom.
-- **Related:** follow the thread from Thrall to Cairne to Baine, or from Tyrande to Shandris.
+- **Related:** follow the thread from Thrall to Cairne to Baine, or from Tyrande to Shandris. Names inside the stories are links too, and Back returns you to where you were.
 - **Library:** the 18 in-game *History of Warcraft* books retell the strategy games. Find every copy on the world map and earn **Student of History**.
 
 ## Collect
