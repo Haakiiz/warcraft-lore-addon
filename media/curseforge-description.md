@@ -11,7 +11,7 @@ Warcraft Lore flags NPCs who also appear in the real-time strategy games and the
 
 ## New in v1.6: a new story for every veteran
 
-- **All 174 stories are rewritten.** Each one starts with where you met them, in Warcraft III or in the novels set before WoW, and takes you to where they stand today. Later novels are kept for the appearances list below the story.
+- **All 174 stories are rewritten.** Most start with where you met them, in Warcraft III or in the novels set before WoW, and they all end with where the character stands today. Later novels are kept for the appearances list below the story.
 - **Click a name in a story:** when a story mentions another veteran, or a hero with a memorial, the name is a link. Go from Drek'Thar to Thrall to Rexxar without closing the window.
 - **Back button:** the new button at the top of the lore window takes you back one step at a time. It works for the "Related" names too.
 
