@@ -17,6 +17,7 @@ ignore:
   - TODO.md
   - ROADMAP.md
   - PLAN_ITEM_TOOLTIPS.md
+  - GEMINI.md
   - tests
   - tools
   - .kritikk
