@@ -1,5 +1,11 @@
 # Warcraft Lore – changelog
 
+## v1.5.4
+
+- **Rewritten stories for all remaining 124 veterans.** Every veteran in the database (all 174) now has a fuller,
+  more readable 1–2 paragraph story that bridges their RTS and pre-WoW novel appearances directly to what they are
+  doing now, leaving later novels to the appearances list below.
+
 ## v1.5.3
 
 - **Rewritten stories for 50 veterans.** The first 50 veterans in the database—spanning Orgrimmar, Darnassus, Thunder
