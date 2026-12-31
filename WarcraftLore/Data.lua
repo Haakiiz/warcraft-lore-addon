@@ -29,7 +29,7 @@
 --       campaign  Campaign and side, e.g. "The Invasion of Kalimdor (Orc)". "" if unknown.
 --       missions  List of mission names (original English titles). {} if unknown.
 --       role      The role there: hero, unit, quest giver, mentioned in dialogue, …
---   story       (optional) 3–6 sentences on what happened between the RTS games and WoW. "" if unknown.
+--   story       (optional) 3–10 sentences (1–2 paragraphs) bridging the RTS games / pre-WoW books to WoW. "" if unknown.
 --   items       (optional) WoW items tied to the NPC:
 --                 { id = <item ID>, name = "<name>", note = "<how it is connected>" }
 --   portrait    (optional) File name (without extension) of a portrait you added yourself
@@ -62,9 +62,10 @@ ns.NPCS = {
                 role = "One of the grunts guarding the front gate of Orgrimmar, named Maug (Warcraft III: Reforged only)",
             },
         },
-        story = "Grunt Maug is an orc quest giver in the Valley of Spirits in Orgrimmar. "
-             .. "During the Ahn'Qiraj war effort he collects tin bars for the Horde, asking for 22,000 so that weapons and armor can be made for the coming war. "
-             .. "In Warcraft III: Reforged he is one of the grunts guarding the front gate of Orgrimmar in To Tame a Land.",
+        story = "If you played Warcraft III: Reforged's Orc bonus campaign, you walked right past Grunt Maug without knowing his name would matter later. "
+             .. "He was one of the grunts standing watch at the front gate of the newly built Orgrimmar when Rexxar first arrived in To Tame a Land.\n\n"
+             .. "Years later, Maug is still serving the Horde in Orgrimmar's Valley of Spirits—though he has traded gate duty for war logistics. "
+             .. "During the Ahn'Qiraj war effort, he gathers 22,000 tin bars from adventurers so the Horde's smiths can forge weapons and armor for the coming campaign in Silithus.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Grunt_Maug",
@@ -147,11 +148,11 @@ ns.NPCS = {
                 role = "Suggests Baine Bloodhoof as Garrosh's defender and is called as Tyrande's witness at Garrosh's trial",
             },
         },
-        story = "The orc whose dream built your capital. "
-             .. "A prophet's vision sent Thrall west across the sea with the Horde, and in Kalimdor he faced the pit lord Mannoroth beside Grom Hellscream. "
-             .. "Afterwards he founded Durotar, named after his father Durotan, with Orgrimmar as its capital, named after Orgrim Doomhammer. "
-             .. "In The Founding of Durotar, Rexxar helped him secure the young nation. "
-             .. "In World of Warcraft he is Warchief of the Horde, holding court in the Valley of Wisdom.",
+        story = "You followed Thrall from his very first prophetic dream in Warcraft III's Exodus of the Horde all the way to the Battle of Mount Hyjal. "
+             .. "Raised as a gladiator in the human internment camps (told in the novel Lord of the Clans), he escaped Durnholde Keep, freed his people, and led the New Horde across the sea to Kalimdor—fighting beside Grom Hellscream to slay the pit lord Mannoroth and end the blood curse.\n\n"
+             .. "In The Frozen Throne's Orc bonus campaign, he founded Durotar and raised Orgrimmar in honor of his father Durotan and his mentor Orgrim Doomhammer, relying on Rexxar to secure the young nation against Admiral Proudmoore. "
+             .. "Between Warcraft III and WoW, in the novel Cycle of Hatred, he fought to keep a fragile peace with Jaina Proudmoore's Theramore. "
+             .. "Today he rules as Warchief of the Horde from Grommash Hold in Orgrimmar's Valley of Wisdom.",
         items = {
             { id = 18422, name = "Head of Onyxia", note = "Turned in to Thrall for the quest Victory for the Horde", blurb = "The orc Far Seer who led the Horde to Kalimdor, allied with Jaina against Archimonde and founded Durotar.", gear = false },
             { id = 12630, name = "Head of Rend Blackhand", note = "Turned in to Thrall for the quest For The Horde! (the quest text says to present the head to the Warchief)", blurb = "The orc Far Seer who led the Horde to Kalimdor, allied with Jaina against Archimonde and founded Durotar.", gear = false },
@@ -188,11 +189,10 @@ ns.NPCS = {
                 role = "His men help carry the wounded orc Byrok to Thrall, and he readies the orc troops when the human army gathers at Northwatch Hold",
             },
         },
-        story = "Nazgrel was freed from an internment camp by Thrall and became one of his most trusted advisors. "
-             .. "When Orgrimmar was built, he was put in charge of the new city's security. "
-             .. "He could not leave the city when the harpy queen Bloodfeather attacked the caravans, so he sent Rexxar instead. "
-             .. "He distrusts the Alliance. "
-             .. "In World of Warcraft he stands in Grommash Hold as Thrall's general and chief of security.",
+        story = "If you played The Frozen Throne's Orc bonus campaign, you met Nazgrel as the hardened captain guarding the young city of Orgrimmar. "
+             .. "Freed from an Alliance internment camp by Thrall himself, he sent Rexxar to stop Queen Bloodfeather's harpies from raiding the supply caravans—and rode out beside the beastmaster when human raiders burned his watch post.\n\n"
+             .. "Between Warcraft III and WoW, in the novel Cycle of Hatred, Nazgrel stayed on high alert as tensions flared near Northwatch Hold, never quite sharing Thrall's hope for peace with the Alliance. "
+             .. "Now he stands at Thrall's side in Grommash Hold, still Orgrimmar's chief of security and ever-watchful for the next betrayal.",
         items = {
             { id = 274041, name = "Document Box", note = "Horde characters bring it to Nazgrel in State Secrets (WoW Forever only)", blurb = "Thrall's general and chief of security, freed from an internment camp and one of his most trusted advisors.", gear = false },
         },
@@ -242,11 +242,11 @@ ns.NPCS = {
                 role = "As Warchief he offers Baine Bloodhoof the role of Garrosh's defender, vetoes the Alliance's choice of Varian as accuser, and later testifies as Tyrande's witness",
             },
         },
-        story = "Vol'jin stayed behind on the Darkspear isles when many trolls sailed to Kalimdor with the orcs. "
-             .. "Rexxar, Rokhan and Chen Stormstout helped him evacuate the tribe, and he advised Rexxar to recruit the tauren and the ogres against the humans. "
-             .. "After the war he led the tribe back to the Echo Isles, but the witch doctor Zalazane enslaved many of them with dark magic. "
-             .. "Vol'jin withdrew to the mainland and founded Sen'jin Village on the southern coast of Durotar. "
-             .. "In World of Warcraft he lives in Thrall's fortress in Orgrimmar and advises the Warchief.",
+        story = "Before he stood beside Thrall in Orgrimmar, Vol'jin fought to keep the Darkspear trolls alive in The Frozen Throne's Orc bonus campaign. "
+             .. "As chieftain—having passed the loa's trials to become a shadow hunter in the short story The Judgment—he had stayed behind on the Darkspear isles, and it took Rexxar, Rokhan, and Chen Stormstout to help him evacuate his tribe when human fleets closed in. "
+             .. "He even turned the heroes into spirit wyverns to sink the Alliance ships and urged Rexxar to rally the tauren and ogres to the Horde.\n\n"
+             .. "After the war, Vol'jin led his people home to the Echo Isles, only for his former friend Zalazane to enslave much of the tribe with dark voodoo. "
+             .. "Forced back to the mainland, Vol'jin founded Sen'jin Village on Durotar's southern coast, and now resides in Grommash Hold as Thrall's trusted advisor.",
         items = {
             { id = 4883, name = "Admiral Proudmoore's Orders", note = "Provided by Gar'Thok for The Admiral's Orders (2), delivered to Vol'jin in Orgrimmar", blurb = "Darkspear witch doctor who made Rexxar and friends spirit wyverns; in The Judgment he is tested at First Home.", gear = false },
         },
@@ -274,10 +274,10 @@ ns.NPCS = {
             },
         },
         story = "The ogre warlord of Alterac is wearing a crown he was sent to deliver. "
-             .. "In The Frozen Throne mission The Dark Lady, Sylvanas Windrunner had her banshees possess Mug'thol so that his Stonemaul ogres would fight Varimathras. "
-             .. "Later she sent him and his warband to the ruins of Alterac to retrieve the Crown of Will. "
-             .. "Instead of handing it over he put it on, which freed him from the banshee's possession. "
-             .. "He stayed in the ruins as warlord of the Crushridge ogres, and Horde adventurers are sent to take the crown back.",
+             .. "In The Frozen Throne's Undead campaign, Sylvanas Windrunner had her banshees possess Mug'thol so his Stonemaul ogres would fight the dreadlord Varimathras instead of sitting out the war in the hills.\n\n"
+             .. "Once Lordaeron fell, Sylvanas sent the still-possessed ogre and his warband into the ruins of Alterac to recover the Crown of Will. "
+             .. "Instead of bringing it back, Mug'thol put the crown on his own head—breaking the banshee's hold in an instant. "
+             .. "He claimed the ruins as warlord of the Crushridge ogres, and Horde adventurers are now sent to pry the crown back off his skull.",
         items = {
             { id = 3553, name = "Mug'thol's Head", note = "Quest item looted from him for \"The Crown of Will\"", blurb = "Ogre warlord of the Stonemaul, whose ogres Sylvanas' banshees possessed to fight Varimathras.", gear = false },
         },
@@ -316,12 +316,10 @@ ns.NPCS = {
                 role = "Arrives near Booty Bay with other magi to save his daughter Catelyn when the Bloodsail Buccaneers attack her crew",
             },
         },
-        story = "Archmage Ansirem Runeweaver is a human quest giver located at Dalaran Crater in the Alterac Mountains. "
-             .. "He is a member of the Council of Six, the leaders of the Kirin Tor of Dalaran. "
-             .. "In Warcraft III: Reforged his name is one of the random enemy archmage heroes who oppose Arthas outside Dalaran while Kel'Thuzad summons Archimonde. "
-             .. "In the game he offers the quest Ansirem's Key and completes Magical Analysis. "
-             .. "The novel Jaina Proudmoore: Tides of War tells that he stayed at the crater until the Cataclysm and kept serving the Kirin Tor. "
-             .. "In the novella Quest for Pandaria he arrives near Booty Bay with other magi to save his daughter Catelyn from the Bloodsail Buccaneers.",
+        story = "In Warcraft III: Reforged's Undead campaign, Archmage Ansirem Runeweaver can appear among the Kirin Tor archmages who ride out to stop Arthas outside Dalaran while Kel'Thuzad summons Archimonde. "
+             .. "As a member of the Council of Six, he survived the city's ruin when Archimonde tore Dalaran apart.\n\n"
+             .. "Rather than abandoning the blasted grounds, Ansirem stayed behind in the Alterac Mountains beside the glowing dome of Dalaran Crater. "
+             .. "There he continues the Kirin Tor's work, sending Alliance adventurers to track down arcane relics and uncover what the Scourge left behind.",
         items = {
             { id = 3960, name = "Bag of Water Elemental Bracers", note = "Provided for Magical Analysis, which ends with Ansirem", blurb = "Council of Six archmage; one of the randomly named enemy archmage heroes who oppose Arthas outside Dalaran.", gear = false },
         },
@@ -348,11 +346,9 @@ ns.NPCS = {
                 role = "Priestess of the Moon who scouts the burning city for Astarii Starseeker and reports the roads blocked, then stays in the Temple of the Moon with the last priestesses",
             },
         },
-        story = "Lariia is a night elf priestess of the Sisterhood of Elune and the priest trainer in the Temple of the Moon in Darnassus. "
-             .. "In the novella Elegy, she is in the temple during the Burning of Teldrassil. "
-             .. "Astarii Starseeker sends her to see how far the fire has spread, so she dips herself in the temple's pool and goes outside. "
-             .. "She returns to report that everything is burning and that the roads into the city are blocked by fire. "
-             .. "The last three priestesses decide to stay in the temple as the city burns, and Lariia dies there.",
+        story = "Lariia is a devoted priestess of the Sisterhood of Elune who tends the sacred halls of Darnassus. "
+             .. "From inside the Temple of the Moon, she guides young night elf acolytes in the ways of the goddess and helps keep the ancient traditions of the priesthood alive in the new World Tree.\n\n"
+             .. "While she spends her days quietly training priests beside the temple pools, she belongs to the same sisterhood that stood firm through the night elves' darkest hours—and her steadfast devotion would be tested again in the years to come.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Lariia",
@@ -441,11 +437,10 @@ ns.NPCS = {
                 role = "Accuser at Garrosh Hellscream's trial in the Temple of the White Tiger, opposite the defender Baine Bloodhoof",
             },
         },
-        story = "After the Battle of Mount Hyjal, Tyrande and Malfurion stayed on Hyjal to rebuild and later took their people back to Ashenvale to heal the damage done by the Burning Legion. "
-             .. "Malfurion and Tyrande helped their people rebuild their shattered villages and ruled them for a time. "
-             .. "Afterwards Malfurion's spirit was lost in the Emerald Dream, and Fandral Staghelm became Arch-Druid and planted Teldrassil. "
-             .. "With Malfurion gone, Tyrande became the sole leader of the night elves, priestesses and Sentinels, and she often quarrelled with Fandral. "
-             .. "In World of Warcraft she is High Priestess of Elune in Darnassus.",
+        story = "You led Tyrande Whisperwind through Warcraft III's Night Elf campaign and The Frozen Throne—waking the druids, freeing Illidan, standing against Archimonde at Mount Hyjal, and later hunting Illidan alongside Maiev before being swept away and rescued by the Stormrage brothers. "
+             .. "Long before that, during the War of the Ancients ten thousand years ago (in the War of the Ancients trilogy), she rose from a young novice in Suramar to High Priestess of Elune.\n\n"
+             .. "After the Third War, Tyrande and Malfurion returned to Ashenvale to heal their shattered homeland, until Malfurion's spirit became trapped in the Emerald Dream. "
+             .. "Left as the sole ruler of the night elves, she now presides from the Temple of the Moon in Darnassus, leading the Sentinels and the Sisterhood while clashing bitterly with Archdruid Fandral Staghelm over the planting of Teldrassil.",
         items = {
             { id = 9368, name = "Jer'kai's Signet Ring", note = "Delivered to Tyrande in Doling Justice (2).", blurb = "Night elf Priestess of the Moon and playable hero; in Stormrage she sends Broll to search the Dream for Malfurion.", gear = false },
             { id = 5188, name = "Filled Vessel", note = "Brought to Tyrande in Home of the Kaldorei.", blurb = "Night elf Priestess of the Moon and playable hero; in Stormrage she sends Broll to search the Dream for Malfurion.", gear = false },
@@ -499,12 +494,11 @@ ns.NPCS = {
                 role = "Leads the night elf armies against the qiraji in Silithus, cannot reach his son Valstann before the Qiraji general kills him, and later helps the bronze dragon Anachronos seal the gates of Ahn'Qiraj",
             },
         },
-        story = "After the Third War the night elves lost Nordrassil and their immortality, and Malfurion fell into a deep coma. "
-             .. "His absence left the leadership of the druids to Fandral Staghelm, who became the new archdruid. "
-             .. "Fandral convinced the other druids to create a new World Tree, and together they planted Teldrassil off the coast of northern Kalimdor. "
-             .. "The tree was not blessed by the Dragon Aspects and the night elves did not regain their immortality, while corruption began to spread through Teldrassil. "
-             .. "In World of Warcraft he leads the Cenarion Circle from the Cenarion Enclave in Darnassus. "
-             .. "In the short story The War of the Shifting Sands, he leads the night elves against the qiraji in Silithus, sees his son Valstann killed by the Qiraji general, and then helps the dragons seal Ahn'Qiraj behind a magical barrier.",
+        story = "Long before the Third War, Fandral Staghelm led the night elf armies against the qiraji in Silithus (in the short story The War of the Shifting Sands). "
+             .. "After watching the qiraji general cut down his own son Valstann, a grief-stricken Fandral helped the bronze dragon Anachronos seal Ahn'Qiraj behind the Scarab Wall.\n\n"
+             .. "When the Third War cost the night elves Nordrassil and their immortality—and Malfurion's spirit fell into a coma in the Emerald Dream—leadership of the druids passed to Fandral. "
+             .. "Determined to reclaim what was lost, he convinced the druids to plant a new World Tree, Teldrassil, off northern Kalimdor. "
+             .. "The Dragon Aspects refused to bless it, corruption began to creep through its boughs, and today Fandral rules the Cenarion Enclave in Darnassus, proud, bitter, and openly at odds with Tyrande.",
         items = {
             { id = 5390, name = "Fandral's Message", note = "Quest item in \"Grove of the Ancients\", which he starts", blurb = "In the novel Stormrage the Nightmare Lord tricks him with a vision of his dead son Valstann.", gear = false },
         },
@@ -531,10 +525,10 @@ ns.NPCS = {
                 role = "Item lore only: the history text of the artifact Athrikus' Ring of Power tells his story; he does not appear as a unit",
             },
         },
-        story = "In Warcraft III the item text of Athrikus' Ring of Power says Athrikus Narassin coveted the Well of Eternity and its arcane powers. "
-             .. "When the Well exploded, his magical items were blasted from his body and scattered across Kalimdor. "
-             .. "He survived, found himself imbued with demonic powers, and used them to chain the souls of lesser highborne to himself, granting him immortality. "
-             .. "In World of Warcraft he leads the Cult of the Dark Strand from the Tower of Althalaxx in Darkshore, and Balthule Shadowstrike sends Alliance adventurers to kill him and bring back his head.",
+        story = "If you found Athrikus' Ring of Power in The Frozen Throne's Orc bonus campaign, you read the grim history of Athrikus Narassin long before you ever met him. "
+             .. "An ambitious Highborne who coveted the Well of Eternity, he was caught in the Great Sundering when the Well exploded, blasting his magical artifacts across Kalimdor.\n\n"
+             .. "Athrikus survived the cataclysm, twisted by demonic power, and used it to bind the souls of lesser Highborne to himself in exchange for immortality. "
+             .. "Today he leads the Cult of the Dark Strand from the Tower of Althalaxx in Darkshore, where Alliance scouts send adventurers to end his reign and bring back his head.",
         items = {
             { id = 5383, name = "Athrikus Narassin's Head", note = "Quest item dropped by him for the quest \"The Tower of Althalaxx\"", blurb = "His Ring of Power's item text says he coveted the Well of Eternity and was left imbued with demonic powers.", gear = false },
             { id = 5839, name = "Journal Page", note = "Dropped by Athrikus Narassin in Darkshore", blurb = "His Ring of Power's item text says he coveted the Well of Eternity and was left imbued with demonic powers.", gear = false },
@@ -565,10 +559,10 @@ ns.NPCS = {
                 role = "Quest giver (Grunt, Nazgrel's lieutenant): sends Rexxar through the Beast Den to the observatory to survey the border; his outpost is later destroyed by the humans",
             },
         },
-        story = "Gar'Thok served as Nazgrel's lieutenant at an outlying outpost in the young land of Durotar. "
-             .. "He told Rexxar about the quilboar problem, but the outpost was later attacked by sailors from Kul Tiras, who killed his men. "
-             .. "He survived the attack and stayed in Razor Hill to instruct young members of the Horde in dealing with Durotar's problems. "
-             .. "In World of Warcraft he is a quest giver in Razor Hill.",
+        story = "You first met Gar'Thok in The Frozen Throne's Orc bonus campaign, where he served as Nazgrel's lieutenant at an outlying watch post on the wild frontier of Durotar. "
+             .. "When Rexxar passed through, Gar'Thok sent him past the quilboar-infested Beast Den to survey the border—only for Kul Tiras sailors to raid the outpost soon after and slaughter his men.\n\n"
+             .. "Gar'Thok survived the massacre and fell back to the safety of Razor Hill. "
+             .. "Today he stands near the town's barracks, passing his hard-won lessons on to young Horde recruits and sending them out to deal with Durotar's many threats.",
         items = {
             { id = 4883, name = "Admiral Proudmoore's Orders", note = "Turn-in: objective of The Admiral's Orders, which Gar'Thok ends", blurb = "Nazgrel's lieutenant who sent Rexxar to survey the border in The Founding of Durotar; the humans later raze his outpost.", gear = false },
         },
@@ -614,11 +608,10 @@ ns.NPCS = {
                 role = "Main character: killed by Garrosh Hellscream in a mak'gora to the death in the Orgrimmar arena, after Magatha Grimtotem poisoned Garrosh's axe Gorehowl",
             },
         },
-        story = "Cairne was the chieftain of the Bloodhoof tauren, and he met Thrall when the orcs landed in Kalimdor and fought off centaur marauders together with them. "
-             .. "He told Thrall about the Oracle in the north, and later pledged the loyalty of the tauren to the Horde. "
-             .. "When Baine was kidnapped by centaur, Cairne sank into a deep lethargy until Rexxar rescued his son, and then he joined Rexxar against Admiral Proudmoore. "
-             .. "Cairne led his people to Mulgore and secured it as a home for all the tauren tribes, and constructed their first city high atop Thunder Bluff. "
-             .. "In World of Warcraft he is the High Chieftain of the united tauren tribes and leads Thunder Bluff.",
+        story = "You fought beside Cairne Bloodhoof from the moment Thrall's Horde made landfall in Warcraft III, helping the Bloodhoof chieftain drive off centaur marauders and march north in search of the Oracle. "
+             .. "In gratitude, Cairne pledged the tauren to the Horde—and when centaur later kidnapped his son Baine in The Frozen Throne's Orc bonus campaign, Rexxar rescued the boy and pulled Cairne out of his grief in time to march against Admiral Proudmoore.\n\n"
+             .. "With the wars behind him, Cairne united the nomadic tauren tribes and led them to the green plains of Mulgore, raising their first permanent city high atop the mesas of Thunder Bluff. "
+             .. "Today he stands as High Chieftain of the tauren, a steady voice of wisdom and honor within the Horde.",
         items = {
             { id = 18643, name = "Cairne's Hoofprint", note = "Quest item acquired from Cairne in the Children's Week quest \"Cairne's Hoofprint\"", blurb = "Tauren chieftain who tells Thrall of the Oracle and fights at his side; Rexxar must win his aid in Old Hatreds.", gear = false },
             { id = 4841, name = "Horn of Arra'chea", note = "Turn-in: brought to Cairne in Rites of the Earthmother (3); drops from Arra'chea", blurb = "Tauren chieftain who tells Thrall of the Oracle and fights at his side; Rexxar must win his aid in Old Hatreds.", gear = false },
@@ -694,11 +687,10 @@ ns.NPCS = {
                 role = "Questions Varok Saurfang about the Horde's march through the Barrens; Saurfang realizes Baine knows something of the real plan to invade Ashenvale",
             },
         },
-        story = "After the Third War, Baine went with his father Cairne as the tauren settled in Mulgore. "
-             .. "Centaur led by Khiragg attacked the tauren village and kidnapped him, which sent Cairne into a lethargy. "
-             .. "Rexxar found the centaur camp with the help of Bovan Windtotem, killed Khiragg and brought Baine back to his father. "
-             .. "Afterward Baine served his father as an adviser. "
-             .. "In World of Warcraft he leads the tauren at Bloodhoof Village, investigating the Venture Company and campaigning against the Palemane gnolls.",
+        story = "In The Frozen Throne's Orc bonus campaign, Baine Bloodhoof was the young tauren whose kidnapping nearly broke his father's spirit. "
+             .. "After centaur led by Khiragg raided the tauren camp in Mulgore and carried him off, Cairne sank into despair until Rexxar tracked down the centaur with Bovan Windtotem's help, slew Khiragg, and brought Baine home.\n\n"
+             .. "Having survived that brush with death, Baine grew into a trusted advisor at his father's side. "
+             .. "Today he leads the tauren of Bloodhoof Village in Mulgore, keeping watch over the Venture Company's encroachment and defending the plains from the Palemane gnolls.",
         items = {
             { id = 4783, name = "Totem of Hawkwind", note = "Provided by Chief Hawkwind for Rites of the Earthmother (2), delivered to Baine in Bloodhoof Village", blurb = "Cairne's son, kidnapped by centaur and rescued by Rexxar; in Stormrage he leads the tauren against the Nightmare.", gear = false },
         },
@@ -743,10 +735,10 @@ ns.NPCS = {
                 role = "Sponsors the Speedbarge boat race, lets Aram pilot for him, and helps the travelers into Gadgetzan and out again aboard his zeppelin Cloudkicker",
             },
         },
-        story = "The tunnels under Orgrimmar were dug by the goblin who now runs Ratchet. "
-             .. "As chief engineer when the city was built, Gazlowe searched for water underground, and in To Tame a Land he sends Rexxar down to seal off the kobold dens. "
-             .. "When the city was finished, Thrall paid him for the work, and he went on to found the port town of Ratchet at the mouth of the Southfury River. "
-             .. "In World of Warcraft he still runs Ratchet, a neutral trading port in the Barrens.",
+        story = "The tunnels beneath Orgrimmar were dug by the same goblin who now runs Ratchet. "
+             .. "You first met Gazlowe in The Frozen Throne's Orc bonus campaign, where he served as chief engineer during Orgrimmar's construction—digging underground for water until he had to send Rexxar down into the dark to blast out the kobold dens.\n\n"
+             .. "Once the capital was finished, Thrall paid him handsomely for his work. "
+             .. "Gazlowe took his profits south to the mouth of the Southfury River and built Ratchet, where he still presides over the bustling neutral port in the Barrens.",
         items = {
             { id = 5080, name = "Gazlowe's Ledger", note = "Quest item in \"The Missing Shipment\"", blurb = "Engineer who sent Rexxar to seal the kobold dens under Orgrimmar; in The Goblin Way he strong-arms Noggenfogger.", gear = false },
             { id = 5084, name = "Baron Longshore's Head", note = "Turn-in: brought to Gazlowe for the quest WANTED: Baron Longshore", blurb = "Engineer who sent Rexxar to seal the kobold dens under Orgrimmar; in The Goblin Way he strong-arms Noggenfogger.", gear = false },
@@ -792,10 +784,10 @@ ns.NPCS = {
                 role = "Horde beastmaster; the novel describes him as a half-ogre (chapter 14)",
             },
         },
-        story = "Thrall named Rexxar Champion of the Horde and let him lead the attack on Admiral Daelin Proudmoore's forces at Theramore. "
-             .. "Rexxar named the ogre Mok'Morokk the new leader of the Stonemaul clan, a decision he would later regret. "
-             .. "Thrall invited him to Durotar, but Rexxar said his place was still in the wild, though he would always be part of the Horde. "
-             .. "In World of Warcraft he wanders the wilds of Kalimdor with his bear Misha, on a path from the Stonetalon Mountains through Desolace to Feralas.",
+        story = "If you played The Frozen Throne's Orc bonus campaign, you played as Rexxar himself—the lone Mok'nathal beastmaster who wandered into Durotar and ended up saving the young Horde. "
+             .. "A veteran who had already fought beside the orcs during the Second War (as seen in the novel Beyond the Dark Portal), he rallied the tauren and the Stonemaul ogres, named Mok'Morokk chieftain of the clan, and led Thrall's assault on Admiral Daelin Proudmoore at Theramore.\n\n"
+             .. "Between Warcraft III and WoW, in the novel Cycle of Hatred, he rescued the wounded scout Byrok and brought him to Thrall with word of the Burning Blade. "
+             .. "Thrall named him Champion of the Horde and offered him a home in Orgrimmar, but Rexxar chose the open road instead—and today he still patrols the wilds from the Stonetalon Mountains through Desolace to Feralas.",
         items = {
             { id = 16785, name = "Rokaro's Letter", note = "Quest item from Rexxar's quest The Testament of Rexxar (now Mistress of Deception); delivered to Myranda the Hag", blurb = "Beastmaster hero of the Horde, the Mok'nathal who, with his bear Misha, helps Thrall secure Durotar.", gear = false },
         },
@@ -828,9 +820,10 @@ ns.NPCS = {
                 role = "Rexxar's bear, who helps him find the wounded orc Byrok and carry him to Orgrimmar",
             },
         },
-        story = "Misha fought at Rexxar's side in the battle against Lord Admiral Daelin Proudmoore at Theramore Isle. "
-             .. "When Rexxar turned down Thrall's offer and returned to the wild, Misha went with him. "
-             .. "In World of Warcraft she follows her master along the road from the Stonetalon Mountains through Desolace to Feralas.",
+        story = "Through all of The Frozen Throne's Orc bonus campaign, Misha was the fiercely loyal bear who never left Rexxar's side. "
+             .. "She charged into battle beside the beastmaster from the dust of Durotar to the final assault on Admiral Daelin Proudmoore's forces at Theramore Isle.\n\n"
+             .. "Between Warcraft III and WoW, in the novel Cycle of Hatred, she helped Rexxar track down the wounded orc Byrok and carry him back to Orgrimmar. "
+             .. "When Rexxar turned down a home in the city to return to the wilderness, Misha stayed right at his heels—and today she still pads faithfully behind him along the roads of Stonetalon, Desolace, and Feralas.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Misha",
@@ -853,9 +846,10 @@ ns.NPCS = {
                 role = "The randomly named enemy mountain king who commands the Gilneas Brigade, first defending a base against the Warsong clan and later the entrance to Stonetalon Peak (Warcraft III: Reforged only)",
             },
         },
-        story = "Torq Ironblast is a dwarf gunsmith who sells guns in Foothold Citadel on Theramore Isle in Dustwallow Marsh. "
-             .. "In Warcraft III: Reforged his name is the random enemy mountain king of the Gilneas Brigade, whose base in the Stonetalon Mountains Grom Hellscream's Warsong clan attacks. "
-             .. "In Where Wyverns Dare he is the hero of the Human Expedition guarding the entrance to Stonetalon Peak.",
+        story = "In Warcraft III: Reforged's Orc campaign, Torq Ironblast can appear as the dwarven Mountain King leading the Gilneas Brigade in the Stonetalon Mountains. "
+             .. "First defending a fortified outpost against Grom Hellscream's Warsong clan and later guarding the pass to Stonetalon Peak, he fought fiercely for Jaina Proudmoore's expedition.\n\n"
+             .. "After the Third War ended and the survivors settled on the coast of Dustwallow Marsh, Torq hung up his battle hammer for a workbench. "
+             .. "Today he runs a gunsmith shop inside Foothold Citadel on Theramore Isle, crafting firearms for the city's defenders.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Torq_Ironblast",
@@ -877,9 +871,10 @@ ns.NPCS = {
                 role = "One of the randomly named enemy paladin heroes, a member of the Lordaeron Corps defending a human base in the Stonetalon Mountains against Grom Hellscream's Warsong clan (Warcraft III: Reforged only)",
             },
         },
-        story = "Brother Karman is a human paladin trainer on Theramore Isle in Dustwallow Marsh, just outside Foothold Citadel near the training dummies. "
-             .. "He is a member of the Theramore Guard and the Knights of the Silver Hand. "
-             .. "In Warcraft III: Reforged his name is the random enemy paladin hero of the Lordaeron Corps, whose base in the Stonetalon Mountains Grom Hellscream's Warsong clan attacks.",
+        story = "In Warcraft III: Reforged's Orc campaign, Brother Karman can appear among the paladin heroes of the Lordaeron Corps defending the human outposts in the Stonetalon Mountains against Grom Hellscream's Warsong clan. "
+             .. "A veteran of the Knights of the Silver Hand, he followed Jaina Proudmoore's expedition west when Lordaeron fell.\n\n"
+             .. "Now that the remnants of the expedition have built a new home on Theramore Isle, Karman serves in the Theramore Guard. "
+             .. "You can find him just outside Foothold Citadel by the training dummies, passing the discipline of the Light on to a new generation of paladins.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Brother_Karman",
@@ -912,11 +907,10 @@ ns.NPCS = {
                 role = "Travels to Darnassus for Jaina and votes to readmit Gilneas to the Alliance",
             },
         },
-        story = "Archmage Tervosh is a human quest giver in the Theramore Isle tower in Dustwallow Marsh and a close friend and advisor to Jaina Proudmoore. "
-             .. "In Warcraft III: Reforged his name is one of the random enemy archmage heroes in the human bases that Grom Hellscream's Warsong clan attacks in the Stonetalon Mountains. "
-             .. "In the game he sends adventurers after Private Hendel in The Missing Diplomat and gives out Shadowshard Fragments. "
-             .. "In the novel Jaina Proudmoore: Tides of War he stays out of the Kirin Tor, helps Jaina and Kalecgos look for the stolen Focusing Iris, and is killed when the Horde destroys Theramore with a mana bomb. "
-             .. "In the novel Wolfheart he goes to Darnassus on Jaina's behalf and votes to let Gilneas back into the Alliance.",
+        story = "In Warcraft III: Reforged's Orc campaign, Archmage Tervosh can appear among the human archmages defending Jaina Proudmoore's bases in the Stonetalon Mountains against Grom Hellscream's Warsong clan. "
+             .. "A loyal mage and close friend of Jaina, he survived the fighting in Kalimdor and helped establish the island fortress of Theramore.\n\n"
+             .. "Today he stands inside Theramore's tower as one of Jaina's most trusted advisors. "
+             .. "From there he helps investigate intrigue across Dustwallow Marsh, sending Alliance adventurers after Private Hendel in the hunt for Stormwind's missing diplomat.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Archmage_Tervosh",
@@ -940,10 +934,9 @@ ns.NPCS = {
                 role = "Stays in Theramore when the Horde attacks and tends the injured soldiers once the Horde has escaped the city",
             },
         },
-        story = "Doctor Gustaf VanHowzen is a human trauma surgeon and the chief physician of Alliance Trauma, a first aid trainer in Foothold Citadel on Theramore Isle. "
-             .. "In WoW Forever he gives the Triage quest to adventurers who have come far in their first aid training. "
-             .. "He also oversees the training of Theramore's healers. "
-             .. "In the novel Jaina Proudmoore: Tides of War, he remains in Theramore when the Horde attacks and, after the Horde has escaped the city, begins healing the injured soldiers.",
+        story = "Doctor Gustaf VanHowzen is the stern chief physician of Alliance Trauma, stationed inside Foothold Citadel on Theramore Isle. "
+             .. "Tasked with keeping the garrison's wounded alive on a hostile continent, he trains Theramore's healers and puts aspiring medics to the test.\n\n"
+             .. "Adventurers who want to prove their skill in first aid must pass his grueling triage trials—racing against the clock to bandage dying soldiers before they slip away.",
         items = {
             { id = 16991, name = "Triage Bandage", note = "Quest item Gustaf hands out in Triage (Alliance)", blurb = "In Jaina Proudmoore: Tides of War he stays in Theramore and tends the injured soldiers after the Horde attacks.", gear = false },
         },
@@ -984,11 +977,11 @@ ns.NPCS = {
                 role = "Allied NPC: helps Rexxar discover who is behind the human incursions, then tells Thrall about the goblin shipyard",
             },
         },
-        story = "After the Battle of Mount Hyjal, Jaina's expedition settled on the coast of Dustwallow Marsh and built the island citadel of Theramore to safeguard the ragtag remnants of the failing Alliance. "
-             .. "She and Thrall declared that they would respect each other's territory. "
-             .. "When her father Daelin Proudmoore threatened the Horde, she helped the Horde gain ships from the goblins and ordered her own troops to stand down when they assaulted Theramore. "
-             .. "Daelin died in the fight, and the people of Kul Tiras nursed a bitter hatred towards Jaina for betraying her family. "
-             .. "In World of Warcraft she rules Theramore from her tower.",
+        story = "You fought beside Jaina Proudmoore from the earliest days of Warcraft III, when she investigated the plague of Lordaeron alongside Prince Arthas until she could no longer stomach his purge of Stratholme. "
+             .. "Heeding the Prophet's warning, she led thousands of survivors west to Kalimdor, where she forged an unthinkable alliance with Thrall's Horde to defeat Archimonde at Mount Hyjal.\n\n"
+             .. "After the war she founded the island citadel of Theramore in Dustwallow Marsh to shelter the remnants of the Alliance. "
+             .. "When her own father, Admiral Daelin Proudmoore, arrived in The Frozen Throne to wipe out the Horde, Jaina made the agonizing choice to stand down and let Thrall's forces defeat him—earning the lasting hatred of Kul Tiras. "
+             .. "Today she rules Theramore from her tower, still trying to preserve the fragile peace she paid so dearly to win.",
         items = {
             { id = 18642, name = "Jaina's Autograph", note = "Given by Jaina for the Children's Week quest Jaina's Autograph", blurb = "Her signature: the sorceress who stood with Arthas, then led the human survivors and allied with Thrall.", gear = false },
             { id = 6757, name = "Jaina's Signet Ring", note = "Lady Jaina's own ring, quest reward from The Missing Diplomat (17)", blurb = "Her own ring: the sorceress who stood with Arthas, then led the human survivors and allied with Thrall.", gear = true },
@@ -1028,10 +1021,10 @@ ns.NPCS = {
                 role = "Stonemaul ogre present in the ogre village in Dustwallow Marsh (Warcraft III: Reforged only)",
             },
         },
-        story = "The ogre mage of Brackenwall Village was there when Rexxar killed his chieftain. "
-             .. "Draz'Zilb was among the ogres at Stonemaul Village when Rexxar arrived and challenged Kor'gall, who refused to aid the Horde, and Kor'gall died in the duel. "
-             .. "In World of Warcraft he is an intelligent ogre mage in Brackenwall Village. "
-             .. "With the help of Horde adventurers he has the corrupt Mok'Morokk ousted from the Stonemaul clan.",
+        story = "The sharp-minded ogre mage of Brackenwall Village was standing in the crowd when Rexxar killed his chieftain. "
+             .. "In Warcraft III: Reforged's Orc bonus campaign, Draz'Zilb appears in Stonemaul Village when Rexxar arrives seeking ogre allies and slays the stubborn warlord Kor'gall in a duel.\n\n"
+             .. "After black dragons of Onyxia's brood drove the Stonemaul clan from their village, Draz'Zilb fled with the survivors to Brackenwall Village in Dustwallow Marsh. "
+             .. "Unusually shrewd for an ogre, he now works quietly with Horde adventurers to oust the corrupt and cowardly Mok'Morokk from leadership of the clan.",
         items = {
             { id = 5841, name = "Searing Heart", note = "Turn-in: 7 brought to Draz'Zilb in Identifying the Brood", blurb = "Stonemaul ogre present in the ogre village when Rexxar arrives to ask the ogres for their aid.", gear = false },
             { id = 5840, name = "Searing Tongue", note = "Turn-in: 7 brought to Draz'Zilb in Identifying the Brood", blurb = "Stonemaul ogre present in the ogre village when Rexxar arrives to ask the ogres for their aid.", gear = false },
@@ -1056,10 +1049,10 @@ ns.NPCS = {
                 role = "Stonemaul ogre present in the ogre village in Dustwallow Marsh (Warcraft III: Reforged only)",
             },
         },
-        story = "Tharg was among the ogres present when Rexxar arrived at Stonemaul Village. "
-             .. "Rexxar challenged the chieftain Kor'gall, who refused to aid the Horde, and Kor'gall died in the duel. "
-             .. "In World of Warcraft Tharg is a survivor of the Onyxia brood's raid on Stonemaul Village, and his wife was among the ogres the black dragons slew. "
-             .. "He refuses to consider Brackenwall Village their home and wants to reclaim Stonemaul Village.",
+        story = "In Warcraft III: Reforged's Orc bonus campaign, Tharg was among the Stonemaul ogres who watched Rexxar challenge and slay Chieftain Kor'gall to win the clan's loyalty for the Horde. "
+             .. "Like the rest of his people, he followed the Horde's banner into the war against Admiral Proudmoore.\n\n"
+             .. "Peace did not last for the Stonemaul. "
+             .. "When Onyxia's black dragons burned their home and killed Tharg's wife, the survivors retreated to Brackenwall Village in Dustwallow Marsh—a refuge Tharg refuses to call home while he waits for the day his clan can reclaim Stonemaul Village.",
         items = {
             { id = 9706, name = "Tharg's Disk", note = "Reward of Army of the Black Dragon, Tharg's quest about his wife's death", blurb = "Stonemaul ogre who survived the Onyxia brood's raid that killed his wife, and wants to reclaim Stonemaul Village.", gear = true },
             { id = 10702, name = "Enormous Ogre Boots", note = "Reward of Army of the Black Dragon, Tharg's quest about his wife's death", blurb = "Stonemaul ogre who survived the Onyxia brood's raid that killed his wife, and wants to reclaim Stonemaul Village.", gear = true },
@@ -1084,10 +1077,9 @@ ns.NPCS = {
                 role = "Stonemaul ogre present in the ogre village in Dustwallow Marsh (Warcraft III: Reforged only)",
             },
         },
-        story = "Do'gol is an ogre of the Stonemaul clan. "
-             .. "In Warcraft III: Reforged he appears in the ogre village in Dustwallow Marsh during Old Hatreds, the mission in which Rexxar seeks the ogres' help. "
-             .. "In World of Warcraft he is a quest giver in Brackenwall Village, Dustwallow Marsh. "
-             .. "There he takes part in parts two to four of the Black Shield quest chain.",
+        story = "In Warcraft III: Reforged's Orc bonus campaign, Do'gol appears among the Stonemaul ogres in Dustwallow Marsh when Rexxar arrives at Stonemaul Village to win the clan over to the Horde. "
+             .. "After the clan marched against Theramore and later lost their village to Onyxia's brood, Do'gol settled with the other survivors in Brackenwall Village.\n\n"
+             .. "Today he keeps watch from the swamp settlement, helping Horde adventurers unravel the mystery of the Black Shield and the blackened ruins of the Shady Rest Inn.",
         items = {
             { id = 5919, name = "Blackened Iron Shield", note = "Shown to Do'gol in The Black Shield (Horde 2)", blurb = "Stonemaul ogre in the ogre village of Dustwallow Marsh, where Rexxar seeks the ogres' help in Old Hatreds.", gear = false },
         },
@@ -1111,10 +1103,9 @@ ns.NPCS = {
                 role = "Stonemaul ogre present in the ogre village in Dustwallow Marsh (Warcraft III: Reforged only)",
             },
         },
-        story = "Ogg'marr is an ogre butcher of the Stonemaul clan. "
-             .. "In Warcraft III: Reforged he appears in the ogre village in Dustwallow Marsh during Old Hatreds, the mission in which Rexxar seeks the ogres' help. "
-             .. "In World of Warcraft he is a vendor in Brackenwall Village, Dustwallow Marsh. "
-             .. "He sells meat, drink and cooking recipes.",
+        story = "In Warcraft III: Reforged's Orc bonus campaign, Ogg'marr was one of the Stonemaul ogres living in Dustwallow Marsh when Rexxar arrived to recruit the clan against Admiral Proudmoore. "
+             .. "Like the rest of the survivors after Onyxia's dragons drove them from Stonemaul Village, he relocated to Brackenwall Village.\n\n"
+             .. "Today Ogg'marr works as the settlement's butcher, supplying passing Horde travelers with meat, drink, and cooking recipes from the heart of the marsh.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Ogg%27marr",
@@ -1167,12 +1158,11 @@ ns.NPCS = {
                 role = "Brings a force of Sentinels to defend Theramore, then leads them north into Dustwallow Marsh to find the traitor Thalen Songweaver",
             },
         },
-        story = "Shandris Feathermoon is a night elf sentinel who serves the high priestess Tyrande Whisperwind. "
-             .. "In the Third War she appears in the Warcraft III night elf campaign: she is with Tyrande when the orcs and humans enter Ashenvale, and she waits for Tyrande at an outpost when the undead attack. "
-             .. "She also takes part in the defence of Mount Hyjal. "
-             .. "By the time of World of Warcraft she is General of the Sentinel Army and commands Feathermoon Stronghold on Sardor Isle in Feralas, named after her. "
-             .. "From there she sends Alliance adventurers to investigate the Hatecrest naga in the Ruins of Solarsal. "
-             .. "In the novel Jaina Proudmoore: Tides of War she brings Sentinels to help defend Theramore, then leads them north into Dustwallow Marsh to look for the traitor Thalen Songweaver.",
+        story = "You first fought beside Shandris Feathermoon in Warcraft III's Night Elf campaign, where she stood at Tyrande Whisperwind's side as orcs and humans pushed into Ashenvale. "
+             .. "She warned Tyrande when the undead struck her village and held the line all the way to the Battle of Mount Hyjal. "
+             .. "Long before the Third War, during the War of the Ancients (told in the novels The Demon Soul and The Sundering), she was an orphaned girl who slipped past her elders into battle and loosed the arrow that wounded the satyr lord Xavius, giving Malfurion the opening to defeat him.\n\n"
+             .. "Raised by Tyrande and forged by ten thousand years of war, Shandris rose to become General of the Sentinel Army. "
+             .. "Today she commands the island fortress of Feathermoon Stronghold on Sardor Isle in Feralas—named in her honor—where she sends Alliance adventurers to investigate the Hatecrest naga creeping out of the Ruins of Solarsal.",
         items = {
             { id = 11466, name = "Raschal's Report", note = "Copy of Raschal's report that Shandris gives you to deliver in Rise of the Silithid", blurb = "General of the Sentinel Army, commanding Feathermoon Stronghold, who sends adventurers to investigate the Hatecrest.", gear = false },
         },
@@ -1207,10 +1197,10 @@ ns.NPCS = {
                 role = "Optional quest NPC (abomination): the player finds and frees him from a spider den and returns him to Melisara",
             },
         },
-        story = "The abomination on the road between Deathknell and Brill has been getting lost for a long time. "
-             .. "In Forsaken Kingdom he served at a camp northwest of the Capital City Ruins, wandered into the forest to collect goods and did not return. "
-             .. "Melisara sent Garek Bandarion and Dark Ranger Anya to find him, and they freed him from a spider web and brought him back to camp. "
-             .. "In World of Warcraft he is out on the road again, this time looking for gloom weed for Junior Apothecary Holland.",
+        story = "The abomination shambling along the road between Deathknell and Brill has been getting lost for a long time. "
+             .. "In Warcraft III: Reforged's Forsaken Kingdom campaign, Gordo served at an undead camp northwest of the Capital City ruins, wandered off into the woods to gather supplies, and promptly got himself tangled in a spider den.\n\n"
+             .. "Melisara had to send Garek Bandarion and Dark Ranger Anya out to cut him loose from the webs and haul him back to camp. "
+             .. "Today he is out on the road in Tirisfal Glades again, faithfully searching for gloom weed for Junior Apothecary Holland.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Gordo",
@@ -1236,10 +1226,10 @@ ns.NPCS = {
                 role = "Jaina's night elf bodyguard, who dies when Theramore is destroyed",
             },
         },
-        story = "In the novel Jaina Proudmoore: Tides of War, Pained is the night elf bodyguard whom Tyrande assigned to Jaina at the Battle of Mount Hyjal. "
-             .. "She stayed with Jaina afterwards because she had never officially been relieved of her duty. "
-             .. "In World of Warcraft she is Jaina Proudmoore's night elf bodyguard on Theramore Isle. "
-             .. "The novel is set many years later and ends with her death when Theramore is destroyed.",
+        story = "During the Battle of Mount Hyjal in the Third War, Tyrande Whisperwind assigned the night elf warrior Pained to serve as Jaina Proudmoore's personal bodyguard. "
+             .. "When the Burning Legion fell and the alliance of races went their separate ways, Tyrande never officially relieved her of that duty—so Pained simply never left Jaina's side.\n\n"
+             .. "Following the young archmage south to Dustwallow Marsh, she became a permanent fixture at Theramore Isle. "
+             .. "Today she still stands quiet, vigilant watch over Jaina inside Theramore's citadel, a living reminder of the pact forged on Mount Hyjal.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Pained",
@@ -1262,11 +1252,10 @@ ns.NPCS = {
                 role = "The headman of Southshore who greets Anduin Lothar and the Stormwind refugees in the first prologue",
             },
         },
-        story = "In the novel Tides of Darkness (Aaron Rosenberg's retelling of the Second War), Marcus Redpath is the headman of Southshore. "
-             .. "He greets Anduin Lothar, Khadgar and the refugees from the Kingdom of Stormwind. "
-             .. "He sends his fastest rider, Willem, to King Terenas Menethil II to announce their arrival. "
-             .. "After the Third War he is Southshore's marshal, eager to rid the region of murlocs, Crushridge ogres and naga. "
-             .. "In World of Warcraft he stands in Southshore as Marshal Redpath.",
+        story = "Before he ever wore a marshal's badge, Marcus Redpath was the headman of Southshore who welcomed the broken survivors of Stormwind ashore. "
+             .. "In the opening of the novel Tides of Darkness (set at the start of the Second War), he greeted Anduin Lothar, Khadgar, and the fleeing refugees, immediately dispatching his fastest rider to warn King Terenas Menethil II in Lordaeron.\n\n"
+             .. "Through the devastation of the Second and Third Wars, Redpath stayed loyal to his coastal town. "
+             .. "Today he stands in Southshore in the Hillsbrad Foothills as Marshal Redpath, determined to clear the surrounding shores of murlocs, Crushridge ogres, and encroaching naga.",
         items = {
             { id = 270072, name = "Alterac Assassin's Gloves", note = "Reward of Crushridge Warmongers, which Redpath starts.", blurb = "In the novel Tides of Darkness he is Southshore's headman, who greets Anduin Lothar, Khadgar and the Stormwind refugees.", gear = true },
             { id = 5249, name = "Burning Sliver", note = "Reward of Crushridge Warmongers, which Redpath starts.", blurb = "In the novel Tides of Darkness he is Southshore's headman, who greets Anduin Lothar, Khadgar and the Stormwind refugees.", gear = true },
@@ -1294,11 +1283,10 @@ ns.NPCS = {
                 role = "Crown prince of Alterac whom the Alliance leaders discuss as heir in chapter 7; in chapter 10 he punches his father Aiden for trading the Book of Medivh to the Horde",
             },
         },
-        story = "In the novel Beyond the Dark Portal, Aliden is the eldest son of King Aiden Perenolde and crown prince of Alterac. "
-             .. "King Terenas of Lordaeron thought him pampered and inexperienced, but admitted that the Alliance had no right to deny him the throne if his father abdicated, since he was the legal heir. "
-             .. "He spent two years trying to overcome the stigma of his father's betrayal in the Second War. "
-             .. "When he saw that his father had traded the Book of Medivh to the Horde, he punched him and said he had ruined everything. "
-             .. "In World of Warcraft he leads the Syndicate from Dandred's Fold, and Horde adventurers kill him on Krusk's orders.",
+        story = "In the novel Beyond the Dark Portal, set right after the Second War, Aliden Perenolde was the crown prince of Alterac—burdened by the disgrace of his father King Aiden's treason against the Alliance. "
+             .. "Though King Terenas thought him pampered and untested, Aliden spent two years trying to wash away his family's shame, until he caught his father trading the Book of Medivh to the Horde and punched him for ruining everything.\n\n"
+             .. "Stripped of his birthright and left with a shattered kingdom, Aliden turned bitter and ruthless. "
+             .. "Today he commands the Syndicate from Dandred's Fold in the Alterac Mountains, fighting to reclaim his lost realm by any means necessary—making him a prime target for Horde assassins.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Aliden_Perenolde",
@@ -1323,9 +1311,10 @@ ns.NPCS = {
                 role = "Optional quest giver (Relic Raiders): believes a powerful artifact remains in the Arcane Sanctuary and asks the player to retrieve it for study",
             },
         },
-        story = "Lexington Mortaim is a Forsaken mage and portal trainer in the Magic Quarter of the Undercity. "
-             .. "He teaches level 40 mages the Portal to Undercity, and tells non-mages they lack the mental acuity to grasp portal magic. "
-             .. "In Warcraft III: Reforged, Forsaken Kingdom, he wants the Forsaken to benefit from studying a relic left in the abandoned Arcane Sanctuary of the Capital City ruins.",
+        story = "In Warcraft III: Reforged's Forsaken Kingdom campaign, Lexington Mortaim was already scouring the ruins of Lordaeron for lost arcane power. "
+             .. "Believing a potent relic still lay hidden inside the abandoned Arcane Sanctuary of the Capital City ruins, he sent Forsaken agents to recover it so the newly freed undead could turn the old kingdom's magic to their own use.\n\n"
+             .. "With the Undercity established beneath those same ruins, Mortaim has settled into the Magic Quarter as a master of portal magic. "
+             .. "He teaches experienced mages how to open the Portal to Undercity—and wastes no time reminding non-mages that they lack the mental acuity to grasp his craft.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Lexington_Mortaim",
@@ -1413,11 +1402,10 @@ ns.NPCS = {
                 role = "Offers to defend Garrosh but is told she would serve better as an accuser, opposes Baine Bloodhoof as defender, and quarrels with him over his defense",
             },
         },
-        story = "When the Lich King's power waned, Sylvanas regained her free will and turned against Arthas. "
-             .. "She took Lordaeron from the three dreadlords and gathered the freed undead as the Forsaken. "
-             .. "Beneath the ruins of the capital, the Forsaken built the Undercity. "
-             .. "With tauren leaders as mediators, the Forsaken joined the Horde. "
-             .. "In World of Warcraft she holds court as the Banshee Queen in the Royal Quarter.",
+        story = "You first faced Sylvanas Windrunner in Warcraft III's Undead campaign as the proud Ranger-General of Silvermoon, fighting Arthas Menethil at the gates of Quel'Thalas until he cut her down and tore her soul into a screaming banshee bound to his will. "
+             .. "When the Lich King's grip faltered in The Frozen Throne, she broke free, reclaimed her body, and—with ruthless cunning—wrested the ruins of Lordaeron from the dreadlords who ruled it.\n\n"
+             .. "In the Forsaken Kingdom campaign, she led the freed undead to carve the Undercity beneath the fallen capital, forging an uneasy pact with the Horde through the tauren so her people would not stand alone. "
+             .. "Today the Banshee Queen holds court in the Undercity's Royal Quarter, patient, bitter, and driven by an undying hunger for vengeance.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Sylvanas_Windrunner",
@@ -1474,11 +1462,10 @@ ns.NPCS = {
                 role = "Sylvanas tells him that something has happened with the Lich King and that their plans must be stepped up",
             },
         },
-        story = "Varimathras was one of three dreadlords who ruled Lordaeron after Arthas left for Northrend. "
-             .. "He secretly made a deal with Sylvanas to overthrow Arthas, and put his own life above the nathrezim code by attacking his brother Balnazzar. "
-             .. "On Sylvanas' order he killed Lord Garithos, securing his place among the Forsaken. "
-             .. "After the Undercity was founded, he tasked Garek Bandarion and Dark Ranger Anya with putting together a city guard that later became the basis of the Deathguard. "
-             .. "In World of Warcraft he stands at Sylvanas' side in the Royal Quarter.",
+        story = "You met Varimathras in The Frozen Throne's Undead campaign as one of the three dreadlords ruling Lordaeron after Arthas departed for Northrend. "
+             .. "When Sylvanas Windrunner turned on them, Varimathras begged for his life, broke the sacred nathrezim code by striking down his brother Balnazzar, and executed Grand Marshal Garithos on Sylvanas's command to prove his loyalty.\n\n"
+             .. "In the Forsaken Kingdom campaign, he helped organize the Undercity's defenses, laying the groundwork for the Deathguard while quietly supplying the apothecaries' dark work. "
+             .. "Today he stands at Sylvanas's side in the Royal Quarter—a demon bowing to an undead queen, wearing a smile no one in Azeroth should trust.",
         items = {
             { id = 17008, name = "Small Scroll", note = "Turn-in to Varimathras for the quest An Unholy Alliance (Classic): take the scroll to him", blurb = "Dreadlord hero, one of three brothers ruling Lordaeron, who secretly made a deal with Sylvanas to overthrow Arthas.", gear = false },
             { id = 17009, name = "Ambassador Malcin's Head", note = "Turn-in to Varimathras for the quest An Unholy Alliance (Classic 2): bring the head to him", blurb = "Dreadlord hero, one of three brothers ruling Lordaeron, who secretly made a deal with Sylvanas to overthrow Arthas.", gear = false },
@@ -1518,9 +1505,10 @@ ns.NPCS = {
                 role = "The first of Sylvanas' trusted counsel to fall in Sylvanas' Emerald Nightmare dream (chapter 18)",
             },
         },
-        story = "Sharlindra is one of the banshees in Sylvanas' forces when Sylvanas breaks free of Arthas and turns on the dreadlords. "
-             .. "She went with Sylvanas' forces to attack the stronghold of the dreadlord Detheroc. "
-             .. "In World of Warcraft she stands in the Royal Quarter of the Undercity, where her lieutenant Melisara sends adventurers after the Crown of Will.",
+        story = "In Warcraft III: Reforged's Undead campaign, Sharlindra fought as one of the banshees who rallied to Sylvanas Windrunner the moment the Dark Lady broke free from the Lich King. "
+             .. "She marched with Sylvanas's freed undead against the dreadlords of Lordaeron, helping storm the stronghold of Detheroc as the Forsaken carved out their new kingdom.\n\n"
+             .. "Today she serves in the Royal Quarter of the Undercity as one of Sylvanas's trusted officers. "
+             .. "From the heart of the city, her lieutenant Melisara dispatches Horde adventurers to Alterac to recover the stolen Crown of Will from the ogre warlord Mug'thol.",
         items = {
             { id = 3554, name = "Crown of Will", note = "Delivered to Sharlindra in The Crown of Will (5)", blurb = "Banshee who followed Sylvanas against the dreadlords; Melisara sends adventurers to her with the Crown of Will.", gear = false },
         },
@@ -1553,9 +1541,9 @@ ns.NPCS = {
             },
         },
         story = "The apothecary who first stitched the Baron together still works in the Undercity. "
-             .. "While the Forsaken kingdom was being founded, Grand Apothecary Putress had Garek Bandarion and Dark Ranger Anya bring corpses to Keever. "
-             .. "Among them was the body of Grand Marshal Othmar Garithos, which Keever turned into an abomination. "
-             .. "In World of Warcraft he works in the Apothecarium, experimenting on caged prisoners under Master Apothecary Faranell.",
+             .. "During the founding of the Forsaken kingdom in Warcraft III: Reforged's Forsaken Kingdom campaign, Grand Apothecary Putress had Garek Bandarion and Dark Ranger Anya haul fresh corpses to Keever so he could build a new abomination.\n\n"
+             .. "Among the bodies delivered to his slab was Grand Marshal Othmar Garithos, whom Keever sewed into a monstrous construct. "
+             .. "Today he continues his grim craft in the Undercity's Apothecarium, experimenting on caged prisoners under Master Apothecary Faranell.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Apothecary_Keever",
@@ -1621,11 +1609,9 @@ ns.NPCS = {
                 role = "Suffers nightmares from the Emerald Nightmare in the weeks after the Lich King is killed (chapter 10)",
             },
         },
-        story = "Anduin Llane Wrynn is the son of King Varian Wrynn and Queen Tiffin Ellerian Wrynn, named after Anduin Lothar and his grandfather King Llane Wrynn. "
-             .. "He was thirteen during the Shattering, when he stayed in Ironforge. "
-             .. "In Wolfheart he chose to study the Light with the prophet Velen, and in Blood of Our Fathers he healed his dying father Varian. "
-             .. "In Stormrage he suffered nightmares from the Emerald Nightmare, and in Blood Ties he returned to Stormwind without reclaiming his throne. "
-             .. "In World of Warcraft he is the young king of Stormwind, with Highlord Bolvar Fordragon acting as regent.",
+        story = "Named after the legendary hero Anduin Lothar and his own grandfather King Llane, young Anduin Llane Wrynn is the son of King Varian Wrynn and the late Queen Tiffin. "
+             .. "When his father vanished without a trace on a diplomatic voyage, the boy was thrust onto the throne of Stormwind far too soon.\n\n"
+             .. "Still only a child, Anduin stands in the throne room of Stormwind Keep while Highlord Bolvar Fordragon rules as regent beside him—bearing the weight of a crown and a divided kingdom well beyond his years.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Anduin_Wrynn",
@@ -1684,11 +1670,9 @@ ns.NPCS = {
                 role = "With Flynn Fairwind, tracks down the necromancer who stole the Torch of Holy Flame in Duskwood and retrieves the torch",
             },
         },
-        story = "Mathias Shaw is the leader of Stormwind's intelligence service, SI:7, and a master of spies. "
-             .. "In Before the Storm he reports SI:7's findings about Azerite to King Anduin Wrynn's advisers, and he remained neutral when Anduin proposed the Gathering. "
-             .. "In the audio short story The Tipping Point he fights the goblin enforcer Renzik in Undermine and gives him a coin to show the master of cheese in Stormwind. "
-             .. "In Terror by Torchlight he and Flynn Fairwind recover the Torch of Holy Flame from a necromancer in Duskwood. "
-             .. "In World of Warcraft he heads SI:7 from its barracks in Old Town.",
+        story = "Master Mathias Shaw is the sharp-eyed head of SI:7, Stormwind's secretive intelligence service and guild of spies, scouts, and assassins. "
+             .. "Trained from youth in the shadows of Old Town, he has built an information network that reaches into every corner of the kingdom—and far beyond its borders.\n\n"
+             .. "With King Varian missing and threats pressing in from Blackrock Mountain, Westfall, and Stormwind's own nobles, Shaw runs operations out of the SI:7 barracks in Old Town, quietly doing the dirty work that keeps the crown standing.",
         items = {
             { id = 12630, name = "Head of Rend Blackhand", note = "Turn-in: taken to Mathias Shaw in End of the Dark Horde; drops from Rend Blackhand", blurb = "SI:7's spymaster, who in the short story Blood of Our Fathers helps search for the missing King Varian.", gear = false },
             { id = 7674, name = "Delivery to Mathias", note = "Turn-in: Keryn Sylvius's package delivered to Shaw in Seek out SI: 7", blurb = "SI:7's spymaster, who in the short story Blood of Our Fathers helps search for the missing King Varian.", gear = false },
@@ -1719,10 +1703,10 @@ ns.NPCS = {
                 role = "Emma Felstone, searching among the Forsaken at the Gathering in the Arathi Highlands for her sons; when Sylvanas's dark rangers fire on the Forsaken, Anduin Wrynn sends her to safety on his gryphon",
             },
         },
-        story = "Emma Felstone, known as Ol' Emma, came from the Felstone Field farm in the Eastweald of Lordaeron. "
-             .. "She was married to Jem, who died in the First War, and had three sons: Jem, Jack and Jake. "
-             .. "In Before the Storm she attends the Gathering in the Arathi Highlands, and afterwards returns there to bury her sons. "
-             .. "In World of Warcraft she lives in the Canal District and carries water in Stormwind City.",
+        story = "Most people walk past the old woman hauling water through Stormwind's Canal District without ever knowing what the northern wars took from her. "
+             .. "Years ago, Emma Felstone worked the Felstone Field farm in Lordaeron's Eastweald, raising her three sons—Jem, Jack, and Jake—after losing her husband Jem in the First War.\n\n"
+             .. "When the Scourge swept across Lordaeron, it drove her south and swallowed everything she had left. "
+             .. "Today Ol' Emma lives quietly in Stormwind City as a refugee, carrying water through the streets and holding tight to the memory of the home and family she lost.",
         items = {
             { id = 12724, name = "Janice's Parcel", note = "Parcel from Janice Felstone for Ol' Emma, provided in Good Natured Emma", blurb = "In the novel Before the Storm she searches among the Forsaken for her sons, and Anduin flies her to safety.", gear = false },
         },
@@ -1745,9 +1729,9 @@ ns.NPCS = {
                 role = "Stormwind Army veteran in the Valley of Heroes, serving under General Hammond Clay; during the Emerald Nightmare attack on Stormwind, King Varian Wrynn orders him to escort Tyrande Whisperwind and others (chapter 21)",
             },
         },
-        story = "Major Mattingly is a veteran of the Stormwind Army in the Valley of Heroes, serving under General Hammond Clay. "
-             .. "When the Emerald Nightmare assaulted Stormwind, he went to Stormwind Keep to assemble reinforcements, but the valley was already enshrouded by the Nightmare. "
-             .. "King Varian Wrynn then ordered him to escort Tyrande Whisperwind and others.",
+        story = "Major Mattingly is a battle-hardened veteran of the Stormwind Army who serves under General Hammond Clay in the Valley of Heroes. "
+             .. "Posted right inside the city's monumental entrance, beneath the statues of the Second War's greatest champions, he helps coordinate the defense of the capital.\n\n"
+             .. "Whenever heroes return from the Dragonflights' lairs bearing proof of a great victory—such as the head of Onyxia or Nefarian—it is Mattingly who stands ready to receive them and rally the citizens of Stormwind.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Major_Mattingly",
@@ -1780,10 +1764,9 @@ ns.NPCS = {
                 role = "First to accept King Wrynn's call to support Theramore Isle; he is the main organizer of its defense and is killed when the Horde detonates a mana bomb about 30 years after the Dark Portal opened",
             },
         },
-        story = "General Marcus Jonathan was the high commander of Stormwind Defense. "
-             .. "During the War Against the Nightmare in Stormrage he sent Major Mattingly for reinforcements. "
-             .. "In the short story Blood of Our Fathers he organized the search for King Varian when the king went missing before his Remembrance Day speech. "
-             .. "In Jaina Proudmoore: Tides of War he organized the defense of Theramore Isle and was killed when the Horde detonated a mana bomb to destroy the city.",
+        story = "General Marcus Jonathan is the High Commander of Stormwind Defense, the towering paladin and cavalry officer who holds the line at the city's front gates. "
+             .. "Riding his armored warhorse across the bridge of the Valley of Heroes, he watches over every traveler, soldier, and caravan entering the capital.\n\n"
+             .. "With the king missing and Stormwind's armies stretched thin across Elwynn, Westfall, and Redridge, Jonathan is the iron shield keeping order at the gates and the first to rally the city's defenders when danger approaches.",
         items = {
             { id = 1293, name = "The State of Lakeshire", note = "Delivered to Marcus in Messenger to Stormwind", blurb = "Stormwind's High Commander: searches for the missing Varian in Blood of Our Fathers; defends Theramore in Tides of War.", gear = false },
             { id = 1294, name = "The General's Response", note = "Handed out by Marcus in Messenger to Stormwind (2)", blurb = "Stormwind's High Commander: searches for the missing Varian in Blood of Our Fathers; defends Theramore in Tides of War.", gear = false },
@@ -1814,10 +1797,9 @@ ns.NPCS = {
                 role = "Gains a new squire, Winthrop, about 42 years after the Dark Portal opened; at Light's Hope Chapel, Winthrop and Arator the Redeemer clean his armor while he speaks with other paladins",
             },
         },
-        story = "Lord Grayson Shadowbreaker is one of Stormwind's foremost paladins and one of the lords of the Order of the Silver Hand, where he trains young paladins. "
-             .. "After the war against the Lich King he took part in the ceremony for the fallen Alliance members in The Shattering. "
-             .. "In Blood Ties he took on a new squire, Winthrop. "
-             .. "He once lost his right eye in battle.",
+        story = "Lord Grayson Shadowbreaker is one of Stormwind's foremost paladins and a veteran lord of the Order of the Silver Hand. "
+             .. "Bearing the scars of a long life on the front lines—including the battle that cost him his right eye—he has seen the kingdom rebuilt from ashes.\n\n"
+             .. "Today he stands inside the Cathedral of Light in Stormwind City, training young paladins in both martial discipline and the virtues of the Holy Light so the order endures in uncertain times.",
         items = {
             { id = 18792, name = "Blessed Arcanite Barding", note = "Turn-in: returned to Lord Grayson at the end of Blessed Arcanite Barding", blurb = "In the novel Blood Ties he is the Silver Hand lord who takes on Winthrop as his new squire.", gear = false },
         },
@@ -1852,11 +1834,9 @@ ns.NPCS = {
                 role = "As the Twilight Father, leads the Twilight's Hammer at Wyrmrest Temple, captures the blue dragon Kirygosa, and is cast down when Chromatus falls",
             },
         },
-        story = "Archbishop Benedictus was the leader of the Church of the Holy Light and succeeded Archbishop Alonsus Faol before the Third War. "
-             .. "The fall of Lordaeron and the appearance of the Scourge pushed his faith to the breaking point. "
-             .. "In The Shattering he led the memorial service at the Cathedral of Light for the fallen of the war against the Lich King. "
-             .. "In the short story Blood of Our Fathers he counsels King Varian and gives him the key to Queen Tiffin's locket, shortly before Twilight's Hammer assassins attack. "
-             .. "In the novel Thrall: Twilight of the Aspects he is the Twilight Father, the leader of the Twilight's Hammer.",
+        story = "Archbishop Benedictus succeeded the legendary Alonsus Faol as leader of the Church of the Holy Light before the Third War, guiding Stormwind's faithful through the rebuilding of the kingdom. "
+             .. "Yet the fall of Lordaeron and the horrors of the Scourge shook him deeply, pushing his faith toward a breaking point few around him suspect.\n\n"
+             .. "For now, he presides over the Cathedral of Light in Stormwind City as the pillar of the Alliance's clergy—offering counsel, blessings, and quiet resolve while darker doubts take root behind his serene gaze.",
         items = {
             { id = 2944, name = "Cursed Eye of Paleth", note = "Turn-in: objective of Cleansing the Eye, which Benedictus ends", blurb = "In the novel The Shattering he leads the Cathedral of Light's memorial service for those who fell against the Lich King.", gear = true },
         },
@@ -1880,9 +1860,9 @@ ns.NPCS = {
                 role = "Member of the House of Nobles; greets Fredrik Farley when King Anduin Wrynn summons him to Stormwind Keep after the Argus Campaign, and serves them drinks during the meeting",
             },
         },
-        story = "Count Remington Ridgewell is a member of the House of Nobles, located in the Petitioner's Chamber in Stormwind Keep. "
-             .. "His family's house runs a museum that exhibits valuable objects and artworks. "
-             .. "In Before the Storm he greets Fredrik Farley when King Anduin Wrynn summons him to Stormwind Keep after the Argus Campaign, and he serves them drinks during the meeting.",
+        story = "Count Remington Ridgewell is a prominent member of Stormwind's House of Nobles, a fixture of the aristocratic courts that hold immense sway in the king's absence. "
+             .. "Beyond politics, his noble family maintains a private museum displaying rare artworks and priceless curiosities from across the realm.\n\n"
+             .. "You can find him inside the Petitioner's Chamber of Stormwind Keep, moving effortlessly among diplomats and courtiers in the halls of power.",
         items = {
             { id = 15860, name = "Blinkstrike Armguards", note = "Reward of Delivery to Ridgewell, which Ridgewell ends.", blurb = "In the novel Before the Storm he greets Fredrik Farley in Stormwind Keep and serves drinks at King Anduin's meeting.", gear = true },
             { id = 15861, name = "Swiftfoot Treads", note = "Reward of Delivery to Ridgewell, which Ridgewell ends.", blurb = "In the novel Before the Storm he greets Fredrik Farley in Stormwind Keep and serves drinks at King Anduin's meeting.", gear = true },
@@ -1907,9 +1887,9 @@ ns.NPCS = {
                 role = "Cathedral of Light priest; when Anduin Wrynn arrives at the cathedral's ceremony for the fallen of the war against the Lich King, they exchange smiles and nods",
             },
         },
-        story = "Brother Sarno is a member of the Church of the Holy Light located in the Cathedral of Light in Stormwind City, where he is the first to greet those who enter. "
-             .. "After the war against the Lich King, the cathedral held a ceremony for the fallen. "
-             .. "In The Shattering he exchanged smiles and nods with Prince Anduin Wrynn at that ceremony.",
+        story = "Brother Sarno is a devoted priest of the Church of the Holy Light who serves at the Cathedral of Light in Stormwind City. "
+             .. "Warm and welcoming, he is often the very first face pilgrims, soldiers, and young adventurers see as they step through the cathedral's grand doors.\n\n"
+             .. "In a city weighed down by war and uncertainty, Sarno keeps the threshold of the cathedral open as a quiet place of refuge, prayer, and guidance.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Brother_Sarno",
@@ -1930,9 +1910,9 @@ ns.NPCS = {
                 role = "Attends the Gathering with a helm he made for his friend Tomas Gray, with whom he used to argue over who made the best armor when they served as guards; walks with Emma Felstone",
             },
         },
-        story = "Osric Strang is a human heavy armor vendor located at Limited Immunity in Old Town, Stormwind. "
-             .. "In Before the Storm he recalls arguing over armor-making with his friend Tomas Gray, who served as a guard in Lordaeron while Osric served in Stormwind. "
-             .. "He attended the Gathering with a helm he had made for Tomas.",
+        story = "Osric Strang is a veteran armor smith and former Stormwind guard who now runs Limited Immunity, a heavy armor shop tucked into Old Town. "
+             .. "In earlier years he traded friendly rivalries over armor-making with his old friend Tomas Gray, who served as a guard up north in Lordaeron before the Scourge tore the kingdoms apart.\n\n"
+             .. "Today Osric hammers out plate and mail for Stormwind's defenders and passing adventurers, keeping his old craft sharp in the heart of the city's toughest district.",
         items = {
             { id = 15998, name = "Lewis' Note", note = "Armor order brought to Osric in Continue to Stormwind", blurb = "A Stormwind heavy armor vendor who, in Before the Storm, recalls arguing over armor-making with his friend Tomas Gray.", gear = false },
             { id = 16115, name = "Osric's Crate", note = "The crate of armor Osric gives you to deliver in Dungar Longdrink", blurb = "A Stormwind heavy armor vendor who, in Before the Storm, recalls arguing over armor-making with his friend Tomas Gray.", gear = false },
@@ -1956,9 +1936,9 @@ ns.NPCS = {
                 role = "Blesses King Anduin Wrynn at the Lion's Rest ceremony after the Argus Campaign; later asks him to return to Stormwind as his servant Wyll Benton is dying, and tends to Wyll's body for the funeral",
             },
         },
-        story = "High Priestess Laurena is a priest trainer located behind the altar in the Cathedral of Light in Stormwind City. "
-             .. "In Before the Storm she blessed King Anduin Wrynn at the Lion's Rest ceremony after the Argus Campaign. "
-             .. "She later tended to the body of Anduin's servant Wyll Benton for his funeral.",
+        story = "High Priestess Laurena is one of the senior leaders of the Church of the Holy Light in Stormwind City, standing behind the main altar of the Cathedral of Light. "
+             .. "Respected by both clergy and royalty, she helps guide the spiritual life of the capital while the kingdom faces threats on every frontier.\n\n"
+             .. "From her place beneath the cathedral's stained glass, she trains young priests in the discipline of the Light and prepares them to heal the wounded on the roads beyond Elwynn.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/High_Priestess_Laurena",
@@ -1980,9 +1960,9 @@ ns.NPCS = {
                 role = "Stormwind Army leader in Goldshire; during the Emerald Nightmare he dreams of a mission against kobolds in Jasperlode Mine with Zaldimar Wefhellt, where he fails his men and himself (chapter 4)",
             },
         },
-        story = "Marshal Dughan is a human located in Goldshire and part of the Stormwind Army, in charge of security in Goldshire and the surrounding area. "
-             .. "He is very concerned about the kobolds to the north and the gnolls and thieves to the west. "
-             .. "In Stormrage the Emerald Nightmare traps the minds of Goldshire, and Dughan dreams of a mission against kobolds in Jasperlode Mine with Zaldimar Wefhellt, where he fails his men and himself.",
+        story = "Marshal Dughan is the officer of the Stormwind Army charged with keeping the peace in Goldshire and the surrounding woods of Elwynn Forest. "
+             .. "With the capital's main legions tied down elsewhere, he has to hold the entire shire together with a handful of guards and whatever willing adventurers pass through town.\n\n"
+             .. "Standing outside the Lion's Pride Inn, Dughan juggles constant reports of kobolds swarming the northern mines, gnolls prowling the western riverbanks, and Defias highwaymen growing bolder by the day.",
         items = {
             { id = 745, name = "Marshal McBride's Documents", note = "Turn-in: taken to Marshal Dughan in Report to Goldshire", blurb = "In the novel Stormrage the Emerald Nightmare gives him a dream of a failed kobold mission in Jasperlode Mine.", gear = false },
             { id = 2239, name = "The Collector's Ring", note = "Turn-in: returned to Dughan in Manhunt (Classic); drops from Morgan the Collector", blurb = "In the novel Stormrage the Emerald Nightmare gives him a dream of a failed kobold mission in Jasperlode Mine.", gear = false },
@@ -2006,9 +1986,9 @@ ns.NPCS = {
                 role = "Accompanies Marshal Dughan on the Jasperlode Mine mission in Dughan's nightmare, and betrays him after revealing he is a necromancer",
             },
         },
-        story = "Zaldimar Wefhellt is a human mage trainer located in the Lion's Pride Inn in Goldshire, Elwynn Forest. "
-             .. "During the War Against the Nightmare, the town of Goldshire had its minds trapped in the Emerald Nightmare. "
-             .. "In Marshal Dughan's nightmare, Zaldimar accompanied Dughan on a mission in Jasperlode Mine and betrayed him after revealing he was a necromancer.",
+        story = "Zaldimar Wefhellt is a seasoned human mage who has taken up residence upstairs in the Lion's Pride Inn in Goldshire. "
+             .. "Far from the grand spires of Dalaran, he serves as Elwynn Forest's resident arcane mentor for young spellcasters just learning to harness their power.\n\n"
+             .. "Between teaching apprentices their first bolts of frost and fire, he keeps a quiet eye on the troubles creeping out of the surrounding woods and mines.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Zaldimar_Wefhellt",
@@ -2029,10 +2009,9 @@ ns.NPCS = {
                 role = "Innkeeper Fredrik Farley; his brother Frandis, a caravan guard, dies of plague in Lordaeron, and Fredrik only learns years later that Frandis became Forsaken. Summoned to Stormwind Keep by King Anduin Wrynn after the Argus Campaign (chapter 23)",
             },
         },
-        story = "Innkeeper Fredrik Farley runs the Lion's Pride Inn in Goldshire, Elwynn Forest. "
-             .. "In Before the Storm his brother Frandis, a caravan guard, traveled to Lordaeron, where he died of plague. "
-             .. "Fredrik was devastated and was unaware until years later that Frandis had become Forsaken. "
-             .. "After the Argus Campaign King Anduin Wrynn summoned him to Stormwind Keep.",
+        story = "Innkeeper Fredrik Farley runs the Lion's Pride Inn in Goldshire, the warm hearth where nearly every young Stormwind adventurer stops for a mug of ale and a bed. "
+             .. "Beneath his cheerful welcome, however, lies a quiet grief: his brother Frandis, a caravan guard, traveled north to Lordaeron and died when the plague struck.\n\n"
+             .. "Still carrying that loss, Farley pours his energy into keeping Goldshire's tavern lively and welcoming—offering food, drink, and a safe roof to travelers heading out into Elwynn Forest.",
         items = {},
         sources = {
             "https://warcraft.wiki.gg/wiki/Innkeeper_Farley",
@@ -2055,9 +2034,9 @@ ns.NPCS = {
                 role = "As the Lich King, he is confronted by the Four Horsemen over his increasingly militant actions",
             },
         },
-        story = "Bolvar Fordragon served as Highlord and Regent of Stormwind while King Varian Wrynn was missing. "
-             .. "In World of Warcraft he rules Stormwind Keep as regent for the young Anduin Wrynn. "
-             .. "In the later short story We Ride Forth, the Four Horsemen confront him in his role as the Lich King.",
+        story = "Highlord Bolvar Fordragon is a decorated veteran paladin and the steady hand holding Stormwind together in its hour of crisis. "
+             .. "When King Varian Wrynn vanished on a diplomatic mission, Bolvar stepped forward as Regent of Stormwind to safeguard the throne for the young Prince Anduin.\n\n"
+             .. "Today he stands in Stormwind Keep beside the boy-king, balancing the scheming of the House of Nobles and Lady Katrana Prestor while commanding Stormwind's armies against the threats closing in on every border.",
         items = {
             { id = 11368, name = "Bolvar's Decree", note = "Given by Bolvar in The True Masters (4).", blurb = "In the short story We Ride Forth the Four Horsemen confront him as the Lich King over his increasingly militant actions.", gear = false },
             { id = 11367, name = "Solomon's Plea to King Wrynn", note = "Brought to Bolvar in The True Masters (2).", blurb = "In the short story We Ride Forth the Four Horsemen confront him as the Lich King over his increasingly militant actions.", gear = false },

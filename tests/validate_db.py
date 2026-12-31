@@ -235,8 +235,8 @@ def check_story(e, err):
     story = e.get("story")
     if isinstance(story, str) and story.strip():
         n = len(re.findall(r"[.!?](?=\s|$)", story.strip()))
-        if not 3 <= n <= 6:
-            err(f"'story' must have 3–6 sentences, found {n}")
+        if not 3 <= n <= 10:
+            err(f"'story' must have 3–10 sentences, found {n}")
 
 
 def check_sources(e, err):

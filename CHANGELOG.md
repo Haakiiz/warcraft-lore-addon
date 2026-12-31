@@ -1,5 +1,13 @@
 # Warcraft Lore – changelog
 
+## v1.5.2
+
+- **Rewritten stories for 50 veterans.** The first 50 veterans in the database—spanning Orgrimmar, Darnassus, Thunder
+  Bluff, Mulgore, Durotar, The Barrens, Dustwallow Marsh, Feralas, Tirisfal Glades, Hillsbrad Foothills, Alterac
+  Mountains, Undercity, Stormwind City and Elwynn Forest—now have fuller, more readable stories in 1–2 paragraphs.
+  Each entry clearly bridges where you met the character in the RTS games and pre-WoW novels to what they are doing
+  now, leaving later novels to the appearances list below. More batches will follow.
+
 ## v1.5.1
 
 - **Much smaller download.** The addon zip is back under 1 MB, down from about 21 MB. Artwork source files were packed by
