@@ -54,10 +54,12 @@ These are decisions already made. Do not report them as mistakes or undo them.
 - **Morbent Fel stays** in the database, even though his book link is only a mention.
 - **Watch the timeline.** Later expansions and books must not be written as the NPC's current state in the game. This is
   the most common research error.
-- **Stories are 3–6 sentences**, written for players. The validator rejects research wording such as "wiki", "listed" and
-  "Classic".
-- **New stories open with the most surprising fact**, then give the context, then what the NPC does in WoW. Eight veterans
-  were rewritten this way as a pilot; the rest are waiting for Håkon's verdict.
+- **Stories are 3–10 sentences (1–2 paragraphs)**, written for players in a lively, non-Wikipedia tone. The validator
+  rejects research wording such as "wiki", "listed" and "Classic".
+- **Bridge the old games/pre-WoW books to WoW:** make it clear where players met the character (WC1/WC2/WC3/TFT/FK or
+  pre-WoW novels), what happened in between (no abrupt jumps), and what they are doing in WoW now. Always place books
+  clearly on the timeline, and leave books set *after* Forever/Classic to `appearances`. See
+  `.kritikk/STORY_STYLE_GUIDE.md` for full guidelines and `.kritikk/STORY_REWRITE_TRACKER.md` for rewrite progress.
 
 ## Code rules
 
