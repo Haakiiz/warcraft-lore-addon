@@ -1,6 +1,6 @@
 # Warcraft Lore – changelog
 
-## v1.5.2
+## v1.5.3
 
 - **Rewritten stories for 50 veterans.** The first 50 veterans in the database—spanning Orgrimmar, Darnassus, Thunder
   Bluff, Mulgore, Durotar, The Barrens, Dustwallow Marsh, Feralas, Tirisfal Glades, Hillsbrad Foothills, Alterac

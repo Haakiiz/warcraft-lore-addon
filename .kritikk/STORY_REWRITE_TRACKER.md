@@ -8,7 +8,7 @@ Sporer hvilke NPC-er i `WarcraftLore/Data.lua` som har fått oppdatert `story`-t
 
 **Status:** 50 / 174 ferdig (124 gjenstår). Neste runde starter på NPC nr. 51 i `Data.lua`.
 
-## Batch 1 — v1.5.2 (2026-12-31) — 50 NPC-er
+## Batch 1 — v1.5.3 (2026-12-31) — 50 NPC-er
 
 | # | NPC ID | Name | Zone |
 |---:|---:|---|---|
