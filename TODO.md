@@ -42,6 +42,11 @@ Cormack and Arec Mistmantle (not in game), Goldrinn (datamine ID only, no locati
 Watch list (`tools/research/forever_watch.json`): book namesakes in the datamine with no Forever location yet:
 Randal, Bluebell, Goldrinn, and from *Unbowed* Cormack and Arec Mistmantle.
 
+2027-01-02 scan (both scripts, no agents needed): 645 names checked (640 new + the 5 on the watch list), no new veterans.
+The 5 new candidates were not characters (places, a holiday, an artist, a whelp type), and all 14 "mentioned" characters came
+from the art gallery on the page of the artist Alex Horley. Watch list unchanged: Randal (268761), Bluebell (260626) and
+Goldrinn (249545) still have only a datamine ID and no Forever location; Cormack and Arec Mistmantle still have no NPC ID.
+
 2026-11-07 reverse check and memorials: every RTS/book character NAMED in Forever quests, Forever NPC pages and
 Forever sections (247 characters; `tools/research/forever_mentions.py`) and 34 Forever object pages. Added Doctor
 Gustaf VanHowzen (Tides of War). Almost all names are only mentioned (Arthas, Illidan, Sargeras ...).
